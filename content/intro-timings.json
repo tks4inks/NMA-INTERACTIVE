@@ -1493,5 +1493,365 @@
         "end": 37.19
       }
     ]
+  },
+  "E1": {
+    "seconds": 36.38,
+    "lines": [
+      {
+        "text": "A neuron's voltage climbs to a peak and falls back.",
+        "start": 0.0,
+        "end": 3.86
+      },
+      {
+        "text": "The peak is where the most is going on!",
+        "start": 4.21,
+        "end": 7.11
+      },
+      {
+        "text": "How high a curve is, and how steep it is, are two different things.",
+        "start": 7.91,
+        "end": 12.62
+      },
+      {
+        "text": "Steepness has a number, called the slope. It says how much you gain with each step to the right.",
+        "start": 12.97,
+        "end": 19.76
+      },
+      {
+        "text": "So how steep is it at the very top?",
+        "start": 20.11,
+        "end": 22.99
+      },
+      {
+        "text": "In this lesson, you will move a line along the curve, and read its slope at every moment.",
+        "start": 23.79,
+        "end": 30.03
+      },
+      {
+        "text": "By the end, you can say how fast something changes, in one number.",
+        "start": 30.83,
+        "end": 35.58
+      }
+    ]
+  },
+  "E2": {
+    "seconds": 34.99,
+    "lines": [
+      {
+        "text": "Measuring slopes one by one takes all morning. Is there a shortcut?",
+        "start": 0.0,
+        "end": 5.09
+      },
+      {
+        "text": "The slope is the height!",
+        "start": 5.44,
+        "end": 7.55
+      },
+      {
+        "text": "At place two, this curve has a slope of four.",
+        "start": 8.35,
+        "end": 11.9
+      },
+      {
+        "text": "Further right, it is steeper. But by how much?",
+        "start": 12.25,
+        "end": 15.95
+      },
+      {
+        "text": "If the slopes follow a pattern, one short rule can replace all the measuring.",
+        "start": 16.3,
+        "end": 21.79
+      },
+      {
+        "text": "In this lesson, you will tilt a line until it fits the curve, and hunt for the rule.",
+        "start": 22.59,
+        "end": 28.3
+      },
+      {
+        "text": "By the end, you can find slopes with the power, product and chain rules.",
+        "start": 29.1,
+        "end": 34.19
+      }
+    ]
+  },
+  "E3": {
+    "seconds": 36.8,
+    "lines": [
+      {
+        "text": "Recorded curves come without a formula. So the computer must measure the slope.",
+        "start": 0.0,
+        "end": 6.14
+      },
+      {
+        "text": "Use the tiniest step there is!",
+        "start": 6.49,
+        "end": 9.01
+      },
+      {
+        "text": "Take the height here, and the height one step further on.",
+        "start": 9.81,
+        "end": 13.63
+      },
+      {
+        "text": "Divide the difference by the step.",
+        "start": 13.98,
+        "end": 16.7
+      },
+      {
+        "text": "But a computer rounds its numbers. What does that do to a very small difference?",
+        "start": 17.05,
+        "end": 23.05
+      },
+      {
+        "text": "In this lesson, you will shrink the step, and count how many digits come out right.",
+        "start": 23.85,
+        "end": 29.33
+      },
+      {
+        "text": "By the end, you can measure slopes by computer, and choose a sensible step.",
+        "start": 30.13,
+        "end": 36.0
+      }
+    ]
+  },
+  "E4": {
+    "seconds": 34.98,
+    "lines": [
+      {
+        "text": "The recorder kept the firing rate, but not the spikes. How many were there in all?",
+        "start": 0.0,
+        "end": 5.87
+      },
+      {
+        "text": "That is lost!",
+        "start": 6.22,
+        "end": 7.66
+      },
+      {
+        "text": "In a short moment, the rate hardly changes.",
+        "start": 8.46,
+        "end": 11.73
+      },
+      {
+        "text": "So rate times time gives the spikes in one slice.",
+        "start": 12.08,
+        "end": 15.79
+      },
+      {
+        "text": "Then add up all the slices. Do thick ones or thin ones work better?",
+        "start": 16.14,
+        "end": 20.94
+      },
+      {
+        "text": "In this lesson, you will slice the area under a curve, and compare your sum with the truth.",
+        "start": 21.74,
+        "end": 28.11
+      },
+      {
+        "text": "By the end, you can turn any rate into a total, by hand and by computer.",
+        "start": 28.91,
+        "end": 34.18
+      }
+    ]
+  },
+  "E5": {
+    "seconds": 32.99,
+    "lines": [
+      {
+        "text": "Yesterday, you turned up go and stop together. The rate hardly moved.",
+        "start": 0.0,
+        "end": 5.05
+      },
+      {
+        "text": "So go does almost nothing!",
+        "start": 5.4,
+        "end": 7.7
+      },
+      {
+        "text": "If two things change together, you can't tell which one did it.",
+        "start": 8.5,
+        "end": 12.38
+      },
+      {
+        "text": "So move one knob, and hold the other still.",
+        "start": 12.73,
+        "end": 15.94
+      },
+      {
+        "text": "Then you can read the slope for that knob alone. Is it the same everywhere?",
+        "start": 16.29,
+        "end": 21.37
+      },
+      {
+        "text": "In this lesson, you will find where one more message matters most.",
+        "start": 22.17,
+        "end": 26.76
+      },
+      {
+        "text": "By the end, you can measure what each input does, one at a time.",
+        "start": 27.56,
+        "end": 32.19
+      }
+    ]
+  },
+  "E6": {
+    "seconds": 34.61,
+    "lines": [
+      {
+        "text": "The lab book says, every day the colony grows by a tenth of its size.",
+        "start": 0.0,
+        "end": 4.97
+      },
+      {
+        "text": "That tells us nothing about day ten!",
+        "start": 5.32,
+        "end": 7.98
+      },
+      {
+        "text": "The rule turns today's size into today's change.",
+        "start": 8.78,
+        "end": 12.29
+      },
+      {
+        "text": "Today's size and today's change give you tomorrow. Then you do it again.",
+        "start": 12.64,
+        "end": 17.64
+      },
+      {
+        "text": "What if you begin somewhere else?",
+        "start": 17.99,
+        "end": 20.55
+      },
+      {
+        "text": "In this lesson, you will set the rule and the start, and watch the whole path appear.",
+        "start": 21.35,
+        "end": 27.05
+      },
+      {
+        "text": "By the end, you can read a differential equation aloud, and sketch what it does.",
+        "start": 27.85,
+        "end": 33.81
+      }
+    ]
+  },
+  "E7": {
+    "seconds": 39.4,
+    "lines": [
+      {
+        "text": "Two neurons get the same steady push. One answers at once. The other takes its time.",
+        "start": 0.0,
+        "end": 6.42
+      },
+      {
+        "text": "The slow one needs a stronger push!",
+        "start": 6.77,
+        "end": 9.63
+      },
+      {
+        "text": "A leaky cell is like a bucket with a hole. It fills until the leak matches the tap.",
+        "start": 10.43,
+        "end": 16.39
+      },
+      {
+        "text": "The push is one number. The speed of the leak is another.",
+        "start": 16.74,
+        "end": 20.96
+      },
+      {
+        "text": "Which of them decides where the voltage ends, and which decides when?",
+        "start": 21.31,
+        "end": 25.78
+      },
+      {
+        "text": "In this lesson, you will set the push and the time constant, and see what each one does.",
+        "start": 26.58,
+        "end": 32.52
+      },
+      {
+        "text": "By the end, you can say where a voltage will settle, and how long that takes.",
+        "start": 33.32,
+        "end": 38.6
+      }
+    ]
+  },
+  "E8": {
+    "seconds": 36.13,
+    "lines": [
+      {
+        "text": "A computer follows a rule of change in steps. Small steps mean a lot of sums.",
+        "start": 0.0,
+        "end": 6.45
+      },
+      {
+        "text": "Take giant steps, and finish early!",
+        "start": 6.8,
+        "end": 9.69
+      },
+      {
+        "text": "Each step looks at the slope, and then goes straight ahead.",
+        "start": 10.49,
+        "end": 14.53
+      },
+      {
+        "text": "But the true path bends on the way.",
+        "start": 14.88,
+        "end": 17.61
+      },
+      {
+        "text": "A longer step trusts an old slope for longer. How wrong can that go?",
+        "start": 17.96,
+        "end": 23.31
+      },
+      {
+        "text": "In this lesson, you will stretch the step until the simulation goes wild.",
+        "start": 24.11,
+        "end": 29.28
+      },
+      {
+        "text": "By the end, you can write Euler's method, and spot a step that is too long.",
+        "start": 30.08,
+        "end": 35.33
+      }
+    ]
+  },
+  "E9": {
+    "seconds": 33.68,
+    "lines": [
+      {
+        "text": "One kick, and the activity rises, falls, and rises again. Nobody kicked it twice.",
+        "start": 0.0,
+        "end": 6.25
+      },
+      {
+        "text": "One side must win!",
+        "start": 6.6,
+        "end": 8.42
+      },
+      {
+        "text": "Go cells wake up the stop cells.",
+        "start": 9.22,
+        "end": 11.89
+      },
+      {
+        "text": "Stop cells calm the go cells down.",
+        "start": 12.24,
+        "end": 15.1
+      },
+      {
+        "text": "Put both on one map, and follow the dot. Where can it go from here?",
+        "start": 15.45,
+        "end": 20.16
+      },
+      {
+        "text": "In this lesson, you will set how strongly the two are linked, and trace their path.",
+        "start": 20.96,
+        "end": 26.45
+      },
+      {
+        "text": "By the end, you can simulate two linked rules, and see a rhythm in a picture.",
+        "start": 27.25,
+        "end": 32.88
+      }
+    ]
   }
 }

@@ -27,6 +27,7 @@ import { Blueprint } from "./blueprint/Lab";
 import type { LabSpec } from "./make";
 import { labsD } from "./d/labs";
 import { labsE } from "./e/labs";
+import { labsF } from "./f/labs";
 import { tracerFor } from "./tracer/Lab";
 
 /** A lab calls `report` with its numbers whenever the learner changes something. */
@@ -64,4 +65,5 @@ export const labs: Record<string, { Lab: ComponentType<LabProps>; best: Record<s
   "trace-tool": { Lab: tracerFor("tool"), best: { answered: 4 } },
   ...labsD,
   ...labsE,
+  ...labsF,
 };

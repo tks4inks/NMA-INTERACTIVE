@@ -140,7 +140,7 @@ function checkExercise(e: Exercise, where: string) {
       expect(replyToNumber(answer, s.value), `${where}: slip ${s.value} for ${answer.value}`).toEqual({ correct: false, ask: s.ask });
       expect(s.ask, where).toMatch(/\?$/);
     }
-    if (!e.figure?.summary.includes("hill")) expect(e.hints.walkthrough, where).toContain(String(answer.value));
+    if (!e.figure?.summary.includes("hill")) expect(e.hints.walkthrough.replaceAll("−", "-"), where).toContain(String(answer.value));
   }
 }
 

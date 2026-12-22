@@ -3,7 +3,7 @@ import { makeLab, slider } from "../make";
 import * as sim from "./sim";
 
 const round = (n: number, places = 1) => n.toFixed(places);
-const ms = (v: number) => `${v} milliseconds`;
+const ms = (v: number) => (v === 1 ? "1 millisecond" : `${v} milliseconds`);
 /** A straight line through a point, drawn a little way each side. */
 const through = (x: number, y: number, slope: number, reach: number) => [[x - reach, y - slope * reach], [x + reach, y + slope * reach]] as const;
 
@@ -58,7 +58,7 @@ const stepSize = makeLab({
 });
 
 const slices = makeLab({
-  controls: { end: slider("Stop at", 10, 1, 10, 1, (v) => `${v} seconds`), count: slider("Slices", 2, 1, 60) },
+  controls: { end: slider("Stop at", 8, 1, 10, 1, (v) => `${v} seconds`), count: slider("Slices", 3, 1, 60) },
   view: ({ end, count }) => {
     const { bars, total } = sim.sliced(end, count);
     return <Chart summary={`A firing rate cut into ${count} slices up to ${end} seconds. The slices add up to ${round(total, 0)} spikes.`}
@@ -68,7 +68,7 @@ const slices = makeLab({
   read: ({ end, count }) => ({ "Slices add up to": `${round(sim.sliced(end, count).total, 0)} spikes`, "True total": `${round(sim.exactTotal(end), 0)} spikes` }),
   missions: [
     { text: "How many spikes were fired in the first 5 seconds? Use few slices first, then enough to land within 2 spikes of the truth.", ok: ({ end, count }) => end === 5 && Math.abs(sim.sliced(end, count).total - sim.exactTotal(end)) <= 2, solve: { end: 5, count: 8 }, yes: "Thin slices leave almost no gaps, so their sum is close to the true area.", ask: "Is the end at 5 seconds? What happens to the gaps when the slices get thinner?" },
-    { text: "By which second had the neuron fired about 100 spikes in all?", ok: ({ end }) => end === 4 || end === 3, solve: { end: 3 }, yes: "Somewhere between 3 and 4 seconds. The total keeps climbing, even while the rate falls.", ask: "Move the end and watch the total. When does it get near 100?" },
+    { text: "Stop at the second where the total is closest to 100 spikes.", ok: ({ end }) => end === 3, solve: { end: 3 }, yes: "91 spikes so far. The total keeps climbing after that, even while the rate falls.", ask: "Move the end and watch the total. Which one comes nearest to 100?" },
   ],
   after: "Both are done. Look: when the rate falls, does the total fall too?",
 });

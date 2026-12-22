@@ -1,4 +1,4 @@
-import { choice, distinct, type Exercise, type Figure } from "../../src/engine/practice";
+import { choice, distinct, type Exercise, type Figure, type Generator } from "../../src/engine/practice";
 import type { Rng } from "../../src/engine/random";
 import { Beat, type CodeInput, type Hints } from "../../src/engine/schema";
 
@@ -27,3 +27,6 @@ export const write = (prompt: string, { starter = "", level = "write", ...rest }
   if (code.kind !== "code") throw new Error("unreachable");
   return { prompt, hints, answer: { kind: "code", level: code.level, starter: code.starter, solution: code.solution, packages: code.packages, tests: code.tests, notes: {} } };
 };
+
+/** Names a generator after its lesson. `code` marks the ones that ask for Python. */
+export const make = (skill: string, name: string, f: Generator["make"], code = false): Generator => ({ id: `${skill.toLowerCase()}-${name}`, skill, make: f, ...(code && { write: true }) });

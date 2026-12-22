@@ -128,3 +128,31 @@ export const Board = ({ x = 14, y = 50, w = 368, h = 256, children }: { x?: numb
 /** Which item of a list is showing, when each lasts `every` seconds. It stops on the last. */
 export const turn = (t: number, count: number, every = 1) => Math.min(count - 1, Math.max(0, Math.floor(t / every)));
 export { ease, mix, paint, Picture, Pop, spring };
+
+/** A curve on the usual board. `f` maps 0 to 1 across the board onto 0 to 1 up it. `k` is how much of it is drawn. */
+export function Curve({ f, k = 1, color = paint.teal, x = 52, y = 262, w = 296, h = 176, axes = true, width = 6 }: { f: (u: number) => number; k?: number; color?: string; x?: number; y?: number; w?: number; h?: number; axes?: boolean; width?: number }) {
+  const n = Math.round(60 * Math.min(1, Math.max(0, k)));
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      {axes && <path d={`M${x} ${y - h - 8} V${y} H${x + w + 8}`} stroke={paint.ink} strokeWidth="4" />}
+      {n > 0 && <polyline points={Array.from({ length: n + 1 }, (_, i) => `${(x + (i / 60) * w).toFixed(1)} ${(y - f(i / 60) * h).toFixed(1)}`).join(" ")} stroke={color} strokeWidth={width} />}
+    </g>
+  );
+}
+/** A place on a Curve that uses the usual size. */
+export const spot = (u: number, v: number, small = false): [number, number] => (small ? [52 + u * 296, 200 - v * 140] : [52 + u * 296, 262 - v * 176]);
+/** A straight line touching a curve, with its dot. */
+export function Touch({ f, u, small, tilt, reach = 0.16 }: { f: (u: number) => number; u: number; small?: boolean; tilt?: number; reach?: number }) {
+  const slope = tilt ?? (f(u + 0.001) - f(u - 0.001)) / 0.002;
+  const r = Math.min(reach, 0.45 / Math.max(0.01, Math.abs(slope)));
+  const [[x1, y1], [x2, y2], [x, y]] = [spot(u - r, f(u) - slope * r, small), spot(u + r, f(u) + slope * r, small), spot(u, f(u), small)];
+  return <><path d={`M${x1} ${y1} L${x2} ${y2}`} stroke={paint.coral} strokeWidth="7" strokeLinecap="round" /><circle cx={x} cy={y} r="10" fill={paint.coral} stroke="#fff" strokeWidth="4" /></>;
+}
+/** The size of a Curve on the lower board that has a slider under it. */
+export const low = { y: 200, h: 140 };
+/** The usual scene of a slider under a board. */
+export const Bench = ({ notes, at, label, children }: { notes: Note[]; at: number; label: string; children: ReactNode }) => (
+  <Beside notes={notes}><Board y={24} h={206}>{children}</Board><Knob x={78} y={296} at={at} label={label} /></Beside>
+);
+/** Bold words in a picture. */
+export const text = (x: number, y: number, words: string, size = 24, color: string = paint.ink) => <Label x={x} y={y} size={size} bold color={color}>{words}</Label>;

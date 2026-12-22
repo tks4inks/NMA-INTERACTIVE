@@ -1,12 +1,11 @@
 import type { Generator } from "../../../src/engine/practice";
 import { int, pick, shuffle, type Rng } from "../../../src/engine/random";
 import { hints } from "../../build";
-import { num, which, write } from "../exercises";
+import { make, num, which, write } from "../exercises";
 
 const sum = (x: number[]) => x.reduce((a, b) => a + b, 0);
 const sorted = (x: number[]) => [...x].sort((a, b) => a - b);
 const list = (x: number[]) => x.join(", ");
-const make = (skill: string, name: string, f: (rng: Rng) => ReturnType<Generator["make"]>, code = false): Generator => ({ id: `${skill.toLowerCase()}-${name}`, skill, make: f, ...(code && { write: true }) });
 
 /** Five different whole numbers whose mean is whole. */
 function fiveWith(rng: Rng) {

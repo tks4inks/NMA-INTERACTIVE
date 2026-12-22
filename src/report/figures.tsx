@@ -8,6 +8,7 @@ import { recorded, run } from "../labs/cases/c05.sim";
 import { crowd } from "../labs/cases/c06.sim";
 import { recording, smooth } from "../labs/cases/c07.sim";
 import { population } from "../labs/cases/c09.sim";
+import { compare, grid, mouse, shuffled, systems } from "../labs/cases/c11.sim";
 import { accuracy, commoner, fitVote, hidden, training } from "../labs/cases/recording";
 import { trace } from "./sims";
 
@@ -102,5 +103,30 @@ export const figures: Record<string, Figure> = {
         lines={[{ points: population.left }, { points: population.right, tone: "other" }]} dots={[{ at: population.left[0]! }]}
         labels={[{ at: population.left[25]!, text: "left" }, { at: population.right[25]!, text: "right" }]} />
     ),
+  },
+  c10: {
+    caption: "A network with two inputs, two helpers and one output. Each line carries a weight. The helpers and the output add up what comes in, and squash the total.",
+    Draw: () => {
+      const inputs = [70, 190].map((y) => [70, y] as const);
+      const helpers = [70, 190].map((y) => [220, y] as const);
+      const wires = [...inputs.flatMap((a) => helpers.map((b) => [a, b] as const)), ...helpers.map((a) => [a, [370, 130] as const] as const)];
+      return (
+        <figure className="plot chart">
+          <svg viewBox="0 0 440 270" role="img" aria-label="Two inputs on the left are each joined to two helpers in the middle. Both helpers are joined to one output on the right.">
+            {wires.map(([a, b]) => <path key={`${a} ${b}`} className="line other" d={`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`} fill="none" />)}
+            {[...inputs, ...helpers, [370, 130] as const].map(([x, y], i) => <circle key={`${x} ${y}`} className={i < 2 ? "fill other" : "fill main"} cx={x} cy={y} r="24" />)}
+            {[[70, "inputs"], [220, "helpers"], [370, "output"]].map(([x, word]) => <text key={word} x={x} y="250" textAnchor="middle">{word}</text>)}
+          </svg>
+        </figure>
+      );
+    },
+  },
+  c11: {
+    caption: "Simulated data. How well the grid of each part of the machine matches the grid of the mouse. The pale bars show the match after its pictures were shuffled.",
+    Draw: () => {
+      const real = grid(mouse);
+      const bars = systems.flatMap(({ rows }, i) => [{ from: i + 0.15, to: i + 0.5, high: compare(real, grid(rows)), tone: "main" as const }, { from: i + 0.5, to: i + 0.85, high: compare(real, grid(shuffled(rows))), tone: "faint" as const }]);
+      return <Chart summary={systems.map((s, i) => `${s.name}: ${bars[2 * i]!.high.toFixed(2)}, shuffled ${bars[2 * i + 1]!.high.toFixed(2)}`).join(". ")} x={{ label: "Part of the machine", min: 0, max: 3, ticks: [] }} y={{ label: "Match with the mouse", min: -0.5, max: 1, ticks: [-0.5, 0, 0.5, 1] }} bars={bars} labels={["picture", "first", "last"].map((text, i) => ({ at: [i + 0.5, -0.42], text }))} />;
+    },
   },
 };

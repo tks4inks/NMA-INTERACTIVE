@@ -2813,5 +2813,85 @@
         "end": 38.64
       }
     ]
+  },
+  "10.1": {
+    "seconds": 42.85,
+    "lines": [
+      {
+        "text": "The box says neural network. It sounds like a brain, and it costs a fortune.",
+        "start": 0.0,
+        "end": 5.43
+      },
+      {
+        "text": "Nobody can understand what is inside!",
+        "start": 5.78,
+        "end": 8.8
+      },
+      {
+        "text": "Open it, and you find small voters. Each adds up its inputs, and squashes the total.",
+        "start": 9.6,
+        "end": 16.27
+      },
+      {
+        "text": "One voter can only draw a straight line. So some work as helpers for others.",
+        "start": 16.62,
+        "end": 22.4
+      },
+      {
+        "text": "At first, all their weights are nonsense. How do you make them better?",
+        "start": 22.75,
+        "end": 27.54
+      },
+      {
+        "text": "In this case, you will set the weights of one voter, call in helpers, and hunt for the one to blame.",
+        "start": 28.34,
+        "end": 34.99
+      },
+      {
+        "text": "By the end, you can explain a neural network to a friend, and say when to stop training it.",
+        "start": 35.79,
+        "end": 42.05
+      }
+    ]
+  },
+  "11.1": {
+    "seconds": 39.86,
+    "lines": [
+      {
+        "text": "A mouse looks at stripes. A machine looks at the same stripes. Both can tell left from right.",
+        "start": 0.0,
+        "end": 7.16
+      },
+      {
+        "text": "So they see in the same way!",
+        "start": 7.51,
+        "end": 9.72
+      },
+      {
+        "text": "A machine can search a picture with one small stencil.",
+        "start": 10.52,
+        "end": 14.86
+      },
+      {
+        "text": "Its units may like some angles more than others. Cells in the brain do, too.",
+        "start": 15.21,
+        "end": 20.75
+      },
+      {
+        "text": "But how do you compare thousands of cells with ten units?",
+        "start": 21.1,
+        "end": 25.13
+      },
+      {
+        "text": "In this case, you will slide a stencil, turn stripes, and lay two grids side by side.",
+        "start": 25.93,
+        "end": 32.33
+      },
+      {
+        "text": "By the end, you can compare a brain with a machine, and say what a match doesn't prove.",
+        "start": 33.13,
+        "end": 39.06
+      }
+    ]
   }
 }

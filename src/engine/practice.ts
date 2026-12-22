@@ -1,5 +1,5 @@
-import type { Hints } from "./schema";
-import { int, seeded, shuffle, type Rng } from "./random";
+import type { Code, Hints } from "./schema";
+import { int, pick, seeded, shuffle, type Rng } from "./random";
 
 export type Figure = {
   summary: string; // what the picture shows, for anyone who can't see it
@@ -19,14 +19,18 @@ type NumberAnswer = {
   ask: string; // for any other wrong answer
 };
 
+/** Python to complete or write. The tests decide, and no particular wording is needed. */
+export type CodeAnswer = { kind: "code" } & Code;
+
 export type Exercise = {
   prompt: string;
+  code?: string; // Python shown with the question
   figure?: Figure;
-  answer: ChoiceAnswer | NumberAnswer;
+  answer: ChoiceAnswer | NumberAnswer | CodeAnswer;
   hints: Hints;
 };
 
-export type Generator = { id: string; skill: string; make: (rng: Rng) => Exercise };
+export type Generator = { id: string; skill: string; make: (rng: Rng) => Exercise; write?: boolean };
 export type Task = Exercise & { key: string; skill: string };
 
 /** The reply to a wrong number: a question about that slip, or a general one. */
@@ -41,10 +45,13 @@ export const distinct = (value: number, slips: NumberAnswer["slips"]) =>
   slips.filter((s, i) => s.value !== value && slips.findIndex((x) => x.value === s.value) === i);
 
 /** Two tasks are the same if the question, the picture and the right answer all match. */
-export function identity({ prompt, figure, answer }: Exercise) {
-  const right = answer.kind === "number" ? answer.value : answer.options.find((o) => o.correct)?.text;
-  return [prompt, figure?.summary, right].join("|");
+export function identity({ prompt, code, figure, answer }: Exercise) {
+  const right = answer.kind === "number" ? answer.value : answer.kind === "code" ? answer.solution : answer.options.find((o) => o.correct)?.text;
+  return [prompt, code, figure?.summary, right].join("|");
 }
+
+/** One new task from each generator. */
+export const fresh = (generators: Generator[], rng: Rng) => build(generators, rng);
 
 /** Makes one task per generator, in order, trying again when a task has already been used. */
 function build(generators: Generator[], rng: Rng): Task[] {
@@ -68,16 +75,34 @@ export function practiceSet(all: Generator[], skill: string, seed: number): Task
   return build([...chosen.slice(0, 4), ...back, ...chosen.slice(4)], rng);
 }
 
-/** Two tasks of different kinds for every skill in the track. */
+const WRITTEN = 7; // at most this many tasks in one Checkpoint ask for code from an empty box
+const SHORTEST = 12; // a track with fewer lessons than this gets a second task for some of them
+
+/** Two tasks of different kinds for every skill, or one each in a long track. Some ask for written code. */
 export function checkpointSet(all: Generator[], seed: number): Task[] {
   const rng = seeded(seed);
   const skills = [...new Set(all.map((g) => g.skill))];
-  return build(skills.flatMap((s) => shuffle(rng, all.filter((g) => g.skill === s)).slice(0, 2)), rng);
+  const each = Math.ceil(10 / skills.length);
+  if (skills.length <= 7) return build(skills.flatMap((s) => shuffle(rng, all.filter((g) => g.skill === s)).slice(0, each)), rng);
+  const canWrite = skills.filter((s) => all.some((g) => g.skill === s && g.write));
+  const writing = new Set(shuffle(rng, canWrite).slice(0, WRITTEN));
+  const main = skills.map((s) => pick(rng, all.filter((g) => g.skill === s && Boolean(g.write) === writing.has(s))));
+  const spare = shuffle(rng, all.filter((g) => !g.write && !main.includes(g)));
+  return build([...main, ...spare.slice(0, Math.max(0, SHORTEST - main.length))], rng);
 }
 
-export type Marked = { skill: string; right: boolean };
+/** One fresh task for each skill the learner has not yet shown. */
+export const secondChances = (all: Generator[], skills: string[], seed: number): Task[] => {
+  const rng = seeded(seed + 1);
+  return build(skills.map((s) => pick(rng, all.filter((g) => g.skill === s))), rng).map((t) => ({ ...t, key: `again-${t.key}` }));
+};
 
-/** A pass needs 80% overall, and at least one task right for every skill. */
+export type Marked = { skill: string; right: boolean; again?: boolean };
+
+/**
+ * A pass needs 80% of the main tasks, and at least one task right for every skill.
+ * A learner with 80% gets a second chance at any skill they missed. Those tasks do not change the 80%.
+ */
 export function markCheckpoint(results: Marked[]) {
   const skills: Record<string, { right: number; total: number }> = {};
   for (const r of results) {
@@ -85,10 +110,11 @@ export function markCheckpoint(results: Marked[]) {
     s.total += 1;
     if (r.right) s.right += 1;
   }
-  const right = results.filter((r) => r.right).length;
-  const passed =
-    results.length > 0 && right / results.length >= 0.8 && Object.values(skills).every((s) => s.right > 0);
-  return { right, total: results.length, passed, skills };
+  const main = results.filter((r) => !r.again);
+  const right = main.filter((r) => r.right).length;
+  const enough = main.length > 0 && right / main.length >= 0.8;
+  const missing = Object.keys(skills).filter((s) => !skills[s]!.right);
+  return { right, total: main.length, passed: enough && !missing.length, enough, missing, skills };
 }
 
 /** Builds a choice from one right answer and some tempting ones, in a random order. */

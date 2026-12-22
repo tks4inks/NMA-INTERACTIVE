@@ -1,4 +1,4 @@
-"""Record the voices for the cartoon intros, and note when each line starts and ends.
+"""Record the voices for the animated intros, and note when each line starts and ends.
 
 Setup (once, outside this repository):
     python3 -m venv voices && voices/bin/pip install sherpa-onnx numpy
@@ -27,10 +27,11 @@ import sherpa_onnx
 VOICES = {"guide": (4, 1.0), "assistant": (5, 1.06)}
 STEPS = 24  # more steps give a smoother voice
 TAKES = 6  # readings of a line before settling for the closest one
+# The listener writes some numbers as digits. These bring them back to the words of the script.
+SPOKEN = {"50%": "fifty percent", "50": "fifty", "70": "seventy", "86": "eighty-six", "100": "a hundred"}
 LINE_GAP = 0.35  # seconds of quiet between lines
 SCENE_GAP = 0.8  # and between scenes
 LIMIT = 59.0  # every intro must stay under a minute
-MOUTH_RATE = 25  # mouth shapes per second
 TIMINGS = Path("content/intro-timings.json")
 OUT = Path("public/intros")
 
@@ -60,7 +61,10 @@ def closeness(listener, audio, rate, text):
     stream = listener.create_stream()
     stream.accept_waveform(rate, audio)
     listener.decode_stream(stream)
-    script, heard = (re.sub(r"[^a-z0-9]", "", t.lower()) for t in (text, stream.result.text))
+    words = stream.result.text
+    for digits, spoken in SPOKEN.items():
+        words = re.sub(rf"(?<!\d){digits}(?!\d)", spoken, words)
+    script, heard = (re.sub(r"[^a-z0-9]", "", t.lower()) for t in (text, words))
     return difflib.SequenceMatcher(None, script, heard, autojunk=False).ratio(), stream.result.text
 
 
@@ -97,13 +101,6 @@ def speak(tts, who, text):
     return audio, out.sample_rate
 
 
-def mouth(audio, rate):
-    """How open the mouth is, as one digit from 0 to 9 for each moment."""
-    size = rate // MOUTH_RATE
-    level = np.array([np.sqrt(np.mean(audio[i : i + size] ** 2)) for i in range(0, len(audio), size)])
-    return "".join(str(int(d)) for d in np.clip(level / np.percentile(level, 92) * 9, 0, 9))
-
-
 def record(tts, listener, intro):
     pieces, lines, clock = [], [], 0.0
     for scene in intro["scenes"]:
@@ -111,7 +108,7 @@ def record(tts, listener, intro):
             audio, rate = best_take(tts, listener, line["who"], line["text"])
             gap = SCENE_GAP if i == len(scene["lines"]) - 1 else LINE_GAP
             length = len(audio) / rate
-            lines.append({"text": line["text"], "start": round(clock, 2), "end": round(clock + length, 2), "mouth": mouth(audio, rate)})
+            lines.append({"text": line["text"], "start": round(clock, 2), "end": round(clock + length, 2)})
             pieces += [audio, np.zeros(int(gap * rate), dtype=np.float32)]
             clock += length + gap
     if clock > LIMIT:
@@ -136,7 +133,7 @@ def main():
     for intro in intros:
         if not wanted or intro["lesson"] in wanted:
             timings[intro["lesson"]] = record(tts, listener, intro)
-    TIMINGS.write_text(json.dumps(timings, indent=2, ensure_ascii=False) + "\n")
+            TIMINGS.write_text(json.dumps(timings, indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

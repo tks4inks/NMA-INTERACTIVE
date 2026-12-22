@@ -587,6 +587,7 @@ h2.kicker {
 }
 
 .hints ol {
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
@@ -595,6 +596,7 @@ h2.kicker {
 }
 
 .hints li {
+  min-width: 0; /* so long code scrolls inside its box */
   padding: 0.6rem 1rem;
   border-left: 4px solid var(--tab);
   background: var(--sheet);
@@ -665,9 +667,146 @@ h2.kicker {
   grid-column: 1 / -1;
 }
 
+.slider.lit, .button-row.lit {
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+  outline: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.switch {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 44px;
+}
+
+.switch input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--accent);
+}
+
+.action[aria-pressed="true"] {
+  box-shadow: inset 0 -4px 0 var(--accent);
+}
+
+.action[aria-disabled="true"] {
+  border-color: var(--rule);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  min-height: 3.5rem;
+  font: 600 1.4rem/1.2 var(--display);
+}
+
+.formula small {
+  display: block;
+  color: var(--ink-soft);
+  font: 400 0.95rem var(--body);
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.boxes li {
+  display: grid;
+  justify-items: center;
+  padding: 0.5rem 0;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+}
+
+.boxes strong {
+  font: 600 1.6rem/1.2 var(--display);
+}
+
+.boxes .lit {
+  border-color: var(--teal);
+  box-shadow: inset 0 6px 0 var(--teal);
+}
+
+.equation {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.equation > * {
+  min-width: 0;
+}
+
+.equation h3 {
+  margin: 1.25rem 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.equation-side > h3:first-child,
+.equation > div:first-child > h3 {
+  margin-top: 0;
+}
+
+.symbols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block: 0.75rem;
+  font: 600 1.6rem/1 var(--display);
+}
+
+.symbols button {
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.symbols .raised {
+  margin: -1.4rem 0 0 -0.2rem;
+  font-size: 0.75em;
+}
+
+.symbols button[aria-pressed="true"] {
+  box-shadow: inset 0 -5px 0 var(--accent);
+}
+
+.symbols sub,
+.symbols sup {
+  font-size: 0.6em;
+}
+
+.symbol-reply {
+  min-height: 3.4rem;
+}
+
+.equation pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  font-size: 1rem;
+}
+
 .readouts {
   display: flex;
-  gap: 2.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
 }
 
 .readouts dd {
@@ -725,6 +864,11 @@ h2.kicker {
   stroke-width: 2.5;
 }
 
+.plot .bar,
+.plot .needle {
+  fill: var(--teal);
+}
+
 .plot .mark-line {
   stroke: var(--plum);
   stroke-width: 2;
@@ -741,6 +885,49 @@ h2.kicker {
   fill: var(--sheet);
   stroke: var(--teal);
   stroke-width: 3;
+}
+
+.plot .line {
+  stroke: var(--teal);
+  stroke-width: 2.5;
+}
+
+.plot .line.other {
+  stroke: var(--plum);
+}
+
+.plot .line.faint {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.plot .line.dashed {
+  stroke-dasharray: 6 5;
+}
+
+.plot .fill,
+.plot .area {
+  fill: var(--teal);
+}
+
+.plot .fill.other,
+.plot .area.other,
+.plot .dot.other {
+  fill: var(--plum);
+}
+
+.plot .fill.faint,
+.plot .dot.faint {
+  fill: var(--ink-soft);
+}
+
+.plot .fill.faint {
+  opacity: 0.45;
+}
+
+.plot .area {
+  opacity: 0.3;
 }
 
 .plot figcaption:not(.sr-only),
@@ -1027,7 +1214,7 @@ textarea,
   font-weight: 650;
 }
 
-/* The cartoon */
+/* The animated intro */
 .intro {
   border: 1px solid var(--rule);
   background: var(--sheet);
@@ -1039,6 +1226,7 @@ textarea,
 
 .intro-stage > svg {
   display: block;
+  stroke: none;
   width: 100%;
   font-family: var(--body);
 }
@@ -1093,8 +1281,12 @@ textarea,
     grid-template: auto 1fr / 1.5fr 1fr;
   }
 
-  .lab {
+  .with-lab > .lab {
     grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .equation {
+    grid-template-columns: 1.2fr 1fr;
   }
 
   .compare,
@@ -1111,4 +1303,356 @@ textarea,
   .clue.fresh {
     animation: none;
   }
+}
+
+/* Python */
+.editor .cm-editor,
+.code-block {
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--ink);
+  font: 1rem/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.editor .cm-editor {
+  border-color: var(--accent);
+}
+
+.editor .cm-editor.cm-focused {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.editor .cm-scroller {
+  min-height: 7rem;
+  font: inherit;
+}
+
+.editor .cm-gutters {
+  border: 0;
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.editor .cm-cursor {
+  border-left: 2px solid var(--ink);
+}
+
+.editor .cm-content {
+  caret-color: var(--ink);
+}
+
+.code-block {
+  max-width: 44rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+}
+
+.code-block code,
+.code-lines code {
+  font: inherit;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Long lines of code scroll inside their box, and never widen the page. */
+.code-task > *,
+.report > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.code-task > * + *,
+.report > * + * {
+  margin-top: 1rem;
+}
+
+.report h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.1rem;
+}
+
+.line-note {
+  min-height: 3.2rem;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--tab);
+  background: var(--sheet);
+}
+
+.figure {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--rule);
+}
+
+.checks {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+}
+
+.checks .ok > span {
+  color: var(--teal);
+  font-weight: 650;
+}
+
+.detail summary {
+  min-height: 44px;
+  color: var(--accent);
+  line-height: 44px;
+  cursor: pointer;
+}
+
+.detail p {
+  overflow-wrap: anywhere;
+}
+
+.code-lines code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* A program shown one step at a time */
+.trace-code {
+  margin: 0;
+  padding: 0.5rem 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  list-style: none;
+  counter-reset: line;
+}
+
+.trace-code li {
+  padding: 0.1rem 0.75rem;
+  border-left: 5px solid transparent;
+  counter-increment: line;
+  font: 1rem/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.trace-code li::before {
+  content: counter(line);
+  display: inline-block;
+  width: 1.6rem;
+  color: var(--ink-soft);
+}
+
+.trace-code .now {
+  border-left-color: var(--teal);
+  background: var(--tab);
+}
+
+.drawers + .action {
+  margin: 0.6rem 0 1rem;
+}
+
+.drawers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 3.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.drawers li {
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+}
+
+.drawers .fresh {
+  border-color: var(--teal);
+}
+
+.drawers span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.drawers strong {
+  font: 600 1.2rem/1.2 var(--display);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font: 1.15rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.tiles span {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 2.2rem;
+  border-bottom: 4px solid var(--rule);
+}
+
+.tiles .here {
+  border-bottom-color: var(--plum);
+  background: var(--tab);
+}
+
+.cells {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 0;
+  list-style: none;
+}
+
+.cells li {
+  display: grid;
+  justify-items: center;
+  padding: 0.4rem 0;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+}
+
+.cells small {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.cells .lit {
+  border-color: var(--teal);
+  box-shadow: inset 0 5px 0 var(--teal);
+}
+
+.grid-table {
+  width: 100%;
+  border-spacing: 4px;
+  text-align: center;
+}
+
+.grid-table th {
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.grid-table td[class],
+.grid-table tbody td {
+  padding: 0.45rem 0;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  font: 600 1.2rem/1.2 var(--display);
+}
+
+.grid-table tbody .lit {
+  border-color: var(--teal);
+  box-shadow: inset 0 5px 0 var(--teal);
+}
+
+/* The machine learning diagram: inputs, weights, total, output rule, prediction, error. */
+.machine {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin-block: 1.25rem;
+  padding: 0 1.35rem 0 0;
+  list-style: none;
+}
+
+.machine li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-top: 6px solid var(--teal);
+  border-radius: 4px;
+  background: var(--sheet);
+}
+
+.machine li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -1.35rem;
+  translate: 0 -50%;
+  color: var(--ink-soft);
+}
+
+.machine .weights,
+.machine .rule {
+  border-top-color: var(--plum);
+}
+
+.machine .error {
+  border-top-color: var(--ink);
+}
+
+.machine .unused {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.machine em {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0 0.5rem;
+  border-radius: 99px;
+  background: var(--tab);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.three-ways details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.three-ways summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.three-ways dt {
+  font-weight: 600;
+}
+
+.three-ways dd {
+  margin: 0 0 0.6rem;
+}
+
+.report-page {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.report-page figure {
+  margin: 1rem 0;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print,
+  .notice {
+    display: none !important;
+  }
+
+  .report-page {
+    break-inside: avoid;
+  }
+}
+
+.side-by-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }

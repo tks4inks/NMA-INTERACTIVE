@@ -115,11 +115,10 @@ export function Graph(p: { x: number; y: number; w: number; h: number; f: (u: nu
   );
 }
 
-/** A whiteboard on legs, for anything the characters explain. */
+/** A white panel for a chart. */
 export function Whiteboard({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children?: ReactNode }) {
   return (
     <g transform={`translate(${x} ${y})`} stroke="none">
-      <path d={`M20 ${h - 4} L6 ${326 - y} M${w - 20} ${h - 4} L${w - 6} ${326 - y}`} stroke="#8793a0" strokeWidth="7" strokeLinecap="round" />
       <rect x="3" y="6" width={w} height={h} rx="10" fill={paint.ink} opacity="0.14" />
       <rect width={w} height={h} rx="10" fill="#fff" stroke="#8793a0" strokeWidth="6" />
       {children}
@@ -137,33 +136,38 @@ export function Card({ w = 48, h = 56, fill = "#fff", children }: { w?: number; 
   );
 }
 
-export function Bubble({ t, x, y, lines, tail = "right" }: { t: number; x: number; y: number; lines: string[]; tail?: "left" | "right" }) {
-  const w = Math.max(...lines.map((l) => l.length)) * 12.4 + 36;
-  const h = lines.length * 29 + 22;
-  const s = tail === "right" ? 1 : -1;
+/** The mouse from the real experiment. `run` counts its steps, and `reach` lifts its front paw to the wheel. */
+export function Mouse({ x, y, t, size = 1, run, flip, reach = 0, look = 0 }: { x: number; y: number; t: number; size?: number; run?: number; flip?: boolean; reach?: number; look?: number }) {
+  const step = (o: number) => (run === undefined ? 0 : Math.sin(run * Math.PI + o) * 9);
+  const bob = run === undefined ? Math.sin(t * 3) * 0.8 : Math.abs(Math.sin(run * Math.PI)) * 3;
+  const blink = (t + 1) % 2.9 < 0.13 ? 0.1 : 1;
+  const sniff = Math.sin(t * 14) * 0.9;
+  const fur = "#b39b8b";
+  const dark = "#947b6c";
   return (
-    <Pop t={t} x={x} y={y}>
-      <path d={`M${s * (w / 2 - 50)} ${h / 2 - 4} L${s * (w / 2 - 12)} ${h / 2 + 22} L${s * (w / 2 - 22)} ${h / 2 - 6} Z`} fill="#fff" />
-      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="18" fill="#fff" />
-      {lines.map((l, i) => (
-        <Label key={l} x={0} y={-h / 2 + 35 + i * 29}>{l}</Label>
-      ))}
-    </Pop>
-  );
-}
-
-/** Bits of coloured paper falling after `t` passes zero. */
-export function Confetti({ t }: { t: number }) {
-  if (t <= 0) return null;
-  const colours = [paint.coral, paint.amber, paint.teal, paint.plum, paint.mint];
-  return (
-    <g stroke="none">
-      {Array.from({ length: 34 }, (_, i) => {
-        const fall = t * (70 + ((i * 37) % 60)) - ((i * 53) % 90);
-        if (fall < 0 || fall > 350) return null;
-        return <rect key={i} x="-4" y="-6" width="8" height="12" rx="2" fill={colours[i % 5]}
-          transform={`translate(${((i * 97) % 640) + Math.sin(t * 2 + i) * 14} ${fall}) rotate(${t * 160 + i * 40}) scale(1 ${Math.cos(t * 5 + i).toFixed(2)})`} />;
-      })}
+    <g transform={`translate(${x} ${y}) scale(${flip ? -size : size} ${size})`} strokeLinecap="round" strokeLinejoin="round" stroke="none">
+      <ellipse cx="0" cy="2" rx="50" ry="5" fill={paint.ink} opacity="0.16" />
+      <path d={`M-38 -10 Q-66 ${2 + Math.sin(t * 2.2) * 5} -74 ${-18 + Math.sin(t * 2.2 + 1) * 6} T-94 ${-26 + Math.sin(t * 2.2 + 2) * 8}`} stroke="#e3a29a" strokeWidth="4.5" fill="none" />
+      <path d={`M-24 -8 L${-26 + step(0)} -1 M20 -8 L${22 + step(2)} ${-1 - reach * 16}`} stroke={dark} strokeWidth="8" />
+      <g transform={`translate(0 ${-bob})`}>
+        <path d="M-44 -8 Q-50 -52 -8 -52 Q18 -52 34 -30 L34 -4 Q0 4 -36 0 Q-43 -1 -44 -8 Z" fill={fur} />
+        <path d="M-30 -2 Q0 -14 30 -5 Q0 3 -30 -2 Z" fill="#dccabd" />
+        <path d={`M-14 -7 L${-14 + step(3)} 0 M28 -8 L${32 + step(1) + reach * 12} ${-reach * 18}`} stroke="#e3a29a" strokeWidth="7" />
+        <g transform={`rotate(${look} 30 -28)`}>
+          <circle cx="13" cy="-58" r="14" fill={dark} />
+          <circle cx="13" cy="-58" r="9" fill="#e9b3ab" />
+          <path d="M12 -40 Q16 -56 34 -54 Q54 -44 67 -26 Q69 -18 60 -15 Q34 -8 18 -16 Q8 -26 12 -40 Z" fill={fur} />
+          <circle cx="29" cy="-60" r="14.5" fill={fur} />
+          <circle cx="30" cy="-60" r="9.5" fill="#f1c0b8" />
+          <g transform={`translate(44 -37) scale(1 ${blink})`}>
+            <circle r="5.4" fill={paint.ink} />
+            <circle cx="1.6" cy="-1.8" r="1.7" fill="#fff" />
+          </g>
+          <circle cx={67 + sniff * 0.6} cy="-24" r="4.6" fill="#dd7f7f" />
+          <path d={`M57 -20 L78 ${-26 + sniff} M57 -18 L80 ${-17 - sniff} M56 -16 L76 ${-8 + sniff}`} stroke={paint.ink} strokeWidth="1.2" opacity="0.6" />
+          <path d="M61 -16 Q56 -11 50 -14" stroke={dark} strokeWidth="2" fill="none" />
+        </g>
+      </g>
     </g>
   );
 }

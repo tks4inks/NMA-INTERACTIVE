@@ -1,0 +1,30 @@
+import { intro } from "./build.ts";
+
+/** Track G, how a machine learns, and the Qualifying Case. */
+export const introsG = [
+  intro("G1",
+    ["A machine that guesses", "A cell reacts to light and to touch. Can a machine guess how many spikes it will give?", "Assistant: Let it read out the answers we wrote down!"],
+    ["Knobs, not lists", "Give each input a knob. The knob says how much that input counts.", "Turn, add up, and out comes a guess. Then compare it with the truth.", "The gap is the error. What should happen to the knobs now?"],
+    ["Turn two knobs", "In this lesson, you will turn two knobs until the guesses fit, and then try it on a noisy day."],
+    ["Know the parts", "By the end, you can point to the inputs, the weights, the output and the error of any learning machine."]),
+  intro("G2",
+    ["Millions of knobs", "Two knobs you can turn by hand. But what about a million?", "Assistant: Take giant steps! Bigger is faster!"],
+    ["Feel the slope", "The error is like a valley, and you stand in thick fog. You can only feel the slope under you.", "So take a step downhill. Then feel again.", "The size of the step matters. Can you guess why?"],
+    ["Walk down a valley", "In this lesson, you will choose the size and the number of steps, and walk down to the smallest error."],
+    ["Let it learn", "By the end, you can take these steps by hand and in code, and spot a step that is too big."]),
+  intro("G3",
+    ["A perfect score", "This curve goes through every single point. Its error is zero.", "Assistant: The best model in the whole lab!"],
+    ["Practice and exam", "Each point holds a pattern, and some noise.", "A curve that bends enough can follow both.", "So keep some points hidden, like an exam. What will they show?"],
+    ["Bend a curve", "In this lesson, you will make a curve more and more flexible, and test it on hidden points."],
+    ["Catch memorising", "By the end, you can split data fairly, and tell a machine that learned from one that memorised."]),
+  intro("G4",
+    ["Three point seven rights", "The machine adds up its evidence for right. The total is three point seven.", "Assistant: So the mouse went right three point seven times?"],
+    ["Amounts and kinds", "Some answers are amounts. Others are one of two kinds, like left or right.", "A total can be any number, but a chance runs only from zero to one.", "So we bend the total, to make it fit. What shape does the bend have?"],
+    ["Bend the total", "In this lesson, you will shape the curve that turns a total into a chance."],
+    ["Choose between kinds", "By the end, you can tell the two sorts of answer apart, and turn any total into a chance."]),
+  intro("Q",
+    ["An empty page", "Here is an empty page. By the end, it holds a working brain cell, written by you.", "Assistant: From nothing? That will take a genius!"],
+    ["You have every part", "You know the cell and its threshold. You know loops, chance and slopes.", "Each track gave you one part. Now they click together, one step at a time.", "Every step has a check. So you always know whether it works."],
+    ["Six small steps", "You will write the cell, measure it, join it to another one, and let a machine learn its rule."],
+    ["Earn your badge", "At the end, you are an Investigator, with the first page of your own Case Report."]),
+];

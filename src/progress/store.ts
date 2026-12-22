@@ -21,11 +21,13 @@ const Progress = z.object({
   answers: z.record(z.string(), z.object({ text: z.string(), ticked: z.array(z.number()), compared: z.boolean() })),
   hints: z.record(z.string(), z.number()), // how many of the four were opened
   goals: z.record(z.string(), z.literal(true)), // labs whose goal was reached
+  code: z.record(z.string(), z.string()).default({}), // the learner's own code, for each task
   clues: z.array(z.string()),
   stars: z.array(z.string()),
   practised: z.array(z.string()),
   boards: z.array(z.string()),
   attempts: z.array(Attempt),
+  looked: z.string().default(""), // the day of the last second look, or of the first finished step
 });
 
 export type Progress = z.infer<typeof Progress>;
@@ -38,11 +40,13 @@ export const empty: Progress = {
   answers: {},
   hints: {},
   goals: {},
+  code: {},
   clues: [],
   stars: [],
   practised: [],
   boards: [],
   attempts: [],
+  looked: "",
 };
 
 /** Reads a saved copy. When the shape changes, raise VERSION and convert older copies here. */
@@ -108,10 +112,12 @@ function subscribe(listener: () => void) {
 
 export const useProgress = () => useSyncExternalStore(subscribe, current);
 
+export const day = () => new Date().toLocaleDateString("en-CA"); // such as 2027-01-31
 const once = (list: string[], item: string) => (list.includes(item) ? list : [...list, item]);
 
 export const save = {
-  finish: (key: string) => update((p) => ({ ...p, finished: { ...p.finished, [key]: true } })),
+  finish: (key: string) => update((p) => ({ ...p, looked: p.looked || day(), finished: { ...p.finished, [key]: true } })),
+  looked: () => update((p) => ({ ...p, looked: day() })),
   pick: (key: string, option: string) =>
     update((p) => ({ ...p, picks: { ...p.picks, [key]: [...(p.picks[key] ?? []), option] } })),
   answer: (key: string, answer: Progress["answers"][string]) =>
@@ -119,6 +125,7 @@ export const save = {
   hint: (key: string, count: number) =>
     update((p) => ({ ...p, hints: { ...p.hints, [key]: Math.max(count, p.hints[key] ?? 0) } })),
   goal: (key: string) => update((p) => (p.goals[key] ? p : { ...p, goals: { ...p.goals, [key]: true } })),
+  code: (key: string, text: string) => update((p) => ({ ...p, code: { ...p.code, [key]: text } })),
   clue: (id: string) => update((p) => ({ ...p, clues: once(p.clues, id) })),
   star: (key: string) => update((p) => ({ ...p, stars: once(p.stars, key) })),
   practised: (lesson: string) => update((p) => ({ ...p, practised: once(p.practised, lesson) })),

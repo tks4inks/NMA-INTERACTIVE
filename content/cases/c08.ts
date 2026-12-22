@@ -1,0 +1,373 @@
+import { hints, lesson, no, project, yes } from "../build";
+
+const RECORDING = "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(11)\ny = rng.integers(0, 2, 100)\nX = rng.normal(size=(100, 200))\nX[:, :12] += 0.5 * (2 * y[:, None] - 1)\n";
+
+const lessons = [
+  lesson({
+    id: "c08-1", title: "What did this cell see a moment ago?", minutes: 25, nmaSource: ["W1D3_T1"], needsLessons: ["F4", "G1", "G2"],
+    question: "What did this cell see a moment ago?",
+    scene: "A lamp flickers at random in front of an eye cell. Light, dark, dark, light. Your assistant lays the spikes next to the flicker. \"It fires when it's dark, and when it's light. It fires whenever it wants.\" You remember that signals need time to travel. Perhaps the cell isn't answering what is there now.",
+    predict: {
+      prompt: "You want to predict the cell's next spikes. What should you look at?",
+      options: [
+        no("The light at this very moment.", "answers-at-once", "How long does it take, from the light to the spike?"),
+        yes("The light in the last fifth of a second.", "Does each moment in that stretch count equally?"),
+        no("The average light of the day.", "average-light-counts", "Would two different flickers with one average give the same spikes?"),
+      ],
+      hints: hints("Do you laugh at a joke before or after you hear it?", "After it. The spike follows the light by some time.", "You hear thunder now. What does it tell you about, now or a few seconds ago?", "This is a guess, so any answer lets you continue. In the lab, you will weigh the recent past."),
+    },
+    lab: {
+      lab: "look-back-in-time", goal: ["solved", 3],
+      task: "The upper chart holds your weights: how much the light counted, so many milliseconds ago. For each moment, the weights and the light are multiplied and added up. That gives the line in the lower chart. The bars are the real spikes.",
+      hints: hints("When is the match highest?", "Go through the moments one by one, first with light, then with dark. Add the opposite taste last.", "Move a stencil along a pattern until it fits.", "First: 60 milliseconds ago, light. Second: 0.5 on the last slider. Third: switch to dark."),
+    },
+    confront: { finding: "The best match came with light 60 milliseconds ago. With dark before that, it rose from 0.58 to 0.72. The light of this very moment told you nearly nothing.", ask: "So what is this cell really looking for?" },
+    explain: {
+      ask: "How can a list of weights describe what a cell answers to?",
+      keyIdeas: ["Each weight belongs to one moment in the recent past", "Multiply the light by the weights, and add up", "A large sum predicts many spikes", "The weights show what the cell is waiting for"],
+      sample: "I give each moment in the past a weight. If the light was on when the weight is large, the sum goes up, and I expect spikes. The weights that fit best show the pattern that the cell likes. Here it is: first dark, then light.",
+    },
+    name: {
+      term: "Receptive field",
+      meaning: "The pattern that makes a cell respond, written as weights. Here, the pattern lies in time. A keyhole is like that: it tells you the shape of the key. But a cell also answers to keys that nearly fit. And real cells change their taste when the light gets brighter.",
+      equation: {
+        spoken: "The drive is each weight times the light at that moment, added up.",
+        numbers: "Weights 1 and −0.5, light 1 and −1: 1 + 0.5 = 1.5",
+        parts: [{ show: "drive", means: "How well the recent light suited the cell." }, "=", { show: "Σ", means: "Add up over the recent past." }, { show: "w[k]", means: "How much the light counts, k steps ago.", lab: "Strongest moment" }, "×", { show: "light[t − k]", means: "The light k steps before now." }],
+        code: "drive = X @ w",
+      },
+    },
+    machine: {
+      lead: "The machine again. This time, its inputs are moments in the past.",
+      parts: { inputs: "The light in each of the last ten steps", weights: "One for each step back", total: "The drive: all of them added up", rule: "None yet. That comes next", prediction: "Spikes", error: "How badly the prediction matches" },
+      changed: ["inputs"],
+      words: [{ word: "Feature", life: "Size, age and street, when you guess the price of a house.", here: "The light at one moment in the past.", without: "The machine would have nothing to weigh." }, { word: "Weight", life: "How much the street counts for the price.", here: "How much the light 60 milliseconds ago counts.", without: "Every moment would count the same, and no pattern could show." }],
+    },
+    transfer: {
+      prompt: "The best weights of another cell are all close to 0. What can you say?",
+      options: [
+        no("The cell is dead.", "no-fit-no-function", "Did you look at its spikes, or only at how they follow the light?"),
+        yes("The flicker tells you little about this cell's spikes.", "What else could it be waiting for?"),
+        no("The cell likes everything equally.", "zero-is-equal", "What would the sum be, whatever the light does?"),
+      ],
+      hints: hints("What does the sum do, if all weights are 0?", "It stays 0, whatever the light does. So the model can't predict anything.", "If the price of a house doesn't depend on its colour, the weight for colour is 0.", "This cell may care about sound, movement or colour. The model only knows about brightness."),
+    },
+    code: [{
+      level: "fill", packages: ["numpy"],
+      task: "The cell answers the light of 3 steps ago. Build a table X with one column for each step back, from 0 to 5. np.roll(light, k) moves the light k steps later. Then let least squares find the weights.",
+      starter: "import numpy as np\nrng = np.random.default_rng(10)\nlight = rng.choice([-1, 1], size=2000)\nspikes = rng.poisson(np.exp(0.2 + 0.6 * np.roll(light, 3)))\n\nX = np.column_stack([np.roll(light, k) for k in ___])\nw = np.linalg.lstsq(X, spikes - spikes.mean(), rcond=None)[0]\nprint(np.round(w, 2))\n",
+      solution: "import numpy as np\nrng = np.random.default_rng(10)\nlight = rng.choice([-1, 1], size=2000)\nspikes = rng.poisson(np.exp(0.2 + 0.6 * np.roll(light, 3)))\n\nX = np.column_stack([np.roll(light, k) for k in range(6)])\nw = np.linalg.lstsq(X, spikes - spikes.mean(), rcond=None)[0]\nprint(np.round(w, 2))\n",
+      notes: { "w = np.linalg.lstsq(X, spikes - spikes.mean(), rcond=None)[0]": "Least squares from Case 2. The mean is taken away first, so that only the ups and downs are left.", "spikes = rng.poisson(np.exp(0.2 + 0.6 * np.roll(light, 3)))": "A made-up cell that likes light, three steps ago." },
+      tests: [
+        { name: "There is one column for each step back", code: "assert X.shape == (2000, 6)", ask: "How do you count from 0 to 5?" },
+        { name: "The third step back has by far the largest weight", code: "import numpy as np\nassert np.argmax(w) == 3 and w[3] > 5 * np.max(np.abs(np.delete(w, 3)))", ask: "Does column number k hold the light from k steps ago?" },
+      ],
+      hints: hints("Which values does k need to take?", "0, 1, 2, 3, 4 and 5.", "For ten steps back: for k in range(10).", "The gap is range(6)"),
+    }],
+    clue: ["c8-past", "A neuron's response can be a weighted sum of the recent past. The weights show what it waits for."],
+  }),
+  lesson({
+    id: "c08-2", title: "Can a neuron fire minus two spikes?", minutes: 20, nmaSource: ["W1D3_T1"], needsLessons: ["B6", "D4", "G4"],
+    question: "Can a neuron fire minus two spikes?",
+    scene: "Your prediction for the next moment is ready: minus 2 spikes. Your assistant writes it down without blinking. \"The computer has calculated it.\" You try to imagine a cell that takes two spikes back. Something about the straight line doesn't fit this kind of data.",
+    predict: {
+      prompt: "The model predicts spike counts below 0. What would you change?",
+      options: [
+        no("Nothing. It's only a small mistake.", "impossible-is-fine", "Would you accept a forecast of minus 3 millimetres of rain?"),
+        no("Set every number below 0 to 0, and carry on.", "clip-is-enough", "Would the rest of the line fit the data then?"),
+        yes("Bend the output, so that it can never go below 0.", "Which bend have you met already?"),
+      ],
+      hints: hints("Which numbers can a spike count take?", "0, 1, 2 and so on. A straight line doesn't know that.", "A shop can sell few loaves or many, but never minus five.", "This is a guess, so any answer lets you continue. In the lab, you will compare a straight rule with a bent one."),
+    },
+    lab: {
+      lab: "straight-or-bent", goal: ["solved", 3],
+      task: "Each dot is one moment: how well the light suited the cell, and how often it fired. Choose the rule that turns the match into spikes, and fit it.",
+      hints: hints("What does the line do at the far left?", "It goes below 0, because it can't bend. The bent rule flattens out there.", "A slide in a playground: steep in the middle, and flat at the end.", "First: weight 1.7, start 2.8. Second: the bent rule, 0.7 and 0.3. Third: start 0.8."),
+    },
+    confront: { finding: "The best straight line predicted −2.3 spikes at the left. The bent rule stayed above 0 everywhere, and climbed on the right as steeply as the data.", ask: "Which part of the machine did you change: the weights, or what comes after them?" },
+    explain: {
+      ask: "Why should the rule at the end suit the kind of data? What does the bent rule do with an extra step?",
+      keyIdeas: ["Spike counts can't be below 0", "The exponential turns any number into one above 0", "Adding inside becomes multiplying outside", "Counts also vary more when they are larger"],
+      sample: "The sum can be anything, even below 0. But a count can't. So I send the sum through a rule that always gives something positive. With that rule, one step more in the sum multiplies the spikes, and doesn't only add a few.",
+    },
+    name: {
+      term: "Poisson GLM",
+      meaning: "A weighted sum, then an exponential, then counts that vary like raindrops. GLM is short for generalised linear model. The ending suits the data, as a bowl suits soup. But a cook sees the food. You must know your data.",
+      equation: {
+        spoken: "The expected count is e, raised to the weighted sum.",
+        numbers: "Sum 0.3 + 0.7 × 2 = 1.7: e to the 1.7 is about 5.5 spikes",
+        parts: [{ show: "rate", means: "How many spikes to expect. Never below 0." }, "= exp(", { show: "b", means: "The start: how often it fires with no drive.", lab: "Start" }, "+", { show: "w", means: "How strongly the drive counts.", lab: "Weight" }, "×", { show: "drive", means: "How well the light suited the cell." }, ")"],
+        code: "rate = np.exp(b + w * drive)",
+      },
+    },
+    transfer: {
+      prompt: "You want to predict the chance of rain tomorrow. Which ending suits it?",
+      options: [
+        no("A straight line.", "impossible-is-fine", "What would a chance of 130% mean?"),
+        no("The exponential, as for spikes.", "one-bend-fits-all", "It never goes below 0. Does it stay below 100%?"),
+        yes("The S-curve from lesson G4.", "Which kind of question will come up in the next investigation?"),
+      ],
+      hints: hints("Between which two numbers must a chance lie?", "Between 0 and 1. The rule must flatten at both ends.", "The exponential is flat at one end only.", "The S-curve, or sigmoid. It squeezes any number into 0 to 1."),
+    },
+    code: [{
+      level: "write", packages: ["numpy"],
+      task: "Write loglik(w, b): make rate = exp(b + w * drive), and return the sum of counts * log(rate) − rate. Then try all the weights in tries with b = 0.3, and store the best in best.",
+      starter: "import numpy as np\nrng = np.random.default_rng(12)\ndrive = rng.normal(size=500)\ncounts = rng.poisson(np.exp(0.3 + 0.7 * drive))\ntries = np.arange(0, 1.5, 0.05)\n",
+      solution: "import numpy as np\nrng = np.random.default_rng(12)\ndrive = rng.normal(size=500)\ncounts = rng.poisson(np.exp(0.3 + 0.7 * drive))\ntries = np.arange(0, 1.5, 0.05)\n\ndef loglik(w, b):\n    rate = np.exp(b + w * drive)\n    return np.sum(counts * np.log(rate) - rate)\n\nbest = tries[np.argmax([loglik(w, 0.3) for w in tries])]\nprint(best)\n",
+      tests: [
+        { name: "loglik scores a pair of weights", code: "import numpy as np\nr = np.exp(0.1 + 0.4 * drive)\nassert abs(loglik(0.4, 0.1) - np.sum(counts * np.log(r) - r)) < 1e-6", ask: "Is the rate taken away inside the sum, for each moment?" },
+        { name: "The best weight is close to 0.7", code: "assert abs(best - 0.7) < 0.11", ask: "Do you look for the largest log-likelihood, and not the smallest?" },
+      ],
+      hints: hints("Which two steps does the function have?", "First the rate for each moment, then one sum over all moments.", "To find the best price: prices[np.argmax([profit(p) for p in prices])].", "rate = np.exp(b + w * drive), and return np.sum(counts * np.log(rate) - rate). Then best = tries[np.argmax([loglik(w, 0.3) for w in tries])]."),
+    }],
+    clue: ["c8-bend", "The output rule should suit the data. Counts need a rule that never goes below 0."],
+  }),
+  lesson({
+    id: "c08-3", title: "How do neurons vote left or right?", minutes: 25, nmaSource: ["W1D3_T2"], needsLessons: ["F4", "G4"],
+    question: "How do neurons vote left or right?",
+    scene: "Now you turn the question round. Before, you used the world to predict spikes. Today, you use spikes to predict the mouse: will it turn the wheel left or right? Your assistant picks the loudest neuron. \"This one knows.\" You suspect that many neurons each know a little.",
+    predict: {
+      prompt: "Neuron B fires more before a left turn. How can it help you to predict right turns?",
+      options: [
+        no("It can't. You need neurons that like right.", "only-likers-help", "If you hear that somebody votes against a plan, do you learn nothing?"),
+        yes("Give it a vote with a minus.", "What would a neuron with a vote of 0 mean?"),
+        no("Ignore it, unless it is loud.", "loud-knows-best", "Does a loud neuron know more about left and right?"),
+      ],
+      hints: hints("What does it tell you, if B is silent?", "That left is less likely. So right is more likely.", "If the umbrella seller is in a good mood, you don't pack for the beach.", "This is a guess, so any answer lets you continue. In the lab, you will hand out the votes."),
+    },
+    lab: {
+      lab: "three-voters", goal: ["solved", 3],
+      task: "Each dot is one trial. On the left half are trials in which the mouse went left, and on the right half those in which it went right. The higher a dot, the more your vote believes in \"right\". Give each neuron its vote.",
+      hints: hints("Where should the dots be, in the left half?", "Low there, and high in the right half. Try each neuron alone.", "On a jury, one member is always for, one always against, and one sleeps.", "First: A = 1, C = 0. Second: B = −1. Third: C = −0.5."),
+    },
+    confront: { finding: "A alone got 88% right. With B against it, the surprise fell from 0.59 to 0.41 bits. When C joined in, it rose again.", ask: "What does the size of a vote say, and what does its sign say?" },
+    explain: {
+      ask: "How do you get from the spikes of several neurons to a chance of \"right\"?",
+      keyIdeas: ["Each neuron's activity is multiplied by its vote", "All votes are added up", "The S-curve turns the total into a chance", "Above one half, you guess right"],
+      sample: "I multiply each neuron's activity by its vote and add everything up. If the total is high, the S-curve gives a chance near 1, and I say right. A minus vote pulls towards left. A neuron that doesn't care gets 0.",
+    },
+    name: {
+      term: "Decoder",
+      meaning: "A rule that reads something about the world, or a choice, out of brain activity. This one is called logistic regression: a weighted vote, then the S-curve. It is like reading a room by its faces. But a decoder is our reader. That doesn't show that the brain reads it in the same way.",
+      equation: {
+        spoken: "The chance of right is the squash of the weighted vote.",
+        numbers: "Votes 1 and −1, activity 2 and 0.5: squash(1.5) = 0.82",
+        parts: [{ show: "p(right)", means: "The chance that the mouse goes right." }, "= σ(", { show: "Σ w × x", means: "Each neuron's vote times its activity, added up.", lab: "Vote of neuron A" }, "+", { show: "b", means: "The lean of the vote, before anybody speaks." }, ")"],
+        code: "p = 1 / (1 + np.exp(-(X @ w + b)))",
+      },
+    },
+    machine: {
+      lead: "Look what stayed the same. Only the two ends of the machine have changed.",
+      parts: { inputs: "Spike counts of the neurons", weights: "One vote for each neuron", total: "All votes added up", rule: "The S-curve", prediction: "The chance of \"right\"", error: "The surprise at what the mouse did" },
+      changed: ["inputs", "rule", "prediction", "error"],
+      words: [{ word: "Prediction", life: "\"70% chance of rain.\"", here: "\"70% chance that it goes right.\"", without: "You could describe the data, but never be caught out." }, { word: "Loss", life: "The points you lose for a bad forecast.", here: "How surprised the vote is by the real choice.", without: "Nothing would tell the weights which way to move." }],
+    },
+    transfer: {
+      prompt: "The decoder says: 0.7 for right. The mouse goes left. Was the decoder mistaken?",
+      options: [
+        no("Yes. It said right.", "chance-is-verdict", "How often should left happen, if the chance of right is 0.7?"),
+        yes("Not from this one trial. Look at many trials with 0.7.", "What share of them should be right turns?"),
+        no("No, because the mouse was 70% left.", "chance-is-share-of-one", "Can one turn be 70% of anything?"),
+      ],
+      hints: hints("What does a forecast of 70% rain mean, if it stays dry?", "It should stay dry on 3 days out of 10 with this forecast.", "Collect all days with \"70%\", and count the wet ones.", "One trial can't settle it. Out of 100 trials at 0.7, about 70 should be right turns."),
+    },
+    code: [{
+      level: "write", packages: ["numpy"],
+      task: "Write squash(z), which returns 1 / (1 + e to the −z). Then let the neurons vote: store the chances squash(X @ w) in p, and the share of trials where (p > 0.5) equals y in correct.",
+      starter: "import numpy as np\nrng = np.random.default_rng(13)\ny = rng.integers(0, 2, 200)\nX = rng.normal(size=(200, 3)) + np.outer(2 * y - 1, [0.8, -0.8, 0])\nw = np.array([1.5, -1.5, 0])\n",
+      solution: "import numpy as np\nrng = np.random.default_rng(13)\ny = rng.integers(0, 2, 200)\nX = rng.normal(size=(200, 3)) + np.outer(2 * y - 1, [0.8, -0.8, 0])\nw = np.array([1.5, -1.5, 0])\n\ndef squash(z):\n    return 1 / (1 + np.exp(-z))\n\np = squash(X @ w)\ncorrect = np.mean((p > 0.5) == y)\nprint(correct)\n",
+      tests: [
+        { name: "squash turns 0 into one half", code: "assert squash(0) == 0.5 and 0.73 < squash(1) < 0.74", ask: "Is there a minus before z?" },
+        { name: "There is one chance for each trial", code: "assert p.shape == (200,) and p.min() > 0 and p.max() < 1", ask: "Do you multiply the table X by the votes w?" },
+        { name: "The vote is right in more than 80% of the trials", code: "assert 0.8 < correct < 1", ask: "Do you compare p > 0.5 with y, and take the mean?" },
+      ],
+      hints: hints("What are the two steps from spikes to a guess?", "Add up the votes, X @ w, and squash the total.", "For a share of matches: np.mean(guess == truth).", "def squash(z): return 1 / (1 + np.exp(-z)). Then p = squash(X @ w), and correct = np.mean((p > 0.5) == y)."),
+    }],
+    clue: ["c8-vote", "A decoder is a weighted vote, squashed into a chance. That we can read a choice doesn't show how the brain reads it."],
+  }),
+  lesson({
+    id: "c08-4", title: "Why is 100% bad news?", minutes: 25, nmaSource: ["W1D3_T2"], needsLessons: ["G3"],
+    question: "Why is 100% bad news?",
+    scene: "More neurons, better decoder. That is what your assistant thinks, and gives a vote to all 200 of them. The decoder now gets every one of the 100 trials right. They run off to order a cake: \"We can read the mouse's mind!\" You ask which trials it was tested on.",
+    predict: {
+      prompt: "A decoder with 200 neurons gets all of its 100 training trials right. How will it do on new trials?",
+      options: [
+        no("Also 100%.", "perfect-training", "What did the curve with nine bends do in Case 2?"),
+        yes("Worse. It had enough knobs to memorise.", "How many knobs did it have for each trial?"),
+        no("Even better, with some more practice.", "practice-more", "What would it get better at?"),
+      ],
+      hints: hints("How many votes can it set, and how many trials must it explain?", "200 votes for 100 trials. That is two knobs for each trial.", "Give somebody enough excuses, and they can explain anything that has happened.", "This is a guess, so any answer lets you continue. In the lab, you will add neurons one group at a time."),
+    },
+    lab: {
+      lab: "many-voters", goal: ["solved", 3],
+      task: "The decoder was fitted to 100 trials. The slider decides how many neurons may vote. The dashed line across marks a lazy rival that always says \"right\".",
+      hints: hints("Which of the two scores can be memorised?", "The training score only ever climbs. The hidden one has a top.", "A pupil who has learned the answers by heart shines at the old exam.", "First: 40 neurons. Second: show the hidden trials. Third: 20 neurons."),
+    },
+    confront: { finding: "From 40 neurons on, the training score was 100%. On hidden trials, 20 neurons did best with 81%, and 200 neurons got 76%.", ask: "Which single number belongs in the report?" },
+    explain: {
+      ask: "How can 200 votes get every training trial right, although most of these neurons know nothing?",
+      keyIdeas: ["By luck, some noise lines up with the choices", "With enough votes, luck can be combined to fit any trial", "On new trials, that luck is gone", "So only hidden trials count"],
+      sample: "Most of the neurons only make noise. But with 200 of them, there is always some that happened to be loud on the right trials. The fit uses all these accidents until every trial comes out right. On new trials, the accidents are different ones.",
+    },
+    name: {
+      term: "Overfitting",
+      meaning: "Fitting the accidents of the training data as if they were rules. The danger is greatest with more features than trials, as in most brain recordings. It is like seeing shapes in clouds: with enough clouds, you will find a horse. But a cloud fools only you. An overfitted decoder comes with a perfect score, and fools everybody.",
+    },
+    machine: {
+      lead: "Nothing in the machine is new. But where the trials come from has changed: some train the votes, and others test them.",
+      parts: { inputs: "Up to 200 neurons", weights: "Up to 200 votes", total: "All votes added up", rule: "The S-curve", prediction: "The chance of \"right\"", error: "Counted twice: in training, and on hidden trials" },
+      changed: ["inputs", "weights", "error"],
+      words: [{ word: "Training set", life: "Old exams, to practise with.", here: "The 100 trials to which the votes are fitted.", without: "All votes would stay at 0." }, { word: "Test set", life: "The new exam.", here: "The 400 trials that the votes have never seen.", without: "You couldn't tell learning from memorising." }],
+    },
+    transfer: {
+      prompt: "Which report would you trust most?",
+      options: [
+        no("\"99% correct on our data!\"", "perfect-training", "Was that the data it had learned from?"),
+        yes("\"78% on hidden trials. Always guessing right gets 57%.\"", "What else would you like to know?"),
+        no("\"We used 5000 neurons.\"", "more-neurons-better", "What did more neurons do to the hidden score?"),
+      ],
+      hints: hints("Which one says what it was tested on, and what it must beat?", "Look for hidden trials and a baseline.", "\"I jumped higher than anybody\" needs a bar, and somebody who measured.", "The second. It has a hidden test and a lazy rival to compare with."),
+    },
+    code: [{
+      level: "fill", packages: ["numpy", "scikit-learn"],
+      task: "scikit-learn has a ready-made decoder. Fit it to all 100 trials, and store its score on the same trials in seen. Then fill in the cross-validation: hand over the decoder, X and y, with cv=5.",
+      starter: `${RECORDING}\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X, y)\nseen = model.score(X, y)\nunseen = cross_val_score(___, cv=5).mean()\nprint(seen, unseen)\n`,
+      solution: `${RECORDING}\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X, y)\nseen = model.score(X, y)\nunseen = cross_val_score(model, X, y, cv=5).mean()\nprint(seen, unseen)\n`,
+      notes: { "X[:, :12] += 0.5 * (2 * y[:, None] - 1)": "Only the first 12 of 200 neurons carry a signal.", "seen = model.score(X, y)": "The score on the trials that it has learned from." },
+      tests: [
+        { name: "It gets all of its own trials right", code: "assert seen == 1", ask: "Did you leave the line with model.fit as it was?" },
+        { name: "It does worse on trials it has not seen", code: "assert 0.6 < unseen < 0.95", ask: "The three things go in this order: the decoder, the table, the choices. Are they all there?" },
+      ],
+      hints: hints("What does it need, to fit five times and test five times?", "The decoder, the activity and the choices.", "For another decoder: cross_val_score(tree, data, answers, cv=5).", "The gap is model, X, y"),
+    }],
+    clue: ["c8-memorise", "More neurons than trials makes memorising easy. A perfect training score proves nothing."],
+  }),
+  lesson({
+    id: "c08-5", title: "What if weights cost something?", minutes: 25, nmaSource: ["W1D3_T2"], needsLessons: ["G2", "G3"],
+    question: "What if weights cost something?",
+    scene: "You want to keep all 200 neurons in the race, but no more memorising. Your assistant has an idea from a parking garage: \"Make them pay!\" It is a joke, and it is a good idea. If every vote costs something, a neuron will only vote if it is worth it.",
+    predict: {
+      prompt: "You charge a price for each vote. What will the decoder do?",
+      options: [
+        no("Stop working.", "price-breaks-it", "What if a vote saves more error than it costs?"),
+        yes("Keep the votes that help most, and shrink the rest.", "Will the rest go to exactly 0?"),
+        no("Give everybody the same vote.", "price-makes-equal", "Do all neurons help equally?"),
+      ],
+      hints: hints("When would you still park, if parking got expensive?", "Only when it is really worth it. The useless trips go first.", "Pack a suitcase that costs by weight. The third pair of shoes stays home.", "This is a guess, so any answer lets you continue. In the lab, you will set the price."),
+    },
+    lab: {
+      lab: "price-of-votes", goal: ["solved", 3],
+      task: "Each bar is the vote of one neuron, out of 200. Only the first 16 really carry a signal. That is something you never know in real life. Raise the price, and try both kinds.",
+      hints: hints("Which kind of price makes votes exactly 0?", "A price on the square is tiny for small votes, so they survive. A price on the vote itself hits small votes too.", "A tax on luxury spares the poor. A fee for each person doesn't.", "First: price 5 on the square. Second: the other price, at 5. Third: price 8."),
+    },
+    confront: { finding: "With a price on the square, all votes shrank and none vanished. With a price on each vote, 185 of 200 fell silent, and the hidden score held at 77%.", ask: "Which of the two decoders would you rather explain to somebody?" },
+    explain: {
+      ask: "Why can a price on votes help against memorising? How do the two prices differ?",
+      keyIdeas: ["Accidents save little error, so they aren't worth their price", "The square hits large votes hardest, and leaves many small ones", "A price on the vote itself pushes small ones to exactly 0", "The size of the price must be chosen on data that is not the final test"],
+      sample: "A vote that only explains one accident saves little, so with a price it shrinks. If I tax the square, big votes pay most, and small ones nearly nothing, so they all stay. If I tax each vote directly, many aren't worth it and go to zero.",
+    },
+    name: {
+      term: "Regularisation",
+      meaning: "Adding a price for large weights. A price on squares is called L2 or ridge. A price on the plain size is called L1 or lasso. It is like a word limit for an essay. But here, you find the limit by cross-validation.",
+      equation: {
+        spoken: "The total is the loss, plus the price times the size of all weights.",
+        numbers: "Loss 0.4, price 0.1, weights 1 and −2: 0.4 + 0.1 × 3 = 0.7",
+        parts: [{ show: "total loss", means: "What training now tries to make small." }, "=", { show: "loss", means: "How surprised the vote is by the choices." }, "+", { show: "β", means: "The price. At 0, votes are free.", lab: "How high the price is" }, "×", { show: "Σ|w|", means: "The sizes of all votes, added up." }],
+        code: "total = loss + beta * np.sum(np.abs(w))",
+      },
+    },
+    transfer: {
+      prompt: "Two neurons say exactly the same thing. A price on each vote silences one of them. What does that show about the silent one?",
+      options: [
+        no("It carries no information.", "silent-means-useless", "Would it have done as well as its twin?"),
+        yes("Only that it wasn't needed beside its twin.", "What would happen if you removed the twin?"),
+        no("It is damaged.", "silent-means-useless", "Is the vote a property of the neuron, or of our decoder?"),
+      ],
+      hints: hints("Would you pay twice for the same news?", "No. One of the two is enough, and it hardly matters which.", "You cancel one of two identical newspapers. The one you cancelled wasn't worse.", "The weight belongs to the decoder, and not to the neuron. A vote of 0 doesn't mean that it knows nothing."),
+    },
+    code: [{
+      level: "fill", packages: ["numpy", "scikit-learn"],
+      task: "In scikit-learn, C is the opposite of the price: a small C means a high price. l1_ratio=1 puts the price on each vote as it is. Fit both decoders, and count the votes that are exactly 0 in each.",
+      starter: `${RECORDING}\nridge = LogisticRegression(l1_ratio=0, C=0.1, solver="liblinear").fit(X, y)\nlasso = LogisticRegression(l1_ratio=1, C=0.1, solver="liblinear").fit(X, y)\n\ndef silent(model):\n    return np.sum(model.coef_ == ___)\n\nprint(silent(ridge), silent(lasso))\n`,
+      solution: `${RECORDING}\nridge = LogisticRegression(l1_ratio=0, C=0.1, solver="liblinear").fit(X, y)\nlasso = LogisticRegression(l1_ratio=1, C=0.1, solver="liblinear").fit(X, y)\n\ndef silent(model):\n    return np.sum(model.coef_ == 0)\n\nprint(silent(ridge), silent(lasso))\n`,
+      notes: { "def silent(model):": "model.coef_ holds the 200 votes of a fitted decoder." },
+      tests: [
+        { name: "Ridge silences nobody", code: "assert silent(ridge) == 0", ask: "Which value does a silent neuron's vote have?" },
+        { name: "Lasso silences most of them", code: "assert silent(lasso) > 150", ask: "Do you compare the votes with 0?" },
+      ],
+      hints: hints("When is a neuron silent in the vote?", "When its vote is exactly 0.", "To count the empty boxes: np.sum(boxes == 0).", "The gap is 0"),
+    }],
+    clue: ["c8-price", "A penalty keeps a model simple. One kind shrinks all weights, and another switches neurons off."],
+  }),
+];
+
+export const c08 = {
+  number: 8,
+  lessons,
+  board: {
+    track: "8",
+    title: "Can you read the mouse's mind?",
+    intro: "A journalist is on the phone. \"You can read minds, I hear?\" Five answers will save the day. Some of the cards belong to the assistant, and they are mistaken.",
+    decoys: [
+      { id: "x8-perfect", text: "100% correct on the training trials means success." },
+      { id: "x8-cause", text: "A large weight means that this neuron causes the choice." },
+      { id: "x8-brain", text: "If we can decode a choice, we know how the brain reads it." },
+    ],
+    blanks: [
+      { id: "b1", prompt: "What does a neuron's spike tell you about the world?", answer: "c8-past", ask: "Which card looks at the last moments?" },
+      { id: "b2", prompt: "Why do you need such an odd curve at the end?", answer: "c8-bend", ask: "Which card knows about counts?" },
+      { id: "b3", prompt: "So how do you get the choice out of the neurons?", answer: "c8-vote", ask: "Which card holds an election?" },
+      { id: "b4", prompt: "You had 100% at first! Why don't you print that?", answer: "c8-memorise", ask: "Which card warns about too many voters?" },
+      { id: "b5", prompt: "And how did you keep it honest?", answer: "c8-price", ask: "Which card charges money?" },
+    ],
+    solved: "The headline reads: \"No mind reading, but a fair guess\". That was your first decoder. You will need it again in the finale.",
+  },
+  report: project({
+    id: "c08-report", title: "My first choice decoder", minutes: 20, nmaSource: [], figure: "c08",
+    question: "How well can the neurons' activity predict the choice?",
+    beats: [
+      { kind: "scene", text: "Your page compares four scores on 400 hidden trials: always guessing the commoner side, 20 neurons, all 200 neurons, and 200 neurons with a price on each vote. The thin lines show how far each score could be off by luck. This page is the starting point of your finale." },
+      { kind: "explain", ask: "How good is your decoder? What did it have to beat, and on which trials?", keyIdeas: ["About 80% on hidden trials", "Always guessing right gets 57%", "20 neurons did as well as 200, or better", "The training score isn't on the page, for a reason"], sample: "On trials it had never seen, my decoder guessed right in about 8 of 10. Always saying right would get 57%. So the neurons do tell something about the choice, and 20 of them are enough." },
+      { kind: "explain", ask: "What does the decoder not show, about large votes and about the brain itself?", keyIdeas: ["A large vote doesn't mean that the neuron causes the choice", "The brain may read these neurons in another way, or not at all", "A chance of 0.7 is not a verdict"], sample: "A neuron with a big vote may only go along with the choice, like a smoke cloud with a fire. And that I can read the choice there doesn't mean the mouse uses the same neurons. For that, somebody would have to change their activity." },
+      { kind: "clue", clueId: "c8-page", text: "I have a decoder with a hidden test and a baseline, and I know what it can't tell me." },
+    ],
+  }),
+  misconceptions: {
+    "answers-at-once": { belief: "A cell answers what is there at this very moment.", tempting: "Seeing feels instant.", counterexample: "The best match was with the light 60 milliseconds ago." },
+    "average-light-counts": { belief: "Only the average light matters to an eye cell.", tempting: "Eyes measure brightness.", counterexample: "It waited for a change from dark to light." },
+    "no-fit-no-function": { belief: "A cell that the model can't predict does nothing.", tempting: "The model saw nothing.", counterexample: "It may care about things the model wasn't given." },
+    "zero-is-equal": { belief: "Weights of 0 mean that everything counts equally.", tempting: "They are all the same.", counterexample: "With zeros, nothing counts at all." },
+    "impossible-is-fine": { belief: "Impossible predictions are only small mistakes.", tempting: "The line fits well elsewhere.", counterexample: "The best line predicted minus 2.3 spikes." },
+    "clip-is-enough": { belief: "It's enough to set impossible predictions to 0.", tempting: "It's quick.", counterexample: "The line would still miss the steep climb on the right." },
+    "one-bend-fits-all": { belief: "One output rule fits every kind of data.", tempting: "It worked for spikes.", counterexample: "The exponential would give a chance of rain of 300%." },
+    "only-likers-help": { belief: "Only neurons that like right can help to predict right.", tempting: "They say yes to right.", counterexample: "B liked left, and its minus vote improved the guess." },
+    "loud-knows-best": { belief: "The loudest neuron knows most.", tempting: "It is the easiest to notice.", counterexample: "Loudness says nothing about whether it differs between left and right." },
+    "chance-is-verdict": { belief: "A chance of 0.7 for right means that the answer is right.", tempting: "0.7 is more than half.", counterexample: "In 3 of 10 such trials, the mouse should go left." },
+    "chance-is-share-of-one": { belief: "A chance of 0.7 describes a part of one choice.", tempting: "70% of something sounds like a part.", counterexample: "One trial ends left or right, and never 70% right." },
+    "perfect-training": { belief: "100% on the training trials means success.", tempting: "You can't do better.", counterexample: "200 neurons had 100% in training, and 76% on hidden trials." },
+    "practice-more": { belief: "More training on the same data always improves a model.", tempting: "Practice makes perfect.", counterexample: "It gets better at those trials, and not at new ones." },
+    "more-neurons-better": { belief: "A decoder with more neurons is a better one.", tempting: "More voters, more wisdom.", counterexample: "20 neurons beat 200 on hidden trials." },
+    "price-breaks-it": { belief: "A price on weights ruins a model.", tempting: "It makes the training score worse.", counterexample: "15 paying voters did as well as 200 free ones." },
+    "price-makes-equal": { belief: "A price makes all votes equal.", tempting: "Everybody pays.", counterexample: "The helpful neurons kept large votes." },
+    "silent-means-useless": { belief: "A neuron with a weight of 0 carries no information.", tempting: "The decoder threw it out.", counterexample: "It may have been the twin of a neuron that stayed." },
+  },
+  words: {
+    "receptive field": "The pattern in the world, or in time, that makes a cell respond.",
+    feature: "One thing about each example that a model may use as an input.",
+    drive: "The weighted sum before the output rule: how strongly the input pushes the cell.",
+    "w[k]": "The weight for the input k steps ago.",
+    "light[t − k]": "The light k steps before now.",
+    "Poisson GLM": "A model of counts: a weighted sum, then an exponential, then counts that vary by chance.",
+    GLM: "Short for generalised linear model: a weighted sum with an output rule that suits the data.",
+    rate: "How many spikes to expect in a stretch of time.",
+    decoder: "A rule that reads something about the world, or a choice, out of brain activity.",
+    "logistic regression": "A weighted vote, squashed into a chance between 0 and 1.",
+    "p(right)": "The chance that the mouse goes right.",
+    "Σ w × x": "Each input times its weight, added up.",
+    regularisation: "Adding a price for large weights.",
+    "total loss": "The loss plus the price for the weights.",
+    loss: "A number that says how badly a model does. Training makes it small.",
+    "β": "The Greek letter beta. Here, the price on the weights.",
+    "Σ|w|": "The sizes of all weights, added up, whatever their sign.",
+  },
+};

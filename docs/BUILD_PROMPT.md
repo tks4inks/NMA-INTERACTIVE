@@ -27,7 +27,7 @@ It comes from a real experiment. Steinmetz et al. (2019) recorded hundreds of ne
 
 The learner trains in the Prep Course, then joins a small research team as an investigator. Each case answers one part of the question and adds one page to their **Case Report**. In the finale they predict the mouse's choices from its neurons and defend the result. The finished report is their portfolio project.
 
-Keep the story light. It supplies a reason to care and a reason to continue. It must never make an explanation longer. Two characters are enough:
+Keep the story light. It supplies a reason to care and a reason to continue. It must never make an explanation longer. Two voices are enough, and neither is ever drawn (3.4):
 
 - **The Guide** asks questions and never lectures.
 - **The Assistant** is eager and often wrong. The Assistant voices common misconceptions, so the learner corrects someone else instead of being corrected.
@@ -77,21 +77,25 @@ Every question, lab and code task has the same four hints, opened one at a time:
 3. **Similar example**: solved in full with different numbers
 4. **Walkthrough**: the reasoning, then the answer
 
-### 3.4 The cartoon before every lesson
+### 3.4 The animated intro before every lesson
 
-Added on 22 December 2026 at the owner's request. Every Prep lesson and every case opens with a narrated, full-colour cartoon, before the first beat. It lasts under a minute and always has four scenes:
+Added on 22 December 2026 at the owner's request. Every Prep lesson and every case opens with a narrated, full-colour animation, before the first beat. It lasts under a minute and always has four scenes:
 
 1. **The puzzle**: the question the lesson answers
 2. **The first principle**: the few basic ideas the lesson rests on
 3. **What you will do**
 4. **What you will achieve**: what the learner can do by the end
 
-The Guide explains and the Assistant voices the tempting wrong idea. The cartoon frames the puzzle but never gives away the lab's result. It has play, pause and a slider, captions, a written version, and still pictures when reduced motion is set. It can always be skipped.
+**No people.** The owner's decision of 22 December 2026, which replaces the earlier illustrated characters. Never draw a human, whole or in part: no bodies, faces, heads, hands or crowds. Show the idea itself with charts, diagrams, objects and short written descriptions. Animals that are part of an experiment, such as the mouse, are fine.
 
-The look, set by the owner's feedback the same day: illustrated characters with faces, clothes and hands, not stick figures. Their lips follow the voice, they react to each other, and each scene has a real place. Every picture must move to explain something. Voices must sound human, not metallic.
+- **One picture explains, and a few words describe it.** Put the picture on the left and up to three short description cards on the right, or centre a picture that carries its own labels. A card holds at most about eight words and appears as the voice reaches that idea.
+- **Every movement explains something.** A curve draws itself, a level falls, a number moves. Nothing moves for decoration.
+- **Two voices, never shown.** The Guide explains, and the Assistant voices the tempting wrong idea, which appears as a card marked "Tempting idea". Voices must sound human, not metallic.
+- **It never gives away the lab's result.**
+- **It can always be skipped.** It has play, pause and a slider, captions, a written version, and still pictures when reduced motion is set.
 
-- Words: `content/intros.ts`. Scenes: `src/intro/drawings.tsx`, built from `cast.tsx` (characters), `props.tsx` (objects) and `sets.tsx` (places) in the same folder.
-- Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`, which also holds the mouth shapes. The build fails if the words change without a new recording, if a cartoon is missing, or if one reaches 60 seconds.
+- Words: `content/intros.ts`. Scenes: one file per track, such as `src/intro/drawings-b.tsx`, built from `stage.tsx` (shared layouts and description cards), `props.tsx` (objects) and `sets.tsx` (backgrounds) in the same folder.
+- Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`. The build fails if the words change without a new recording, if an intro is missing, or if one reaches 60 seconds.
 
 ## 4. The game
 
@@ -304,12 +308,13 @@ NMA: W1D2_T1, W1D2_T2, W1D2_T3, W1D2_T4, W1D2_T5, W1D2_T6. This is the foundatio
 
 #### Case 3. What exactly are we asking? (W2D1 Modeling Practice)
 
-NMA: W2D1_T1. This case has two investigations and no code. NMA's example is the train illusion, when the train beside you moves and you feel that you are moving.
+NMA: W2D1_T1. This case has three investigations and no code. (The third was added while building: the notebook's last steps ask how a model will be judged, and a clue board needs three clues.) NMA's example is the train illusion, when the train beside you moves and you feel that you are moving.
 
 | Investigation | Lab | Clue |
 |---|---|---|
 | Is this a question or a topic? | Sort vague and testable questions, then repair the vague ones | A good question says what would prove it wrong |
 | What must the model include? | Build a model of the train illusion from ingredient cards | A model leaves things out on purpose |
+| When is the model good enough? | Compare one score with a coin, a lazy rival and a noise ceiling | Set the bar before you see the score |
 
 - **Mix-ups:** a bigger question is a better one; a more realistic model is always more useful; a hypothesis is a guess about the topic, not a testable prediction.
 - **Report page:** the learner's own question about the mouse, their hypothesis, and what would change their mind. The finale returns to it.
@@ -618,6 +623,8 @@ NMA-INTERACTIVE/
 ```
 
 ### 7.3 Content schema
+
+The live schema is `src/engine/schema.ts`. Where it differs from this first version, follow the live one. The main difference: an equation is a list of `parts` (plain text or a symbol the learner can tap), not TeX, and it carries its line of `code`.
 
 Content that breaks the teaching rules must fail the build. This schema has been run and rejects an investigation that names a concept too early or has a wrong option with no misconception.
 
@@ -977,7 +984,7 @@ Work on a branch named `phase-N-short-name`. At the end of each phase, update `d
 | **10. Act 4** | Cases 12 to 15 | All section 11 checks pass |
 | **11. Finale and launch** | Finale, printable report, certificate, cold cases, About page | A newcomer can go from the first page to a finished report |
 
-Every phase that adds lessons or cases also adds their cartoons (3.4).
+Every phase that adds lessons or cases also adds their animated intros (3.4).
 
 To start a phase, the owner pastes: **"Do Phase N from docs/BUILD_PROMPT.md, then stop and tell me what to try."**
 

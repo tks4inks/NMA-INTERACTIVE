@@ -1,41 +1,17 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { lessons } from "../../content/prep/a/lessons";
 import { board } from "../../content/prep/a/board";
-import { questions } from "../../src/labs/zoom-levels/sim";
-import { missions, tools } from "../../src/labs/choose-a-tool/sim";
+import { intros } from "../../content/intros";
+import { codeOf } from "../../src/engine/codes";
+import { code, finishedTrack, goOn, lessons, main, noFaults, projects, slide, startWith } from "./helpers";
 
-const code = (id: string) => id.replace("prep-", "");
-const main = (page: Page) => page.locator("main");
-const goOn = (page: Page) => page.getByRole("button", { name: /^(Continue|Pin it to your board)$/ }).click();
-
-/** Saved progress in which every lesson of Track A is finished. */
-function finishedTrack() {
-  const beats = lessons.flatMap((l) => l.beats.map((b) => [`${code(l.id).toUpperCase()}/${b.id}`, true]));
-  const clues = lessons.flatMap((l) => l.beats.flatMap((b) => (b.kind === "clue" ? [b.clueId] : [])));
-  return { version: 1, finished: Object.fromEntries(beats), picks: {}, answers: {}, hints: {}, goals: {}, clues, stars: [], practised: [], boards: [], attempts: [] };
-}
-const startWith = (page: Page, progress: object) =>
-  page.addInitScript((p) => {
-    if (!localStorage.getItem("nma-progress")) localStorage.setItem("nma-progress", p);
-  }, JSON.stringify(progress));
-
-/** Slides a range input to a value, as a learner dragging it would. */
-const slide = (page: Page, name: string, value: number) => page.getByRole("slider", { name, exact: true }).fill(String(value));
-
-async function noFaults(page: Page, where: string) {
-  // A clue card fades in. Judge it once it has landed.
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  expect(violations.map((v) => `${where}: ${v.id} ${v.nodes[0]?.html}`)).toEqual([]);
-}
+const withIntro = new Set(intros.map((i) => i.lesson));
 
 /** Gets everything wrong and opens every hint. Every lesson must still give its clue. */
-for (const lesson of lessons)
+for (const lesson of [...lessons, ...projects])
   test(`${lesson.id}: a learner who gets everything wrong still earns the clue`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(`./#/lesson/${code(lesson.id)}`);
-    await page.getByRole("button", { name: "Start the lesson" }).click();
+    if (withIntro.has(codeOf(lesson.id))) await page.getByRole("button", { name: "Start the lesson" }).click();
     for (const beat of lesson.beats) {
       const theme = beat.kind === "lab" || beat.kind === "transfer" ? "dark" : "light";
       await page.emulateMedia({ colorScheme: theme });
@@ -53,81 +29,32 @@ for (const lesson of lessons)
         await page.getByLabel(beat.ask).fill("I am not sure yet.");
         await page.getByRole("button", { name: "Compare with the key ideas" }).click();
       }
+      if (beat.kind === "name" && beat.equation)
+        for (const part of beat.equation.parts) {
+          if (typeof part === "string") continue;
+          await page.getByRole("button", { name: part.show + (part.low ?? "") + (part.high ?? ""), exact: true }).first().click();
+          await expect(main(page)).toContainText(part.means);
+          await expect(page.locator(".slider.lit, .button-row.lit")).toHaveCount(part.lab ? 1 : 0);
+        }
       await noFaults(page, `${lesson.id}/${beat.id}`);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${beat.id} fits a phone`).toBe(360);
       await goOn(page);
     }
-    await expect(page.getByText("Exercise 1 of 8")).toBeVisible();
-    await noFaults(page, `${lesson.id}/practice`);
+    await expect(page.getByText(lesson.id.startsWith("prep-") ? "Exercise 1 of 8" : /^(Your clue is on the board|This page is now in your Case Report)\.$/)).toBeVisible();
+    await noFaults(page, `${lesson.id}, last page`);
+    if (projects.some((p) => p === lesson)) {
+      await page.goto("./#/report");
+      await expect(page.getByRole("heading", { name: lesson.title })).toBeVisible();
+      await expect(main(page)).toContainText("I am not sure yet.");
+      await noFaults(page, "report");
+    }
     await page.goto("./#/notebook");
     const clue = lesson.beats.find((b) => b.kind === "clue")!;
     await expect(main(page)).toContainText("text" in clue ? clue.text : "");
     await expect(main(page)).toContainText("0 insight stars");
   });
 
-/** What a learner does to reach each lab's goal, using its real controls. */
-const solve: Record<string, (page: Page) => Promise<void>> = {
-  "zoom-levels": async (page) => {
-    await page.getByRole("button", { name: "Ask it here" }).click(); // the first question does fit the first view
-    for (const q of questions.slice(1)) {
-      await slide(page, "Zoom", (q.zoom + 1) % 5);
-      await page.getByRole("button", { name: "Ask it here" }).click();
-      await expect(page.getByText(q.ask)).toBeVisible();
-      await slide(page, "Zoom", q.zoom);
-      await page.getByRole("button", { name: "Ask it here" }).click();
-    }
-  },
-  "spike-threshold": (page) => slide(page, "Push", 10),
-  "go-and-stop": async (page) => {
-    await slide(page, "Go messages", 10);
-    await slide(page, "Stop messages", 10);
-  },
-  "faint-pictures": async (page) => {
-    for (let i = 0; i < 6; i++) {
-      await slide(page, "Strength", i);
-      await page.getByRole("button", { name: "Show it 20 times" }).click();
-    }
-  },
-  "plan-the-day": async (page) => {
-    const starts = ["Ask:", "Predict:", "Design", "Train", "Compare", "Share"];
-    for (const [target, start] of starts.entries())
-      for (let i = 0; i < 6; i++) {
-        const row = page.locator(".day-cards li").nth(target);
-        if ((await row.innerText()).startsWith(start)) break;
-        await page.getByRole("button", { name: `Move up: ${start}` }).click();
-      }
-  },
-  "choose-a-tool": async (page) => {
-    for (const m of missions) {
-      const name = (id: string) => tools.find((t) => t.id === id)!.name;
-      const misfit = tools.find((t) => !m.fits.includes(t.id))!;
-      const list = page.getByRole("list", { name: "Tools" });
-      await list.getByRole("button", { name: misfit.name }).click();
-      await expect(page.getByText(m.ask[misfit.id])).toBeVisible();
-      await list.getByRole("button", { name: name(m.fits[0]!) }).click();
-    }
-  },
-  "tilted-stripes": async (page) => {
-    for (const tilt of [0, 30, 60, 90, 120]) {
-      await slide(page, "Tilt", tilt);
-      await page.getByRole("button", { name: "Count spikes" }).click();
-    }
-  },
-};
-
-for (const lesson of lessons) {
-  const lab = lesson.beats.find((b) => b.kind === "lab")!;
-  const name = "lab" in lab ? lab.lab : "";
-  test(`the ${name} lab can be solved with its own controls`, async ({ page }) => {
-    await startWith(page, finishedTrack());
-    await page.goto(`./#/lesson/${code(lesson.id)}/${lab.id}`);
-    await expect(page.getByText("You did it.")).toHaveCount(0);
-    await solve[name]!(page);
-    await expect(page.getByText("You did it.")).toBeVisible();
-  });
-}
-
-test("the cartoon plays with sound, can be moved, and ends", async ({ page }) => {
+test("the intro plays with sound, can be moved, and ends", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("./");
@@ -143,7 +70,7 @@ test("the cartoon plays with sound, can be moved, and ends", async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test("without its sound file, the cartoon still plays", async ({ page }) => {
+test("without its sound file, the intro still plays", async ({ page }) => {
   await page.route("**/*.mp3", (r) => r.abort());
   await page.goto("./#/lesson/a1");
   await page.getByRole("button", { name: /^Play the intro/ }).click();
@@ -215,7 +142,7 @@ async function sitCheckpoint(page: Page, right: boolean, seed: number) {
       const option = task.answer.options.find((o) => o.correct === right)!;
       await page.getByRole("list", { name: "Answers" }).getByRole("button", { name: option.text, exact: true }).click();
     } else {
-      await page.getByRole("textbox").fill(String(right ? task.answer.value : 999));
+      await page.getByRole("textbox").fill(String(right && task.answer.kind === "number" ? task.answer.value : 999));
       await page.getByRole("button", { name: "Check", exact: true }).click();
     }
     await page.getByRole("button", { name: /^(Next task|See how you did)$/ }).click();
@@ -248,7 +175,7 @@ test("progress can be saved to a file, erased and brought back", async ({ page }
   await page.getByLabel("Load a backup file").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
   await expect(page.getByText("nothing was changed")).toBeVisible();
   await page.getByLabel("Load a backup file").setInputFiles(file);
-  await expect(page.getByText("7 of 7 open lessons finished.")).toBeVisible();
+  await expect(page.getByText(`${lessons.length} of ${lessons.length} open lessons finished.`)).toBeVisible();
 });
 
 test("a browser that blocks saving gets a warning, and lessons still work", async ({ page }) => {

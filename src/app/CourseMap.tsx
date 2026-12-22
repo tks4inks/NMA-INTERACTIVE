@@ -1,9 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { acts, nmaOrder, tracks, tutorial } from "../engine/course";
-import { isDone, nextUp, openTrack, passed } from "../engine/lessons";
+import { acts, cases, nmaOrder, tracks, tutorial } from "../engine/course";
+import { findCase, isDone, lessonHref, nextUp, openTrack, passed, qualifyingCase, type Lesson } from "../engine/lessons";
 import type { Case, Track } from "../engine/map-schema";
+import { isDue } from "../engine/second-look";
 import { useProgress } from "../progress/store";
 import { TwoPictures } from "./TwoPictures";
+
+const openRows = cases.filter((c) => findCase(c.number)).length;
 
 function Sources({ ids, label }: { ids: string[]; label: string }) {
   if (!ids.length) return null;
@@ -84,20 +87,45 @@ function TrackRow({ track }: { track: Track }) {
   );
 }
 
+/** Links to investigations, with a note on those that are done. */
+function Links({ items }: { items: Lesson[] }) {
+  const { progress } = useProgress();
+  return (
+    <ul className="questions">
+      {items.map((l) => <li key={l.code}><a href={lessonHref(l)}>{l.title}</a>{isDone(l, progress) && " (done)"}</li>)}
+    </ul>
+  );
+}
+
 function CaseRow({ item }: { item: Case }) {
+  const { progress } = useProgress();
+  const open = findCase(item.number);
+  const done = open?.investigations.filter((l) => isDone(l, progress)).length ?? 0;
   return (
     <Row
       tab={String(item.number)}
       title={item.title}
       note={`Case ${item.number}, NMA ${item.nmaDay} ${item.nmaTopic}`}
-      open={item.status === "open"}
+      open={Boolean(open)}
+      status={open && isDone(open.report, progress) ? "Complete" : done ? `${done} of ${item.investigations.length} done` : undefined}
     >
       <h4>Questions you will investigate</h4>
-      <ul className="questions">
-        {item.investigations.map((q) => (
-          <li key={q}>{q}</li>
-        ))}
-      </ul>
+      {open ? (
+        <>
+          <Links items={open.investigations} />
+          <div className="button-row">
+            <a className="action" href={`#/case/${item.number}/board`}>Clue board</a>
+            <a className="action" href={lessonHref(open.report)}>Report page</a>
+          </div>
+          {open.cold.length > 0 && <><h4>Cold cases, if you want more</h4><Links items={open.cold} /></>}
+        </>
+      ) : (
+        <ul className="questions">
+          {item.investigations.map((q) => (
+            <li key={q}>{q}</li>
+          ))}
+        </ul>
+      )}
       <Sources label="Adapted from these NMA tutorials" ids={item.nmaSource} />
       <Sources label="Optional extra cases" ids={item.coldCases} />
     </Row>
@@ -117,12 +145,14 @@ function Section(props: { title: string; intro: string; children: ReactNode }) {
 }
 
 function QualifyingCase() {
+  const { progress } = useProgress();
   return (
-    <Row tab="Q" title="Build a neuron from an empty page" note="The Qualifying Case" open={false}>
+    <Row tab="Q" title="Build a neuron from an empty page" note="The Qualifying Case" open status={isDone(qualifyingCase, progress) ? "Complete" : undefined}>
       <p>
         You write a working model of a brain cell yourself, starting from a blank page. It uses every track
-        above, and it opens the door to Case 1.
+        above, and it is the best way to get ready for Case 1.
       </p>
+      <a className="action" href={lessonHref(qualifyingCase)}>Open the Qualifying Case</a>
     </Row>
   );
 }
@@ -214,7 +244,12 @@ export function CourseMap() {
               </p>
             )}
           </div>
-          <p>Track A is open. The rest is still being built, and this map shows the whole route.</p>
+          {isDue(progress) && (
+            <p className="notice">
+              Welcome back. <a href="#/second-look">Take a second look</a>: three quick questions from earlier lessons. You can skip it.
+            </p>
+          )}
+          <p>{openRows < cases.length ? `The Prep Course is open${openRows ? `, and so are ${openRows} of the ${cases.length} cases` : ""}. The rest is still being built, and this map shows the whole route.` : "Everything on this map is open. Going in order is the easiest way."}</p>
         </div>
         <TwoPictures />
       </div>

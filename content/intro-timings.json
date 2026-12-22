@@ -5,50 +5,42 @@
       {
         "text": "A mouse sees two pictures and turns a wheel. Why did it turn left?",
         "start": 0.0,
-        "end": 5.0,
-        "mouth": "059999999923232766432032694035600243454331111000588133789833642775422200000000000000000000000024889627356102157777655420001100"
+        "end": 5.0
       },
       {
         "text": "Easy! Let's study every molecule in its brain!",
         "start": 5.35,
-        "end": 9.52,
-        "mouth": "037779644764310000000000000000395012210699476412796179856898940004443100000000000035451010038954321100000"
+        "end": 9.52
       },
       {
         "text": "Here is the first big idea. A brain is built in levels.",
         "start": 10.32,
-        "end": 14.9,
-        "mouth": "0079999721663205300004998741300120006851765660476653220000000000000000017201699898987420057510257666773032211121100"
+        "end": 14.9
       },
       {
         "text": "Molecules build cells. Cells join into circuits. Circuits make up a brain, and a brain produces behaviour.",
         "start": 15.25,
-        "end": 23.53,
-        "mouth": "069986720026554421105876412427654321111000000000000000000126777410379977666216222222288610131000122100000000000000000124597101610416775036204520599998778500000017884027998999701622986234520163158996056543310"
+        "end": 23.53
       },
       {
         "text": "Each level answers its own kind of question. So zooming in is not always the answer.",
         "start": 23.88,
-        "end": 30.21,
-        "mouth": "069502215671455246772113554411002601200388899620455430011541210322320000000000000000000000000022897620122799999997267797301642397750046664554210444555212232100"
+        "end": 30.21
       },
       {
         "text": "In this lesson, you will zoom from a molecule to a moving mouse, and put five questions where they belong.",
         "start": 31.01,
-        "end": 38.17,
-        "mouth": "079996893421665323155542000000000000009977987423999886015766777656300044332002456689989416656666543321222210000000000069216910000686675001077424013555554200056640562254567665332100"
+        "end": 38.17
       },
       {
         "text": "By the end, you can hear a question about the brain, and say which level to look at.",
         "start": 38.97,
-        "end": 44.47,
-        "mouth": "069983673589988997100000000395189835766501057431138985166520341036665555556400000000000000019932325555337301311478612331011434520022210000"
+        "end": 44.47
       },
       {
         "text": "Every investigation here starts that way.",
         "start": 44.82,
-        "end": 48.06,
-        "mouth": "0995289952999568446055176634368510665542000000000000000023167650230463003433222100"
+        "end": 48.06
       }
     ]
   },
@@ -58,50 +50,42 @@
       {
         "text": "Your brain holds about eighty-six billion nerve cells, called neurons. How does one of them send a message?",
         "start": 0.0,
-        "end": 7.91,
-        "mouth": "049994206998888983256652363366640000478727732333830222002229888788899777652123315443222211110000000000000000001166610698765443322211110000000000000000000016993982399983167775222888468887432232002210"
+        "end": 7.91
       },
       {
         "text": "Does it shout louder when the news is bigger?",
         "start": 8.26,
-        "end": 10.99,
-        "mouth": "069826402334997126887624320000000000028854464456776225210059619985100"
+        "end": 10.99
       },
       {
         "text": "A neuron holds a small voltage, like a tiny battery.",
         "start": 11.79,
-        "end": 15.83,
-        "mouth": "04799989999878991155554112422231755555304431001111100110000000000000002442032011055676522444211222100"
+        "end": 15.83
       },
       {
         "text": "Inputs push that voltage up, and it keeps leaking back down.",
         "start": 16.18,
-        "end": 20.41,
-        "mouth": "0999921676202400000197352046402157662026303654200000000000000699500105740230569930477835653000677755444310"
+        "end": 20.41
       },
       {
         "text": "If it reaches a line, called the threshold, the neuron fires one quick pulse. That pulse is a spike.",
         "start": 20.76,
-        "end": 28.02,
-        "mouth": "08904941499325943866778766557520000001258774256001398544125444410000000007999999988910266555532037888511540001343211210000000000000000000000000000079400012643233143252320476653000100"
+        "end": 28.02
       },
       {
         "text": "In this lesson, you will push on a model neuron, and find out when it fires and when it stays silent.",
         "start": 28.82,
-        "end": 35.62,
-        "mouth": "059999943147753433565520000000000000038868600149734225766777654456678887765444540000000000000399100999999884126884100036665332211000000004887873012304655422235655454220100"
+        "end": 35.62
       },
       {
         "text": "By the end, you can describe a neuron, its resting voltage, its threshold, and a spike.",
         "start": 36.42,
-        "end": 42.56,
-        "mouth": "0799829778998776731000000000069716973333026667267999999865443200000000000005021177321057760665302144302100000037021003776321254443010027742231045432000100"
+        "end": 42.56
       },
       {
         "text": "Those are the parts of the neuron you will build yourself, later in this course.",
         "start": 42.91,
-        "end": 48.41,
-        "mouth": "069999964877270011577610344148899988777766874000000000000299467412888722453233665431000000000000000000036897325556876522201115542201232200"
+        "end": 48.41
       }
     ]
   },
@@ -111,44 +95,37 @@
       {
         "text": "One neuron fires. The next one is close, but there is a tiny gap between them. How does the message get across?",
         "start": 0.0,
-        "end": 8.38,
-        "mouth": "048999999998766667200655433332212100000000000000000000089988122068885200159987412221000000000000000048006667975740315889983179630105030488884454553000000000000000000000001789554206876523433405512100033211133100"
+        "end": 8.38
       },
       {
         "text": "Maybe the spike jumps!",
         "start": 8.73,
-        "end": 10.71,
-        "mouth": "01233366541342231110099850000011000399883210111100"
+        "end": 10.71
       },
       {
         "text": "At most of these meeting points, the first neuron releases a chemical, called a neurotransmitter.",
         "start": 11.51,
-        "end": 18.74,
-        "mouth": "0482089999822326411065542077652555100443311012100000000000000000000000000000720019993530999999998665476331331401188871012221000000000000000011466515688888876655302145541148650322200"
+        "end": 18.74
       },
       {
         "text": "Some messages push the next neuron towards firing. That is excitation.",
         "start": 19.09,
-        "end": 24.56,
-        "mouth": "01322999999986334613675221000010772420699960122088876655556310366513105566544443431000000000000000000000288229821570122576022655243344300"
+        "end": 24.56
       },
       {
         "text": "Others hold it back. That is inhibition.",
         "start": 24.91,
-        "end": 28.15,
-        "mouth": "0599297665331104666344000543210000000000000000000012887300485359997405963424554200"
+        "end": 28.15
       },
       {
         "text": "In this lesson, you will send both kinds of message to one neuron. Your challenge is to quiet it while the go messages keep coming.",
         "start": 28.95,
-        "end": 37.82,
-        "mouth": "059998996523898523424555300000000037667623288882597200126778934621688973324412402563687898777665444410000000000000000000000000000039604579998887763214410320007999651115410000137666651724878988532423343231016400118887655410"
+        "end": 37.82
       },
       {
         "text": "By the end, you can explain how neurons talk, and why a brain needs brakes as well as a pedal.",
         "start": 38.62,
-        "end": 45.16,
-        "mouth": "09991787899997751000000000000000068129970330178789724789998876662202035431001000000000000389557766624302775445430000000467651120000664310132232045444313001341332200"
+        "end": 45.16
       }
     ]
   },
@@ -158,50 +135,42 @@
       {
         "text": "How faint can a picture be before you stop seeing it?",
         "start": 0.0,
-        "end": 3.76,
-        "mouth": "00599940007999730019983002470014436510455443000000000000000000000000266522126401332877656420000"
+        "end": 3.76
       },
       {
         "text": "There must be one exact line. Above it you see, and below it you don't!",
         "start": 4.11,
-        "end": 8.82,
-        "mouth": "0483357210004432465231013542002443211000000000000000000000000000004109982830132111344210002432076599999113415999720000"
+        "end": 8.82
       },
       {
         "text": "We can't step inside someone else's experience. But we can count what they do.",
         "start": 9.62,
-        "end": 15.14,
-        "mouth": "0592123999212330981099823676651234887787710056642314312201210576543221001111100000000000000000000691299901988511488850028700577720465332100"
+        "end": 15.14
       },
       {
         "text": "Show the same faint picture many times, and count how often they say yes.",
         "start": 15.49,
-        "end": 20.76,
-        "mouth": "023589995684539899601977401161014255679899860115545444221000000000594011477763000000000000256510774000466545412156663257532122112100"
+        "end": 20.76
       },
       {
         "text": "Repeat, count, compare. That is how behaviour becomes a number.",
         "start": 21.11,
-        "end": 26.15,
-        "mouth": "0596012996200200000189999622000001698113665432200000000000000000000000000599812642125662485138884155520530146651578888982432100"
+        "end": 26.15
       },
       {
         "text": "In this lesson, you will test a pretend viewer, with pictures from invisible to bold. Their answers will draw a curve.",
         "start": 26.95,
-        "end": 35.59,
-        "mouth": "0799993983323899734356676510000004897795002178533322033025022889842048998564332100000000000064000270102345422007883696098461365411202510876543321000000000000000000000000000079725999632664202672138887333021787654431000"
+        "end": 35.59
       },
       {
         "text": "By the end, you can read that curve, and say how often a faint picture is seen.",
         "start": 36.39,
-        "end": 42.36,
-        "mouth": "079954888899987765410000000000000159612997698712750001018765442000000000000000000000699236986326786206873004775300068763001240123444422332676554443100"
+        "end": 42.36
       },
       {
         "text": "Scientists use the same idea to ask what a mouse can see.",
         "start": 42.71,
-        "end": 47.07,
-        "mouth": "0233999999738621012798420543228899876631564423100000000000000000350366521100651567776665123101366412234543210"
+        "end": 47.07
       }
     ]
   },
@@ -211,44 +180,37 @@
       {
         "text": "I recorded a thousand neurons today! Now, what was my question?",
         "start": 0.0,
-        "end": 4.65,
-        "mouth": "028969601159926611015200079987244446677763210112244431100000000000000002455443100000000012991792257620069211013211000"
+        "end": 4.65
       },
       {
         "text": "Hmm. Let's help our assistant plan a better day.",
         "start": 5.0,
-        "end": 9.29,
-        "mouth": "029999998752000000000000000000000696013018764001000037765332355320167320021387545531530896257410498764433200"
+        "end": 9.29
       },
       {
         "text": "An experiment gives the world a fair chance to tell you that you are wrong.",
         "start": 10.09,
-        "end": 15.22,
-        "mouth": "079991142069999997653101100000000000059533017637988761620008876410644655410231123022555544544200000005023787766655532587654443200"
+        "end": 15.22
       },
       {
         "text": "So the question comes first. Next comes a prediction that could fail.",
         "start": 15.57,
-        "end": 20.62,
-        "mouth": "0143999577011995303599931278884210028743212100000000000000000000000000699800221023778734401560493025356764610146200067654322100"
+        "end": 20.62
       },
       {
         "text": "Only then do you design a task, record, and compare.",
         "start": 20.97,
-        "end": 25.02,
-        "mouth": "069999999639976777651366345662266346666667540215442112000000000146101331100000000003660257401455433200"
+        "end": 25.02
       },
       {
         "text": "In this lesson, you will take the jumbled steps of an experiment, and put them in an order that works.",
         "start": 25.82,
-        "end": 32.77,
-        "mouth": "079999843157963535566520000000000000000279759850123886010183169999476202404862012225514676300222037665656654210200000000079800390007887787777767677724423420035986321000123200"
+        "end": 32.77
       },
       {
         "text": "By the end, you can follow an experiment from its question to its recording, and notice when a step is missing.",
         "start": 33.57,
-        "end": 41.49,
-        "mouth": "0788861767898777774100000000000000497189900688799777774023008989999653311000467630211365220033555420206632020251012666414344410000000000000000037898998899524532210577632322076410000332377622223332100"
+        "end": 41.49
       }
     ]
   },
@@ -258,44 +220,37 @@
       {
         "text": "Imagine a stadium full of people talking. You could hang a microphone from the roof, or hand one to a single fan.",
         "start": 0.0,
-        "end": 7.57,
-        "mouth": "0999999956999833433089983666555100786620013510242012553002233322000000000000000000037931935158788887765103400365565002566443256553000000000000000465431377799125445421333326652430004543333200"
+        "end": 7.57
       },
       {
         "text": "Which microphone is the best one?",
         "start": 7.92,
-        "end": 10.29,
-        "mouth": "069512038993025101332222200000034210007100039922200112210000"
+        "end": 10.29
       },
       {
         "text": "Every tool for listening to the brain makes a trade.",
         "start": 11.09,
-        "end": 14.72,
-        "mouth": "0699307999004129764332000000037688332178767776000003372740069977777777761123512206654333210"
+        "end": 14.72
       },
       {
         "text": "Some are fast enough to catch one spike. Some cover the whole brain, but blur the details.",
         "start": 15.07,
-        "end": 21.6,
-        "mouth": "01235999999830007765231268976510013101363031047877723200343210000000000000000000023398892126336254216764106665554554100000000005503103999996361377602344322221121100"
+        "end": 21.6
       },
       {
         "text": "Some need surgery, and some do not. No tool gives you everything.",
         "start": 21.95,
-        "end": 26.82,
-        "mouth": "02479999999961233799823444332100000000007623357788246776643200100000000000000000000048877203276542273221555412432002433310"
+        "end": 26.82
       },
       {
         "text": "In this lesson, you will meet six tools, and choose the right one for each of five missions.",
         "start": 27.62,
-        "end": 33.89,
-        "mouth": "0899989833046751224556530000000487688999720122750122023654333111000000000000000048963639995129369863025655555300000000621671344300001665553058643345444312100"
+        "end": 33.89
       },
       {
         "text": "By the end, you can choose a tool by asking three things. How fast? How fine? And does it need surgery?",
         "start": 34.69,
-        "end": 42.34,
-        "mouth": "099956989999889888411364068713427776226302149861763256523006730046530003443332110000000000000000005998200488764212210100000000000000005771007765555620000000000059969737437888721335984233333100"
+        "end": 42.34
       }
     ]
   },
@@ -305,44 +260,2717 @@
       {
         "text": "This neuron helps with sight. Show it these stripes, and it stays quiet. Tilt them, and it fires again and again. What is it telling us?",
         "start": 0.0,
-        "end": 9.78,
-        "mouth": "03799440999999998787775346600222610133475532001000000000000001389972006662332115665420013210000000588610122056652200056554210100000000000000000128950006767751000000297100068988883473178898888841777544430000000000000579907944930117767765431222200"
+        "end": 9.78
       },
       {
         "text": "It must love all stripes!",
         "start": 10.13,
-        "end": 12.41,
-        "mouth": "057201338841100223899875120027889973112201698521001111000"
+        "end": 12.41
       },
       {
         "text": "To find out, change one thing at a time, and count the spikes.",
         "start": 13.21,
-        "end": 17.46,
-        "mouth": "02600277779946665400000000000000328889921379996039898634202355544433310000003660115652002220054321002210000"
+        "end": 17.46
       },
       {
         "text": "Draw the count for every tilt, and you get a tuning curve. Its peak marks the tilt this neuron answers most.",
         "start": 17.81,
-        "end": 25.35,
-        "mouth": "019996260138984110043146305510205532000110000000000079997249712503199998871105654443100000000000000000000000067022002596000178866531003105203278400572309998887655641377312332058764322211110"
+        "end": 25.35
       },
       {
         "text": "In this lesson, you will turn the stripes yourself, and hunt for that peak.",
         "start": 26.15,
-        "end": 31.17,
-        "mouth": "079999943316762332445410000000000000379759700319888875223017776302323531234654300000000000000069811996110016155400012364100100"
+        "end": 31.17
       },
       {
         "text": "By the end, you can read a tuning curve, and say what a neuron responds to.",
         "start": 31.97,
-        "end": 37.37,
-        "mouth": "089936632999887641000000000275016774687616302249998741044332220000000000000000000488233465522751468999887655654331210166665131020533210"
+        "end": 37.37
       },
       {
         "text": "You will also see why one neuron, alone, can leave you guessing.",
         "start": 37.72,
-        "end": 42.16,
-        "mouth": "058667625864234532224644444100000000000049989999877666654100005789998666762000000000168887875036514874332443330"
+        "end": 42.16
+      }
+    ]
+  },
+  "B1": {
+    "seconds": 47.87,
+    "lines": [
+      {
+        "text": "Two neurons. One sits at minus seventy millivolts, and the other at minus fifty. Which one is higher?",
+        "start": 0.0,
+        "end": 7.31
+      },
+      {
+        "text": "Seventy is more than fifty. So, minus seventy!",
+        "start": 7.66,
+        "end": 11.64
+      },
+      {
+        "text": "Zero is not the bottom. The line goes on below it, like a thermometer in winter.",
+        "start": 12.44,
+        "end": 18.0
+      },
+      {
+        "text": "Seventy below is colder than fifty below. So minus fifty is higher.",
+        "start": 18.35,
+        "end": 23.7
+      },
+      {
+        "text": "The second idea is a share. A half and fifty percent are two names for the same slice.",
+        "start": 24.05,
+        "end": 30.73
+      },
+      {
+        "text": "In this lesson, you will slide a needle up and down a voltage line, and climb part of the way to firing.",
+        "start": 31.53,
+        "end": 38.59
+      },
+      {
+        "text": "By the end, you can count below zero, and compare shares fairly. Every neuron in this course needs both.",
+        "start": 39.39,
+        "end": 47.07
+      }
+    ]
+  },
+  "B2": {
+    "seconds": 49.39,
+    "lines": [
+      {
+        "text": "This neuron fires a hundred times in one second. How long is the gap between two spikes?",
+        "start": 0.0,
+        "end": 6.44
+      },
+      {
+        "text": "My thumb is not fast enough!",
+        "start": 6.79,
+        "end": 9.13
+      },
+      {
+        "text": "The brain is full of numbers that are huge, or tiny. So scientists climb a ladder where every step is ten times bigger.",
+        "start": 9.93,
+        "end": 18.86
+      },
+      {
+        "text": "Go up, and one second becomes ten, then a hundred. Go down, and it becomes a tenth, then a hundredth.",
+        "start": 19.21,
+        "end": 26.15
+      },
+      {
+        "text": "And a unit tells you what you are counting. A millisecond is one thousandth of a second.",
+        "start": 26.5,
+        "end": 32.82
+      },
+      {
+        "text": "In this lesson, you will place a spike, a blink, a heartbeat and a song on the same ladder.",
+        "start": 33.62,
+        "end": 39.98
+      },
+      {
+        "text": "By the end, you can read very big and very small numbers, and turn a firing speed into a waiting time.",
+        "start": 40.78,
+        "end": 48.59
+      }
+    ]
+  },
+  "B3": {
+    "seconds": 44.24,
+    "lines": [
+      {
+        "text": "Someone taped a formula to this machine. It is made of letters.",
+        "start": 0.0,
+        "end": 4.79
+      },
+      {
+        "text": "Letters? I thought this was arithmetic!",
+        "start": 5.14,
+        "end": 8.08
+      },
+      {
+        "text": "Here is the one idea you need. A letter is a box with a number inside.",
+        "start": 8.88,
+        "end": 14.44
+      },
+      {
+        "text": "Put the numbers in, and it is ordinary arithmetic.",
+        "start": 14.79,
+        "end": 18.62
+      },
+      {
+        "text": "If one box is empty, work backwards. Undo the last step first, like taking off your shoes before your socks.",
+        "start": 18.97,
+        "end": 26.95
+      },
+      {
+        "text": "In this lesson, you will run a neuron's formula, and find the missing number in four different boxes.",
+        "start": 27.75,
+        "end": 34.65
+      },
+      {
+        "text": "By the end, you can put numbers into a formula, and turn it around. This one describes a real neuron's voltage.",
+        "start": 35.45,
+        "end": 43.44
+      }
+    ]
+  },
+  "B4": {
+    "seconds": 47.22,
+    "lines": [
+      {
+        "text": "Look at my poster! Music makes neurons fire twice as much!",
+        "start": 0.0,
+        "end": 5.07
+      },
+      {
+        "text": "Hmm. The second bar is twice as tall. But is that the same thing?",
+        "start": 5.42,
+        "end": 10.8
+      },
+      {
+        "text": "A graph is a picture of numbers. Its two edges are called axes, and they say what is measured.",
+        "start": 11.6,
+        "end": 19.08
+      },
+      {
+        "text": "To read a point, go up from the bottom edge, then across to the side.",
+        "start": 19.43,
+        "end": 24.18
+      },
+      {
+        "text": "But check where the side begins. If the bottom is cut off, a small change can look huge.",
+        "start": 24.53,
+        "end": 31.11
+      },
+      {
+        "text": "In this lesson, you will slide the bottom of a graph up and down, and make true numbers tell a tall story.",
+        "start": 31.91,
+        "end": 39.17
+      },
+      {
+        "text": "By the end, you can name the axes, read a value, and spot a graph that stretches the truth.",
+        "start": 39.97,
+        "end": 46.42
+      }
+    ]
+  },
+  "B5": {
+    "seconds": 48.94,
+    "lines": [
+      {
+        "text": "This machine is sealed. Put in two, and out comes eight. Put in four, and out comes sixteen.",
+        "start": 0.0,
+        "end": 6.97
+      },
+      {
+        "text": "I know the rest already. No need to test it!",
+        "start": 7.32,
+        "end": 10.69
+      },
+      {
+        "text": "Here is the idea. Some rules turn every number that goes in into exactly one number that comes out.",
+        "start": 11.49,
+        "end": 19.05
+      },
+      {
+        "text": "Draw the results, and the rule gets a shape. A straight line climbs steadily. A curve can level off.",
+        "start": 19.4,
+        "end": 27.39
+      },
+      {
+        "text": "And a threshold does nothing, until it jumps. A neuron can behave like any of these.",
+        "start": 27.74,
+        "end": 33.73
+      },
+      {
+        "text": "In this lesson, you will feed three mystery machines, and name each one by its shape.",
+        "start": 34.53,
+        "end": 40.53
+      },
+      {
+        "text": "By the end, you can tell a line, a curve and a threshold apart, and you will know which tests to run.",
+        "start": 41.33,
+        "end": 48.14
+      }
+    ]
+  },
+  "B6": {
+    "seconds": 45.29,
+    "lines": [
+      {
+        "text": "A neuron's voltage is leaking away. After one moment, half of it has gone.",
+        "start": 0.0,
+        "end": 5.33
+      },
+      {
+        "text": "Then after two moments, it is empty!",
+        "start": 5.68,
+        "end": 8.42
+      },
+      {
+        "text": "Not quite. A leak takes a share of what is left. Half, then half of that, and half again.",
+        "start": 9.22,
+        "end": 15.87
+      },
+      {
+        "text": "Growth can work this way too. One cell becomes two, then four, then eight.",
+        "start": 16.22,
+        "end": 21.41
+      },
+      {
+        "text": "To undo it, count the steps. How many doublings did it take? That count is called a logarithm.",
+        "start": 21.76,
+        "end": 28.67
+      },
+      {
+        "text": "In this lesson, you will watch a voltage fade and a number grow, and find a way to turn the curve into a line.",
+        "start": 29.47,
+        "end": 36.95
+      },
+      {
+        "text": "By the end, you can recognise growth and fading that multiply, and count the steps to undo them.",
+        "start": 37.75,
+        "end": 44.49
+      }
+    ]
+  },
+  "B7": {
+    "seconds": 42.5,
+    "lines": [
+      {
+        "text": "A colleague sent us one line of symbols, about five spike counts.",
+        "start": 0.0,
+        "end": 4.73
+      },
+      {
+        "text": "Is it a secret code?",
+        "start": 5.08,
+        "end": 6.82
+      },
+      {
+        "text": "It is only shorthand. Each symbol stands for words you already know.",
+        "start": 7.62,
+        "end": 12.77
+      },
+      {
+        "text": "This tall letter is called sigma. It says, add these up.",
+        "start": 13.12,
+        "end": 17.54
+      },
+      {
+        "text": "The small number beside a letter says which one in the list. Like the number on a locker door.",
+        "start": 17.89,
+        "end": 24.45
+      },
+      {
+        "text": "In this lesson, you will choose which boxes to add, and watch the shorthand turn into plain arithmetic.",
+        "start": 25.25,
+        "end": 32.44
+      },
+      {
+        "text": "By the end, you can read a line of symbols as a sentence. Then you have every number skill this course needs to begin.",
+        "start": 33.24,
+        "end": 41.7
+      }
+    ]
+  },
+  "C1": {
+    "seconds": 41.71,
+    "lines": [
+      {
+        "text": "You type your first line of code, and red words fill the screen. What happened?",
+        "start": 0.0,
+        "end": 5.66
+      },
+      {
+        "text": "You broke it! Close the lid!",
+        "start": 6.01,
+        "end": 8.83
+      },
+      {
+        "text": "A program is a list of written instructions. The computer reads it from top to bottom.",
+        "start": 9.63,
+        "end": 16.37
+      },
+      {
+        "text": "It does exactly what each line says, letter by letter. It never guesses what you meant.",
+        "start": 16.72,
+        "end": 23.01
+      },
+      {
+        "text": "So when one mark is missing, it stops, and tells you where.",
+        "start": 23.36,
+        "end": 27.57
+      },
+      {
+        "text": "In this lesson, you will read four real error messages, and point to the fault in each line.",
+        "start": 28.37,
+        "end": 34.66
+      },
+      {
+        "text": "By the end, you can run a program, change it, and read an error without fear.",
+        "start": 35.46,
+        "end": 40.91
+      }
+    ]
+  },
+  "C2": {
+    "seconds": 43.49,
+    "lines": [
+      {
+        "text": "A program stores a voltage, and makes a copy. Then the voltage changes. What happens to the copy?",
+        "start": 0.0,
+        "end": 7.52
+      },
+      {
+        "text": "They are tied together, so both change!",
+        "start": 7.87,
+        "end": 10.75
+      },
+      {
+        "text": "A program remembers things by giving them a name. Think of a box with a label.",
+        "start": 11.55,
+        "end": 17.48
+      },
+      {
+        "text": "The equals sign means, store this. The right side is worked out first, and the result goes in the box.",
+        "start": 17.83,
+        "end": 24.85
+      },
+      {
+        "text": "Store something new, and the old value is gone.",
+        "start": 25.2,
+        "end": 28.71
+      },
+      {
+        "text": "In this lesson, you will run a program one line at a time, and say what each box will hold.",
+        "start": 29.51,
+        "end": 36.04
+      },
+      {
+        "text": "By the end, you can store values, calculate with them, and print a tidy result.",
+        "start": 36.84,
+        "end": 42.69
+      }
+    ]
+  },
+  "C3": {
+    "seconds": 41.25,
+    "lines": [
+      {
+        "text": "A neuron fired five times, and you have the list. You ask Python for item number one.",
+        "start": 0.0,
+        "end": 6.11
+      },
+      {
+        "text": "Number one must be the first spike. Easy!",
+        "start": 6.46,
+        "end": 9.84
+      },
+      {
+        "text": "A list keeps many values in order, under one name.",
+        "start": 10.64,
+        "end": 14.59
+      },
+      {
+        "text": "To pick one out, you say how many steps to walk from the start. That number is called the index.",
+        "start": 14.94,
+        "end": 21.69
+      },
+      {
+        "text": "You are already standing at the first item. So how many steps is that?",
+        "start": 22.04,
+        "end": 27.04
+      },
+      {
+        "text": "In this lesson, you will slide along a list of spike times, and pick out the ones the team needs.",
+        "start": 27.84,
+        "end": 34.33
+      },
+      {
+        "text": "By the end, you can store spike times in a list, and pick out any one of them.",
+        "start": 35.13,
+        "end": 40.45
+      }
+    ]
+  },
+  "C4": {
+    "seconds": 36.93,
+    "lines": [
+      {
+        "text": "Three numbers are easy to add up. Tomorrow there will be a thousand.",
+        "start": 0.0,
+        "end": 5.15
+      },
+      {
+        "text": "I will need a longer line. And more coffee.",
+        "start": 5.5,
+        "end": 8.77
+      },
+      {
+        "text": "Computers are happy to repeat themselves. A loop runs the same lines again and again.",
+        "start": 9.57,
+        "end": 16.22
+      },
+      {
+        "text": "Each time round, it takes the next item from the list.",
+        "start": 16.57,
+        "end": 20.42
+      },
+      {
+        "text": "A box outside the loop can collect the results as they come.",
+        "start": 20.77,
+        "end": 25.19
+      },
+      {
+        "text": "In this lesson, you will step through a loop, and say what happens on each turn.",
+        "start": 25.99,
+        "end": 31.31
+      },
+      {
+        "text": "By the end, you can write a loop, and trace it by hand.",
+        "start": 32.11,
+        "end": 36.13
+      }
+    ]
+  },
+  "C5": {
+    "seconds": 39.19,
+    "lines": [
+      {
+        "text": "Your neuron needs a rule. Above a certain voltage, it fires. Below it, it stays quiet.",
+        "start": 0.0,
+        "end": 6.83
+      },
+      {
+        "text": "If two rules fit, it will do both!",
+        "start": 7.18,
+        "end": 9.88
+      },
+      {
+        "text": "A program can ask a question with only two answers, true or false.",
+        "start": 10.68,
+        "end": 15.9
+      },
+      {
+        "text": "If the answer is true, it takes one path. If not, it tries the next question.",
+        "start": 16.25,
+        "end": 21.76
+      },
+      {
+        "text": "The exact edge matters most. Is the number itself in, or out?",
+        "start": 22.11,
+        "end": 26.74
+      },
+      {
+        "text": "In this lesson, you will slide a voltage, and watch which line of the program lights up.",
+        "start": 27.54,
+        "end": 33.36
+      },
+      {
+        "text": "By the end, you can write rules that let a program decide.",
+        "start": 34.16,
+        "end": 38.39
+      }
+    ]
+  },
+  "C6": {
+    "seconds": 37.87,
+    "lines": [
+      {
+        "text": "You teach Python a new trick, and give it a name. Then you wait.",
+        "start": 0.0,
+        "end": 4.45
+      },
+      {
+        "text": "It did nothing at all. It must be broken.",
+        "start": 4.8,
+        "end": 7.7
+      },
+      {
+        "text": "A function is a set of steps, wrapped up under one name.",
+        "start": 8.5,
+        "end": 12.92
+      },
+      {
+        "text": "Writing it down is like writing a recipe. Nothing is cooked yet.",
+        "start": 13.27,
+        "end": 18.02
+      },
+      {
+        "text": "When you use it, you hand in the ingredients. It does the steps, and hands back the result.",
+        "start": 18.37,
+        "end": 24.54
+      },
+      {
+        "text": "In this lesson, you will follow a program as it jumps into a function and out again.",
+        "start": 25.34,
+        "end": 31.4
+      },
+      {
+        "text": "By the end, you can write a function, with inputs and an answer.",
+        "start": 32.2,
+        "end": 37.07
+      }
+    ]
+  },
+  "C7": {
+    "seconds": 40.15,
+    "lines": [
+      {
+        "text": "You have twenty-one waits between spikes. Drawn as one wide bar, they look dull.",
+        "start": 0.0,
+        "end": 5.4
+      },
+      {
+        "text": "Nothing interesting here!",
+        "start": 5.75,
+        "end": 7.51
+      },
+      {
+        "text": "A histogram sorts numbers into bars. Each bar counts how many fall inside it.",
+        "start": 8.31,
+        "end": 14.78
+      },
+      {
+        "text": "The width of the bars is your choice. The numbers stay the same, but the picture can change.",
+        "start": 15.13,
+        "end": 21.67
+      },
+      {
+        "text": "And every picture needs names on its axes, or nobody can read it.",
+        "start": 22.02,
+        "end": 26.94
+      },
+      {
+        "text": "In this lesson, you will change the number of bars, and look for a pattern that was hiding.",
+        "start": 27.74,
+        "end": 33.71
+      },
+      {
+        "text": "By the end, you can draw a labelled line and a histogram in Python.",
+        "start": 34.51,
+        "end": 39.35
+      }
+    ]
+  },
+  "C8": {
+    "seconds": 42.34,
+    "lines": [
+      {
+        "text": "Your neuron is heading for a higher voltage. At every step, it closes a tenth of the gap.",
+        "start": 0.0,
+        "end": 6.54
+      },
+      {
+        "text": "A tenth each time. So ten steps, and we are there!",
+        "start": 6.89,
+        "end": 10.91
+      },
+      {
+        "text": "A computer can't watch time flow. It takes small steps, one after another.",
+        "start": 11.71,
+        "end": 17.15
+      },
+      {
+        "text": "At each step, the neuron looks at the gap between where it is and where it is heading.",
+        "start": 17.5,
+        "end": 23.38
+      },
+      {
+        "text": "It moves a small share of that gap. Then it looks again, from the new place.",
+        "start": 23.73,
+        "end": 29.33
+      },
+      {
+        "text": "In this lesson, you will choose the push, take the steps, and watch where the voltage goes.",
+        "start": 30.13,
+        "end": 36.14
+      },
+      {
+        "text": "By the end, you can write the loop that makes a model neuron move.",
+        "start": 36.94,
+        "end": 41.54
+      }
+    ]
+  },
+  "C9": {
+    "seconds": 43.35,
+    "lines": [
+      {
+        "text": "A light was on for three boxes in the middle of a recording. You want only those three.",
+        "start": 0.0,
+        "end": 5.96
+      },
+      {
+        "text": "Start at three, stop at five. What could go wrong?",
+        "start": 6.31,
+        "end": 9.93
+      },
+      {
+        "text": "A slice cuts a stretch out of a list. You give it a place to start, and a place to stop.",
+        "start": 10.73,
+        "end": 17.31
+      },
+      {
+        "text": "An array is a row of numbers built for sums. Change it once, and every number changes together.",
+        "start": 17.66,
+        "end": 24.93
+      },
+      {
+        "text": "So you can cut, multiply and average, without writing a loop.",
+        "start": 25.28,
+        "end": 29.89
+      },
+      {
+        "text": "In this lesson, you will set the start and the stop, and see which boxes you really get.",
+        "start": 30.69,
+        "end": 36.45
+      },
+      {
+        "text": "By the end, you can cut, change and average a whole recording in one line.",
+        "start": 37.25,
+        "end": 42.55
+      }
+    ]
+  },
+  "C10": {
+    "seconds": 44.04,
+    "lines": [
+      {
+        "text": "Three neurons, four tries each. The counts sit in a table, and the team wants an average.",
+        "start": 0.0,
+        "end": 6.65
+      },
+      {
+        "text": "An average is an average. Any direction will do!",
+        "start": 7.0,
+        "end": 10.98
+      },
+      {
+        "text": "A table has two directions. Here, each row is one neuron, and each column is one try.",
+        "start": 11.78,
+        "end": 18.52
+      },
+      {
+        "text": "Go along a row, and you blend the tries of one neuron.",
+        "start": 18.87,
+        "end": 22.83
+      },
+      {
+        "text": "Go down a column, and you blend the neurons in one try. Those are two different questions.",
+        "start": 23.18,
+        "end": 29.72
+      },
+      {
+        "text": "In this lesson, you will pick boxes, rows and columns, to answer three questions.",
+        "start": 30.52,
+        "end": 36.43
+      },
+      {
+        "text": "By the end, you can find one number in a table, and average it in the direction you mean.",
+        "start": 37.23,
+        "end": 43.24
+      }
+    ]
+  },
+  "C11": {
+    "seconds": 44.65,
+    "lines": [
+      {
+        "text": "Real neurons are a little unsteady, so you add chance to your model. Now a colleague wants to see yesterday's exact result.",
+        "start": 0.0,
+        "end": 8.92
+      },
+      {
+        "text": "It was random. It's gone for ever!",
+        "start": 9.27,
+        "end": 11.81
+      },
+      {
+        "text": "A computer makes random numbers by following a rule. The result looks like chance.",
+        "start": 12.61,
+        "end": 18.82
+      },
+      {
+        "text": "The seed says where the rule starts. Think of a page number in a very long book of mixed-up numbers.",
+        "start": 19.17,
+        "end": 26.56
+      },
+      {
+        "text": "Write down the page, and anyone can find it again.",
+        "start": 26.91,
+        "end": 30.78
+      },
+      {
+        "text": "In this lesson, you will add noise to a neuron, and hunt for the seed behind a lost picture.",
+        "start": 31.58,
+        "end": 37.87
+      },
+      {
+        "text": "By the end, you can add chance to a model, find its spikes, and draw them.",
+        "start": 38.67,
+        "end": 43.85
+      }
+    ]
+  },
+  "C12": {
+    "seconds": 45.06,
+    "lines": [
+      {
+        "text": "Push your model neuron hard, and it fires faster than any real one could. Something is missing.",
+        "start": 0.0,
+        "end": 6.89
+      },
+      {
+        "text": "Real neurons are lazy!",
+        "start": 7.24,
+        "end": 9.52
+      },
+      {
+        "text": "After every spike, a real neuron needs a short rest. While it rests, it can't fire again.",
+        "start": 10.32,
+        "end": 16.77
+      },
+      {
+        "text": "That is one more number to remember. And loose numbers are easy to mix up.",
+        "start": 17.12,
+        "end": 23.23
+      },
+      {
+        "text": "So we keep them in a dictionary. Every value has its own label, like a chest of drawers.",
+        "start": 23.58,
+        "end": 30.48
+      },
+      {
+        "text": "In this lesson, you will push a neuron as hard as you can, and see what a forced rest does.",
+        "start": 31.28,
+        "end": 37.71
+      },
+      {
+        "text": "By the end, you can store settings under labels, and give your neuron its rest.",
+        "start": 38.51,
+        "end": 44.26
+      }
+    ]
+  },
+  "C13": {
+    "seconds": 44.15,
+    "lines": [
+      {
+        "text": "This program runs without a complaint. It says the average of twenty and thirty is less than twenty.",
+        "start": 0.0,
+        "end": 7.45
+      },
+      {
+        "text": "No red text, so the code is fine!",
+        "start": 7.8,
+        "end": 10.55
+      },
+      {
+        "text": "A program can be perfectly written, and still do the wrong thing.",
+        "start": 11.35,
+        "end": 15.89
+      },
+      {
+        "text": "Every line changes some stored value. Before the mistake, the values are right. After it, they are wrong.",
+        "start": 16.24,
+        "end": 24.09
+      },
+      {
+        "text": "So look for the first wrong value. The fault is on that line.",
+        "start": 24.44,
+        "end": 29.11
+      },
+      {
+        "text": "In this lesson, you will look inside three programs, line by line, until you find what went wrong.",
+        "start": 29.91,
+        "end": 36.71
+      },
+      {
+        "text": "By the end, you can track down a bug, test your code, and look up how a tool works.",
+        "start": 37.51,
+        "end": 43.35
+      }
+    ]
+  },
+  "C14": {
+    "seconds": 44.28,
+    "lines": [
+      {
+        "text": "One neuron works. Now the team wants a hundred, each with its own voltage.",
+        "start": 0.0,
+        "end": 5.6
+      },
+      {
+        "text": "I will copy the code a hundred times. I should finish by spring!",
+        "start": 5.95,
+        "end": 10.74
+      },
+      {
+        "text": "A class is a blueprint. It says what every neuron holds, and what it can do.",
+        "start": 11.54,
+        "end": 17.44
+      },
+      {
+        "text": "From one blueprint, you can make as many as you like. Each one keeps its own values.",
+        "start": 17.79,
+        "end": 23.78
+      },
+      {
+        "text": "And you don't have to build everything. Scientists share toolboxes full of tested tools.",
+        "start": 24.13,
+        "end": 30.09
+      },
+      {
+        "text": "In this lesson, you will push two neurons made from the same blueprint, and see what they share.",
+        "start": 30.89,
+        "end": 37.24
+      },
+      {
+        "text": "By the end, you can borrow a tested tool, and read and extend a blueprint.",
+        "start": 38.04,
+        "end": 43.48
+      }
+    ]
+  },
+  "D1": {
+    "seconds": 40.78,
+    "lines": [
+      {
+        "text": "Four waits are short, and one is very long. The average comes out at sixteen. No wait was near sixteen.",
+        "start": 0.0,
+        "end": 7.76
+      },
+      {
+        "text": "The average is always typical!",
+        "start": 8.11,
+        "end": 10.63
+      },
+      {
+        "text": "The mean shares everything out equally, so every value pulls on it.",
+        "start": 11.43,
+        "end": 16.18
+      },
+      {
+        "text": "The median is the value in the middle. It only cares about order.",
+        "start": 16.53,
+        "end": 21.39
+      },
+      {
+        "text": "The standard deviation says how far values usually sit from the mean.",
+        "start": 21.74,
+        "end": 26.76
+      },
+      {
+        "text": "In this lesson, you will drag one wait far away, and watch which numbers follow it.",
+        "start": 27.56,
+        "end": 33.07
+      },
+      {
+        "text": "By the end, you can find the middle and the spread, and choose between mean and median.",
+        "start": 33.87,
+        "end": 39.98
+      }
+    ]
+  },
+  "D2": {
+    "seconds": 36.28,
+    "lines": [
+      {
+        "text": "Ten boxes, all with the same chance. After twenty draws, some boxes are still empty.",
+        "start": 0.0,
+        "end": 6.78
+      },
+      {
+        "text": "Fair means two in every box!",
+        "start": 7.13,
+        "end": 9.53
+      },
+      {
+        "text": "One draw can't be predicted. That is what random means.",
+        "start": 10.33,
+        "end": 14.41
+      },
+      {
+        "text": "But many draws together have a shape. It is called a distribution.",
+        "start": 14.76,
+        "end": 19.85
+      },
+      {
+        "text": "So what do you see when you only have a few?",
+        "start": 20.2,
+        "end": 23.3
+      },
+      {
+        "text": "In this lesson, you will make up to five thousand draws, and look for the hidden shape.",
+        "start": 24.1,
+        "end": 29.87
+      },
+      {
+        "text": "By the end, you can make chance on a computer, and read its picture.",
+        "start": 30.67,
+        "end": 35.48
+      }
+    ]
+  },
+  "D3": {
+    "seconds": 36.47,
+    "lines": [
+      {
+        "text": "At every step, a mouse goes left or right, as if it tossed a coin.",
+        "start": 0.0,
+        "end": 4.83
+      },
+      {
+        "text": "They cancel out. So nobody gets anywhere!",
+        "start": 5.18,
+        "end": 8.48
+      },
+      {
+        "text": "Each step is a small piece of chance, added to all the ones before.",
+        "start": 9.28,
+        "end": 14.28
+      },
+      {
+        "text": "Over a whole crowd, left and right balance.",
+        "start": 14.63,
+        "end": 18.09
+      },
+      {
+        "text": "But look at one walker. Does its luck have to balance too?",
+        "start": 18.44,
+        "end": 22.64
+      },
+      {
+        "text": "In this lesson, you will set the number of steps, and measure how far the crowd spreads.",
+        "start": 23.44,
+        "end": 29.63
+      },
+      {
+        "text": "By the end, you can build random walks, and say how far they usually drift.",
+        "start": 30.43,
+        "end": 35.67
+      }
+    ]
+  },
+  "D4": {
+    "seconds": 40.06,
+    "lines": [
+      {
+        "text": "A mouse turned left seven times out of ten. A neuron fired seven spikes in a second.",
+        "start": 0.0,
+        "end": 6.25
+      },
+      {
+        "text": "Seven is seven. Same sum!",
+        "start": 6.6,
+        "end": 9.18
+      },
+      {
+        "text": "Some counts come from a fixed number of tries. Ten turns can't give eleven lefts.",
+        "start": 9.98,
+        "end": 15.97
+      },
+      {
+        "text": "Other counts have no fixed limit. Things happen whenever they happen.",
+        "start": 16.32,
+        "end": 21.18
+      },
+      {
+        "text": "Each kind has its own shape, and its own numbers to set it.",
+        "start": 21.53,
+        "end": 25.9
+      },
+      {
+        "text": "In this lesson, you will pick a kind of count, and slide its number until it fits the data.",
+        "start": 26.7,
+        "end": 32.86
+      },
+      {
+        "text": "By the end, you can tell the two kinds of count apart, and make both on a computer.",
+        "start": 33.66,
+        "end": 39.26
+      }
+    ]
+  },
+  "D5": {
+    "seconds": 38.16,
+    "lines": [
+      {
+        "text": "Many small effects add up, and a bell shape appears. Its middle is nought point four high.",
+        "start": 0.0,
+        "end": 6.54
+      },
+      {
+        "text": "So the chance is forty percent!",
+        "start": 6.89,
+        "end": 9.5
+      },
+      {
+        "text": "The height says how crowded the values are at that place.",
+        "start": 10.3,
+        "end": 14.35
+      },
+      {
+        "text": "To get a chance, you need a stretch with some width, and the area above it.",
+        "start": 14.7,
+        "end": 19.74
+      },
+      {
+        "text": "What happens when the stretch gets narrower and narrower?",
+        "start": 20.09,
+        "end": 24.11
+      },
+      {
+        "text": "In this lesson, you will move the bell, change its width, and measure the area in a window.",
+        "start": 24.91,
+        "end": 31.15
+      },
+      {
+        "text": "By the end, you can work with a bell curve, and tell its height from a chance.",
+        "start": 31.95,
+        "end": 37.36
+      }
+    ]
+  },
+  "D6": {
+    "seconds": 35.08,
+    "lines": [
+      {
+        "text": "One in ten of the vertical fans also likes horizontal. Is it one in ten the other way round?",
+        "start": 0.0,
+        "end": 6.41
+      },
+      {
+        "text": "Same thing, backwards!",
+        "start": 6.76,
+        "end": 8.81
+      },
+      {
+        "text": "The word if picks a crowd. You only look at the cases where it is true.",
+        "start": 9.61,
+        "end": 14.79
+      },
+      {
+        "text": "Then you count inside that crowd.",
+        "start": 15.14,
+        "end": 17.63
+      },
+      {
+        "text": "Turn the question round, and you stand in a different crowd.",
+        "start": 17.98,
+        "end": 22.07
+      },
+      {
+        "text": "In this lesson, you will choose a crowd of neurons, and count inside it.",
+        "start": 22.87,
+        "end": 27.69
+      },
+      {
+        "text": "By the end, you can work out chances from a table, whichever way the question runs.",
+        "start": 28.49,
+        "end": 34.28
+      }
+    ]
+  },
+  "D7": {
+    "seconds": 33.9,
+    "lines": [
+      {
+        "text": "One mouse starts asleep. The other starts at full speed. Both follow the same rules.",
+        "start": 0.0,
+        "end": 6.54
+      },
+      {
+        "text": "The sleepy one stays sleepy!",
+        "start": 6.89,
+        "end": 9.4
+      },
+      {
+        "text": "At each step, the next move depends only on what the mouse is doing now.",
+        "start": 10.2,
+        "end": 15.4
+      },
+      {
+        "text": "It has no memory of earlier steps.",
+        "start": 15.75,
+        "end": 18.55
+      },
+      {
+        "text": "So how long can the start still matter?",
+        "start": 18.9,
+        "end": 21.97
+      },
+      {
+        "text": "In this lesson, you will set the rules, and step both mice through time.",
+        "start": 22.77,
+        "end": 27.61
+      },
+      {
+        "text": "By the end, you can step a chain of states, and see where it settles.",
+        "start": 28.41,
+        "end": 33.1
+      }
+    ]
+  },
+  "D8": {
+    "seconds": 35.16,
+    "lines": [
+      {
+        "text": "Eight people pointed at a hidden sound. Nobody wrote down where it was.",
+        "start": 0.0,
+        "end": 5.15
+      },
+      {
+        "text": "Then the answer is lost!",
+        "start": 5.5,
+        "end": 7.65
+      },
+      {
+        "text": "Start with a story. Suppose the sound was here.",
+        "start": 8.45,
+        "end": 12.36
+      },
+      {
+        "text": "Then ask, how surprising would these guesses be?",
+        "start": 12.71,
+        "end": 16.34
+      },
+      {
+        "text": "Give every story a score. The least surprising one wins.",
+        "start": 16.69,
+        "end": 21.28
+      },
+      {
+        "text": "In this lesson, you will slide a bell curve over the data, and hunt for the highest score.",
+        "start": 22.08,
+        "end": 28.11
+      },
+      {
+        "text": "By the end, you can score a story, and make the computer search for the best.",
+        "start": 28.91,
+        "end": 34.36
+      }
+    ]
+  },
+  "D9": {
+    "seconds": 37.99,
+    "lines": [
+      {
+        "text": "Your alarm catches nine spikes out of ten. Now it rings.",
+        "start": 0.0,
+        "end": 4.34
+      },
+      {
+        "text": "So we are ninety percent sure!",
+        "start": 4.69,
+        "end": 7.33
+      },
+      {
+        "text": "Some rings come from real spikes. Others are false alarms.",
+        "start": 8.13,
+        "end": 12.89
+      },
+      {
+        "text": "How many of each depends on how common spikes are in the first place.",
+        "start": 13.24,
+        "end": 18.29
+      },
+      {
+        "text": "So a belief needs two things. What you knew before, and what you see now.",
+        "start": 18.64,
+        "end": 23.78
+      },
+      {
+        "text": "In this lesson, you will count both kinds of ring, and make the alarm worth believing.",
+        "start": 24.58,
+        "end": 30.39
+      },
+      {
+        "text": "By the end, you can change your mind by the right amount, by counting and by formula.",
+        "start": 31.19,
+        "end": 37.19
+      }
+    ]
+  },
+  "E1": {
+    "seconds": 36.38,
+    "lines": [
+      {
+        "text": "A neuron's voltage climbs to a peak and falls back.",
+        "start": 0.0,
+        "end": 3.86
+      },
+      {
+        "text": "The peak is where the most is going on!",
+        "start": 4.21,
+        "end": 7.11
+      },
+      {
+        "text": "How high a curve is, and how steep it is, are two different things.",
+        "start": 7.91,
+        "end": 12.62
+      },
+      {
+        "text": "Steepness has a number, called the slope. It says how much you gain with each step to the right.",
+        "start": 12.97,
+        "end": 19.76
+      },
+      {
+        "text": "So how steep is it at the very top?",
+        "start": 20.11,
+        "end": 22.99
+      },
+      {
+        "text": "In this lesson, you will move a line along the curve, and read its slope at every moment.",
+        "start": 23.79,
+        "end": 30.03
+      },
+      {
+        "text": "By the end, you can say how fast something changes, in one number.",
+        "start": 30.83,
+        "end": 35.58
+      }
+    ]
+  },
+  "E2": {
+    "seconds": 34.99,
+    "lines": [
+      {
+        "text": "Measuring slopes one by one takes all morning. Is there a shortcut?",
+        "start": 0.0,
+        "end": 5.09
+      },
+      {
+        "text": "The slope is the height!",
+        "start": 5.44,
+        "end": 7.55
+      },
+      {
+        "text": "At place two, this curve has a slope of four.",
+        "start": 8.35,
+        "end": 11.9
+      },
+      {
+        "text": "Further right, it is steeper. But by how much?",
+        "start": 12.25,
+        "end": 15.95
+      },
+      {
+        "text": "If the slopes follow a pattern, one short rule can replace all the measuring.",
+        "start": 16.3,
+        "end": 21.79
+      },
+      {
+        "text": "In this lesson, you will tilt a line until it fits the curve, and hunt for the rule.",
+        "start": 22.59,
+        "end": 28.3
+      },
+      {
+        "text": "By the end, you can find slopes with the power, product and chain rules.",
+        "start": 29.1,
+        "end": 34.19
+      }
+    ]
+  },
+  "E3": {
+    "seconds": 36.8,
+    "lines": [
+      {
+        "text": "Recorded curves come without a formula. So the computer must measure the slope.",
+        "start": 0.0,
+        "end": 6.14
+      },
+      {
+        "text": "Use the tiniest step there is!",
+        "start": 6.49,
+        "end": 9.01
+      },
+      {
+        "text": "Take the height here, and the height one step further on.",
+        "start": 9.81,
+        "end": 13.63
+      },
+      {
+        "text": "Divide the difference by the step.",
+        "start": 13.98,
+        "end": 16.7
+      },
+      {
+        "text": "But a computer rounds its numbers. What does that do to a very small difference?",
+        "start": 17.05,
+        "end": 23.05
+      },
+      {
+        "text": "In this lesson, you will shrink the step, and count how many digits come out right.",
+        "start": 23.85,
+        "end": 29.33
+      },
+      {
+        "text": "By the end, you can measure slopes by computer, and choose a sensible step.",
+        "start": 30.13,
+        "end": 36.0
+      }
+    ]
+  },
+  "E4": {
+    "seconds": 34.98,
+    "lines": [
+      {
+        "text": "The recorder kept the firing rate, but not the spikes. How many were there in all?",
+        "start": 0.0,
+        "end": 5.87
+      },
+      {
+        "text": "That is lost!",
+        "start": 6.22,
+        "end": 7.66
+      },
+      {
+        "text": "In a short moment, the rate hardly changes.",
+        "start": 8.46,
+        "end": 11.73
+      },
+      {
+        "text": "So rate times time gives the spikes in one slice.",
+        "start": 12.08,
+        "end": 15.79
+      },
+      {
+        "text": "Then add up all the slices. Do thick ones or thin ones work better?",
+        "start": 16.14,
+        "end": 20.94
+      },
+      {
+        "text": "In this lesson, you will slice the area under a curve, and compare your sum with the truth.",
+        "start": 21.74,
+        "end": 28.11
+      },
+      {
+        "text": "By the end, you can turn any rate into a total, by hand and by computer.",
+        "start": 28.91,
+        "end": 34.18
+      }
+    ]
+  },
+  "E5": {
+    "seconds": 32.99,
+    "lines": [
+      {
+        "text": "Yesterday, you turned up go and stop together. The rate hardly moved.",
+        "start": 0.0,
+        "end": 5.05
+      },
+      {
+        "text": "So go does almost nothing!",
+        "start": 5.4,
+        "end": 7.7
+      },
+      {
+        "text": "If two things change together, you can't tell which one did it.",
+        "start": 8.5,
+        "end": 12.38
+      },
+      {
+        "text": "So move one knob, and hold the other still.",
+        "start": 12.73,
+        "end": 15.94
+      },
+      {
+        "text": "Then you can read the slope for that knob alone. Is it the same everywhere?",
+        "start": 16.29,
+        "end": 21.37
+      },
+      {
+        "text": "In this lesson, you will find where one more message matters most.",
+        "start": 22.17,
+        "end": 26.76
+      },
+      {
+        "text": "By the end, you can measure what each input does, one at a time.",
+        "start": 27.56,
+        "end": 32.19
+      }
+    ]
+  },
+  "E6": {
+    "seconds": 34.61,
+    "lines": [
+      {
+        "text": "The lab book says, every day the colony grows by a tenth of its size.",
+        "start": 0.0,
+        "end": 4.97
+      },
+      {
+        "text": "That tells us nothing about day ten!",
+        "start": 5.32,
+        "end": 7.98
+      },
+      {
+        "text": "The rule turns today's size into today's change.",
+        "start": 8.78,
+        "end": 12.29
+      },
+      {
+        "text": "Today's size and today's change give you tomorrow. Then you do it again.",
+        "start": 12.64,
+        "end": 17.64
+      },
+      {
+        "text": "What if you begin somewhere else?",
+        "start": 17.99,
+        "end": 20.55
+      },
+      {
+        "text": "In this lesson, you will set the rule and the start, and watch the whole path appear.",
+        "start": 21.35,
+        "end": 27.05
+      },
+      {
+        "text": "By the end, you can read a differential equation aloud, and sketch what it does.",
+        "start": 27.85,
+        "end": 33.81
+      }
+    ]
+  },
+  "E7": {
+    "seconds": 39.4,
+    "lines": [
+      {
+        "text": "Two neurons get the same steady push. One answers at once. The other takes its time.",
+        "start": 0.0,
+        "end": 6.42
+      },
+      {
+        "text": "The slow one needs a stronger push!",
+        "start": 6.77,
+        "end": 9.63
+      },
+      {
+        "text": "A leaky cell is like a bucket with a hole. It fills until the leak matches the tap.",
+        "start": 10.43,
+        "end": 16.39
+      },
+      {
+        "text": "The push is one number. The speed of the leak is another.",
+        "start": 16.74,
+        "end": 20.96
+      },
+      {
+        "text": "Which of them decides where the voltage ends, and which decides when?",
+        "start": 21.31,
+        "end": 25.78
+      },
+      {
+        "text": "In this lesson, you will set the push and the time constant, and see what each one does.",
+        "start": 26.58,
+        "end": 32.52
+      },
+      {
+        "text": "By the end, you can say where a voltage will settle, and how long that takes.",
+        "start": 33.32,
+        "end": 38.6
+      }
+    ]
+  },
+  "E8": {
+    "seconds": 36.13,
+    "lines": [
+      {
+        "text": "A computer follows a rule of change in steps. Small steps mean a lot of sums.",
+        "start": 0.0,
+        "end": 6.45
+      },
+      {
+        "text": "Take giant steps, and finish early!",
+        "start": 6.8,
+        "end": 9.69
+      },
+      {
+        "text": "Each step looks at the slope, and then goes straight ahead.",
+        "start": 10.49,
+        "end": 14.53
+      },
+      {
+        "text": "But the true path bends on the way.",
+        "start": 14.88,
+        "end": 17.61
+      },
+      {
+        "text": "A longer step trusts an old slope for longer. How wrong can that go?",
+        "start": 17.96,
+        "end": 23.31
+      },
+      {
+        "text": "In this lesson, you will stretch the step until the simulation goes wild.",
+        "start": 24.11,
+        "end": 29.28
+      },
+      {
+        "text": "By the end, you can write Euler's method, and spot a step that is too long.",
+        "start": 30.08,
+        "end": 35.33
+      }
+    ]
+  },
+  "E9": {
+    "seconds": 33.68,
+    "lines": [
+      {
+        "text": "One kick, and the activity rises, falls, and rises again. Nobody kicked it twice.",
+        "start": 0.0,
+        "end": 6.25
+      },
+      {
+        "text": "One side must win!",
+        "start": 6.6,
+        "end": 8.42
+      },
+      {
+        "text": "Go cells wake up the stop cells.",
+        "start": 9.22,
+        "end": 11.89
+      },
+      {
+        "text": "Stop cells calm the go cells down.",
+        "start": 12.24,
+        "end": 15.1
+      },
+      {
+        "text": "Put both on one map, and follow the dot. Where can it go from here?",
+        "start": 15.45,
+        "end": 20.16
+      },
+      {
+        "text": "In this lesson, you will set how strongly the two are linked, and trace their path.",
+        "start": 20.96,
+        "end": 26.45
+      },
+      {
+        "text": "By the end, you can simulate two linked rules, and see a rhythm in a picture.",
+        "start": 27.25,
+        "end": 32.88
+      }
+    ]
+  },
+  "F1": {
+    "seconds": 35.03,
+    "lines": [
+      {
+        "text": "Neuron A fires four above normal, and neuron B fires three below.",
+        "start": 0.0,
+        "end": 4.89
+      },
+      {
+        "text": "Two numbers need two pictures!",
+        "start": 5.24,
+        "end": 7.89
+      },
+      {
+        "text": "Let one number go sideways, and the other go up or down.",
+        "start": 8.69,
+        "end": 12.54
+      },
+      {
+        "text": "Now the pair is one arrow. It has a length, and a direction.",
+        "start": 12.89,
+        "end": 17.55
+      },
+      {
+        "text": "What do those two tell you about the neurons?",
+        "start": 17.9,
+        "end": 20.93
+      },
+      {
+        "text": "In this lesson, you will move the tip of an arrow, and read its two numbers and its length.",
+        "start": 21.73,
+        "end": 28.14
+      },
+      {
+        "text": "By the end, you can draw a vector, measure it, and scale it to length one.",
+        "start": 28.94,
+        "end": 34.23
+      }
+    ]
+  },
+  "F2": {
+    "seconds": 36.13,
+    "lines": [
+      {
+        "text": "Two buttons push the neurons along two arrows. The goal lies on neither of them.",
+        "start": 0.0,
+        "end": 5.69
+      },
+      {
+        "text": "Then it can't be reached!",
+        "start": 6.04,
+        "end": 8.03
+      },
+      {
+        "text": "Go along the first arrow. Then start the second one where you are.",
+        "start": 8.83,
+        "end": 13.73
+      },
+      {
+        "text": "You may take more of each, or go backwards.",
+        "start": 14.08,
+        "end": 17.26
+      },
+      {
+        "text": "Which places can you reach that way? And when does a second arrow not help?",
+        "start": 17.61,
+        "end": 23.02
+      },
+      {
+        "text": "In this lesson, you will mix two arrows, and hunt for places you can't reach.",
+        "start": 23.82,
+        "end": 29.19
+      },
+      {
+        "text": "By the end, you can combine vectors, and say which ones bring something new.",
+        "start": 29.99,
+        "end": 35.33
+      }
+    ]
+  },
+  "F3": {
+    "seconds": 34.11,
+    "lines": [
+      {
+        "text": "Same neurons, same moment. One book says four and two. The other says three and minus one.",
+        "start": 0.0,
+        "end": 7.14
+      },
+      {
+        "text": "One of them is mistaken!",
+        "start": 7.49,
+        "end": 9.6
+      },
+      {
+        "text": "A place on a map needs directions to describe it.",
+        "start": 10.4,
+        "end": 14.08
+      },
+      {
+        "text": "Choose other directions, and the numbers change.",
+        "start": 14.43,
+        "end": 18.01
+      },
+      {
+        "text": "But does the place change too?",
+        "start": 18.36,
+        "end": 20.83
+      },
+      {
+        "text": "In this lesson, you will describe one point with two sets of directions.",
+        "start": 21.63,
+        "end": 26.57
+      },
+      {
+        "text": "By the end, you can use a new basis, and turn its numbers back into the old ones.",
+        "start": 27.37,
+        "end": 33.31
+      }
+    ]
+  },
+  "F4": {
+    "seconds": 34.09,
+    "lines": [
+      {
+        "text": "A strong input leaves a neuron cold. A weaker one excites it.",
+        "start": 0.0,
+        "end": 4.88
+      },
+      {
+        "text": "Then the neuron is broken!",
+        "start": 5.23,
+        "end": 7.42
+      },
+      {
+        "text": "A neuron gives each input a weight, like a vote.",
+        "start": 8.22,
+        "end": 11.9
+      },
+      {
+        "text": "The weights are a list of numbers. So they are an arrow, too.",
+        "start": 12.25,
+        "end": 16.96
+      },
+      {
+        "text": "What happens when the input arrow lines up with the weight arrow?",
+        "start": 17.31,
+        "end": 21.68
+      },
+      {
+        "text": "In this lesson, you will turn the input arrow, and watch the neuron's response.",
+        "start": 22.48,
+        "end": 27.72
+      },
+      {
+        "text": "By the end, you can compute a dot product, and say what it measures.",
+        "start": 28.52,
+        "end": 33.29
+      }
+    ]
+  },
+  "F5": {
+    "seconds": 36.12,
+    "lines": [
+      {
+        "text": "Two listening neurons, two inputs. That makes four weights in a table.",
+        "start": 0.0,
+        "end": 5.26
+      },
+      {
+        "text": "A table is for looking things up!",
+        "start": 5.61,
+        "end": 8.32
+      },
+      {
+        "text": "Send one arrow through the table, and another arrow comes out.",
+        "start": 9.12,
+        "end": 13.39
+      },
+      {
+        "text": "Send a whole picture through, point by point, and the whole picture moves.",
+        "start": 13.74,
+        "end": 18.96
+      },
+      {
+        "text": "Which numbers stretch it? Which ones turn it?",
+        "start": 19.31,
+        "end": 22.54
+      },
+      {
+        "text": "In this lesson, you will set four numbers, and stretch, flip and turn a letter.",
+        "start": 23.34,
+        "end": 28.79
+      },
+      {
+        "text": "By the end, you can multiply a matrix by a vector, and foresee the picture.",
+        "start": 29.59,
+        "end": 35.32
+      }
+    ]
+  },
+  "F6": {
+    "seconds": 31.29,
+    "lines": [
+      {
+        "text": "Two tables in a row were swapped. The results came out different.",
+        "start": 0.0,
+        "end": 4.85
+      },
+      {
+        "text": "Three times five is five times three!",
+        "start": 5.2,
+        "end": 7.97
+      },
+      {
+        "text": "The first table moves the picture.",
+        "start": 8.77,
+        "end": 11.51
+      },
+      {
+        "text": "The second table moves what the first one made.",
+        "start": 11.86,
+        "end": 15.31
+      },
+      {
+        "text": "So does it matter which one gets the original?",
+        "start": 15.66,
+        "end": 19.05
+      },
+      {
+        "text": "In this lesson, you will put two moves in a row, and then swap them.",
+        "start": 19.85,
+        "end": 24.6
+      },
+      {
+        "text": "By the end, you can multiply matrices, and say why the order matters.",
+        "start": 25.4,
+        "end": 30.49
+      }
+    ]
+  },
+  "F7": {
+    "seconds": 34.69,
+    "lines": [
+      {
+        "text": "You know what came out, and you know the weights. What went in?",
+        "start": 0.0,
+        "end": 4.06
+      },
+      {
+        "text": "Run it backwards. That always works!",
+        "start": 4.41,
+        "end": 7.57
+      },
+      {
+        "text": "Some tables stretch a picture. You can shrink it back.",
+        "start": 8.37,
+        "end": 12.47
+      },
+      {
+        "text": "Other tables squash it flat, onto one line.",
+        "start": 12.82,
+        "end": 16.15
+      },
+      {
+        "text": "Can anyone unfold it, once two points share the same place?",
+        "start": 16.5,
+        "end": 20.84
+      },
+      {
+        "text": "In this lesson, you will watch one number, which tells how much the area grows or shrinks.",
+        "start": 21.64,
+        "end": 27.85
+      },
+      {
+        "text": "By the end, you can tell whether a table can be undone, and find what went in.",
+        "start": 28.65,
+        "end": 33.89
+      }
+    ]
+  },
+  "F8": {
+    "seconds": 32.58,
+    "lines": [
+      {
+        "text": "You turned both knobs. Two neurons watched, and neither changed its answer.",
+        "start": 0.0,
+        "end": 5.3
+      },
+      {
+        "text": "Then nothing happened!",
+        "start": 5.65,
+        "end": 6.86
+      },
+      {
+        "text": "If the second witness only repeats the first, you have one witness.",
+        "start": 7.66,
+        "end": 12.27
+      },
+      {
+        "text": "A neuron can repeat another one too, only louder.",
+        "start": 12.62,
+        "end": 16.24
+      },
+      {
+        "text": "Which changes would slip past both of them?",
+        "start": 16.59,
+        "end": 19.74
+      },
+      {
+        "text": "In this lesson, you will hide a change from two neurons, and then fix the gap.",
+        "start": 20.54,
+        "end": 25.84
+      },
+      {
+        "text": "By the end, you can count independent neurons, and find what they all miss.",
+        "start": 26.64,
+        "end": 31.78
+      }
+    ]
+  },
+  "F9": {
+    "seconds": 32.72,
+    "lines": [
+      {
+        "text": "A table sends arrows in new directions. But one of them comes out on its old line.",
+        "start": 0.0,
+        "end": 6.05
+      },
+      {
+        "text": "That was luck!",
+        "start": 6.4,
+        "end": 7.58
+      },
+      {
+        "text": "Pull a rubber sheet, and most lines on it tilt.",
+        "start": 8.38,
+        "end": 12.01
+      },
+      {
+        "text": "A line along the pull only gets longer.",
+        "start": 12.36,
+        "end": 15.45
+      },
+      {
+        "text": "A table of numbers may have such lines too. How would you find them?",
+        "start": 15.8,
+        "end": 20.68
+      },
+      {
+        "text": "In this lesson, you will turn an arrow until the table no longer tilts it.",
+        "start": 21.48,
+        "end": 26.48
+      },
+      {
+        "text": "By the end, you can find eigenvectors by eye, and then with NumPy.",
+        "start": 27.28,
+        "end": 31.92
+      }
+    ]
+  },
+  "F10": {
+    "seconds": 36.86,
+    "lines": [
+      {
+        "text": "Two neurons keep talking to each other. How will it end?",
+        "start": 0.0,
+        "end": 3.96
+      },
+      {
+        "text": "Simulate ten thousand steps!",
+        "start": 4.31,
+        "end": 6.64
+      },
+      {
+        "text": "At every step, the activity goes through the same table.",
+        "start": 7.44,
+        "end": 11.36
+      },
+      {
+        "text": "Multiply by a bit more than one, again and again, and it explodes.",
+        "start": 11.71,
+        "end": 16.51
+      },
+      {
+        "text": "Multiply by a bit less than one, and it fades. So which number should you look at?",
+        "start": 16.86,
+        "end": 22.76
+      },
+      {
+        "text": "In this lesson, you will set the links between two neurons, and steer how their story ends.",
+        "start": 23.56,
+        "end": 29.46
+      },
+      {
+        "text": "By the end, you can predict growth, decay or taking turns, before you simulate.",
+        "start": 30.26,
+        "end": 36.06
+      }
+    ]
+  },
+  "G1": {
+    "seconds": 40.84,
+    "lines": [
+      {
+        "text": "A cell reacts to light and to touch. Can a machine guess how many spikes it will give?",
+        "start": 0.0,
+        "end": 6.3
+      },
+      {
+        "text": "Let it read out the answers we wrote down!",
+        "start": 6.65,
+        "end": 9.72
+      },
+      {
+        "text": "Give each input a knob. The knob says how much that input counts.",
+        "start": 10.52,
+        "end": 15.44
+      },
+      {
+        "text": "Turn, add up, and out comes a guess. Then compare it with the truth.",
+        "start": 15.79,
+        "end": 20.72
+      },
+      {
+        "text": "The gap is the error. What should happen to the knobs now?",
+        "start": 21.07,
+        "end": 25.16
+      },
+      {
+        "text": "In this lesson, you will turn two knobs until the guesses fit, and then try it on a noisy day.",
+        "start": 25.96,
+        "end": 32.23
+      },
+      {
+        "text": "By the end, you can point to the inputs, the weights, the output and the error of any learning machine.",
+        "start": 33.03,
+        "end": 40.04
+      }
+    ]
+  },
+  "G2": {
+    "seconds": 38.7,
+    "lines": [
+      {
+        "text": "Two knobs you can turn by hand. But what about a million?",
+        "start": 0.0,
+        "end": 3.98
+      },
+      {
+        "text": "Take giant steps! Bigger is faster!",
+        "start": 4.33,
+        "end": 7.54
+      },
+      {
+        "text": "The error is like a valley, and you stand in thick fog. You can only feel the slope under you.",
+        "start": 8.34,
+        "end": 14.82
+      },
+      {
+        "text": "So take a step downhill. Then feel again.",
+        "start": 15.17,
+        "end": 18.56
+      },
+      {
+        "text": "The size of the step matters. Can you guess why?",
+        "start": 18.91,
+        "end": 22.78
+      },
+      {
+        "text": "In this lesson, you will choose the size and the number of steps, and walk down to the smallest error.",
+        "start": 23.58,
+        "end": 30.61
+      },
+      {
+        "text": "By the end, you can take these steps by hand and in code, and spot a step that is too big.",
+        "start": 31.41,
+        "end": 37.9
+      }
+    ]
+  },
+  "G3": {
+    "seconds": 35.42,
+    "lines": [
+      {
+        "text": "This curve goes through every single point. Its error is zero.",
+        "start": 0.0,
+        "end": 4.59
+      },
+      {
+        "text": "The best model in the whole lab!",
+        "start": 4.94,
+        "end": 7.52
+      },
+      {
+        "text": "Each point holds a pattern, and some noise.",
+        "start": 8.32,
+        "end": 11.58
+      },
+      {
+        "text": "A curve that bends enough can follow both.",
+        "start": 11.93,
+        "end": 14.97
+      },
+      {
+        "text": "So keep some points hidden, like an exam. What will they show?",
+        "start": 15.32,
+        "end": 19.91
+      },
+      {
+        "text": "In this lesson, you will make a curve more and more flexible, and test it on hidden points.",
+        "start": 20.71,
+        "end": 27.04
+      },
+      {
+        "text": "By the end, you can split data fairly, and tell a machine that learned from one that memorised.",
+        "start": 27.84,
+        "end": 34.62
+      }
+    ]
+  },
+  "G4": {
+    "seconds": 40.02,
+    "lines": [
+      {
+        "text": "The machine adds up its evidence for right. The total is three point seven.",
+        "start": 0.0,
+        "end": 5.46
+      },
+      {
+        "text": "So the mouse went right three point seven times?",
+        "start": 5.81,
+        "end": 8.78
+      },
+      {
+        "text": "Some answers are amounts. Others are one of two kinds, like left or right.",
+        "start": 9.58,
+        "end": 15.04
+      },
+      {
+        "text": "A total can be any number, but a chance runs only from zero to one.",
+        "start": 15.39,
+        "end": 20.6
+      },
+      {
+        "text": "So we bend the total, to make it fit. What shape does the bend have?",
+        "start": 20.95,
+        "end": 25.92
+      },
+      {
+        "text": "In this lesson, you will shape the curve that turns a total into a chance.",
+        "start": 26.72,
+        "end": 31.88
+      },
+      {
+        "text": "By the end, you can tell the two sorts of answer apart, and turn any total into a chance.",
+        "start": 32.68,
+        "end": 39.22
+      }
+    ]
+  },
+  "Q": {
+    "seconds": 40.44,
+    "lines": [
+      {
+        "text": "Here is an empty page. By the end, it holds a working brain cell, written by you.",
+        "start": 0.0,
+        "end": 6.15
+      },
+      {
+        "text": "From nothing? That will take a genius!",
+        "start": 6.5,
+        "end": 9.4
+      },
+      {
+        "text": "You know the cell and its threshold. You know loops, chance and slopes.",
+        "start": 10.2,
+        "end": 15.08
+      },
+      {
+        "text": "Each track gave you one part. Now they click together, one step at a time.",
+        "start": 15.43,
+        "end": 20.81
+      },
+      {
+        "text": "Every step has a check. So you always know whether it works.",
+        "start": 21.16,
+        "end": 25.54
+      },
+      {
+        "text": "You will write the cell, measure it, join it to another one, and let a machine learn its rule.",
+        "start": 26.34,
+        "end": 32.91
+      },
+      {
+        "text": "At the end, you are an Investigator, with the first page of your own Case Report.",
+        "start": 33.71,
+        "end": 39.64
+      }
+    ]
+  },
+  "1.1": {
+    "seconds": 38.06,
+    "lines": [
+      {
+        "text": "You get a long list. Each number is the moment when one brain cell fired.",
+        "start": 0.0,
+        "end": 5.25
+      },
+      {
+        "text": "The model predicts it. So the cell is explained!",
+        "start": 5.6,
+        "end": 9.4
+      },
+      {
+        "text": "One model says what the cell does. That is a description.",
+        "start": 10.2,
+        "end": 14.73
+      },
+      {
+        "text": "Another says how it does it, with parts and causes.",
+        "start": 15.08,
+        "end": 18.8
+      },
+      {
+        "text": "A third asks why it makes sense at all. Which one do you need?",
+        "start": 19.15,
+        "end": 23.52
+      },
+      {
+        "text": "In this case, you will look at one cell three times: its gaps, its parts, and its purpose.",
+        "start": 24.32,
+        "end": 30.63
+      },
+      {
+        "text": "By the end, you can hear any claim about the brain, and say which kind of answer it is.",
+        "start": 31.43,
+        "end": 37.26
+      }
+    ]
+  },
+  "2.1": {
+    "seconds": 38.45,
+    "lines": [
+      {
+        "text": "Here is a model with no error at all. The report is ready to print.",
+        "start": 0.0,
+        "end": 5.41
+      },
+      {
+        "text": "We are going to be famous!",
+        "start": 5.76,
+        "end": 7.96
+      },
+      {
+        "text": "Every model misses a little. So first, you need a fair way to score the misses.",
+        "start": 8.76,
+        "end": 14.52
+      },
+      {
+        "text": "Then ask how much the answer would change on another day.",
+        "start": 14.87,
+        "end": 18.91
+      },
+      {
+        "text": "And last, test it on data it has never seen. What will be left of zero?",
+        "start": 19.26,
+        "end": 24.76
+      },
+      {
+        "text": "In this case, you will fit lines and curves to a cell, and then try to catch them out.",
+        "start": 25.56,
+        "end": 31.39
+      },
+      {
+        "text": "By the end, you can fit a model, say how sure you are, and test it fairly.",
+        "start": 32.19,
+        "end": 37.65
+      }
+    ]
+  },
+  "3.1": {
+    "seconds": 37.21,
+    "lines": [
+      {
+        "text": "The train next to yours pulls out. For a moment, you feel that you are moving.",
+        "start": 0.0,
+        "end": 5.51
+      },
+      {
+        "text": "Let's model the whole brain!",
+        "start": 5.86,
+        "end": 8.1
+      },
+      {
+        "text": "A topic is wide. A question is sharp, and it can turn out to be wrong.",
+        "start": 8.9,
+        "end": 14.2
+      },
+      {
+        "text": "A model works the same way. It leaves things out on purpose.",
+        "start": 14.55,
+        "end": 18.96
+      },
+      {
+        "text": "But what may you leave out, and what must stay?",
+        "start": 19.31,
+        "end": 22.6
+      },
+      {
+        "text": "In this case, you will repair a vague question, and pack a model with as little as you can.",
+        "start": 23.4,
+        "end": 29.59
+      },
+      {
+        "text": "By the end, you have your own question about the mouse. You will answer it in the finale.",
+        "start": 30.39,
+        "end": 36.41
+      }
+    ]
+  },
+  "4.1": {
+    "seconds": 40.15,
+    "lines": [
+      {
+        "text": "Water leaks from a bath. A voltage trembles. A tiny gate flips open and shut.",
+        "start": 0.0,
+        "end": 6.39
+      },
+      {
+        "text": "Nobody can see into the future!",
+        "start": 6.74,
+        "end": 9.34
+      },
+      {
+        "text": "If you know how something changes now, you can take one small step ahead.",
+        "start": 10.14,
+        "end": 14.94
+      },
+      {
+        "text": "Then use the same rule again, and again.",
+        "start": 15.29,
+        "end": 18.32
+      },
+      {
+        "text": "Even chance can follow a rule. What will still be hidden from you?",
+        "start": 18.67,
+        "end": 23.66
+      },
+      {
+        "text": "In this case, you will let things leak, circle, flicker and wander, and then guess a rule from its past.",
+        "start": 24.46,
+        "end": 31.56
+      },
+      {
+        "text": "By the end, you can say if a system will settle, explode or circle, and how far it will stray.",
+        "start": 32.36,
+        "end": 39.35
+      }
+    ]
+  },
+  "5.1": {
+    "seconds": 38.18,
+    "lines": [
+      {
+        "text": "In a dish, this cell ticks like a clock. In the brain, its twin stutters.",
+        "start": 0.0,
+        "end": 5.15
+      },
+      {
+        "text": "They must be two different cells!",
+        "start": 5.5,
+        "end": 8.0
+      },
+      {
+        "text": "A cell adds up its input, and leaks. At a threshold, it fires.",
+        "start": 8.8,
+        "end": 13.82
+      },
+      {
+        "text": "Its input is noisy, and partly shared with its neighbours.",
+        "start": 14.17,
+        "end": 18.47
+      },
+      {
+        "text": "And its synapses change with use. What does all that do to its rhythm?",
+        "start": 18.82,
+        "end": 23.97
+      },
+      {
+        "text": "In this case, you will tune one neuron, compare two, and wear out a synapse.",
+        "start": 24.77,
+        "end": 30.06
+      },
+      {
+        "text": "By the end, you can tune a model neuron to a recorded one, and say what it still gets wrong.",
+        "start": 30.86,
+        "end": 37.38
+      }
+    ]
+  },
+  "6.1": {
+    "seconds": 34.23,
+    "lines": [
+      {
+        "text": "Thousands of cells, and each one wakes the others.",
+        "start": 0.0,
+        "end": 3.56
+      },
+      {
+        "text": "This will never stop!",
+        "start": 3.91,
+        "end": 5.9
+      },
+      {
+        "text": "Look at the level the crowd has, and at the level it wants.",
+        "start": 6.7,
+        "end": 10.6
+      },
+      {
+        "text": "Where the two are equal, it can rest.",
+        "start": 10.95,
+        "end": 13.82
+      },
+      {
+        "text": "There can be more than one such place. Which one will it choose?",
+        "start": 14.17,
+        "end": 18.68
+      },
+      {
+        "text": "In this case, you will start a crowd at different levels, and then add the brakes.",
+        "start": 19.48,
+        "end": 24.9
+      },
+      {
+        "text": "By the end, you can find the resting points of a network, and say what makes it calm, and what makes it swing.",
+        "start": 25.7,
+        "end": 33.43
+      }
+    ]
+  },
+  "7.1": {
+    "seconds": 41.9,
+    "lines": [
+      {
+        "text": "In an old film, the wheels of a coach turn slowly backwards. The coach drives on.",
+        "start": 0.0,
+        "end": 6.11
+      },
+      {
+        "text": "The film must be broken!",
+        "start": 6.46,
+        "end": 8.6
+      },
+      {
+        "text": "A recording is a row of snapshots. Whatever happens between two of them is lost.",
+        "start": 9.4,
+        "end": 15.53
+      },
+      {
+        "text": "What you did catch can be a mix of slow waves, fast waves and noise.",
+        "start": 15.88,
+        "end": 21.0
+      },
+      {
+        "text": "To pull them apart, you look through a window. But how wide should it be?",
+        "start": 21.35,
+        "end": 26.06
+      },
+      {
+        "text": "In this case, you will film a wheel, take a chord apart, and slide a window along a recording.",
+        "start": 26.86,
+        "end": 33.61
+      },
+      {
+        "text": "By the end, you can clean a recording, and say what your cleaning may have added or taken away.",
+        "start": 34.41,
+        "end": 41.1
+      }
+    ]
+  },
+  "8.1": {
+    "seconds": 39.44,
+    "lines": [
+      {
+        "text": "Two hundred cells are firing. Left or right? The mouse hasn't moved yet.",
+        "start": 0.0,
+        "end": 5.35
+      },
+      {
+        "text": "Our decoder is right every time!",
+        "start": 5.7,
+        "end": 8.33
+      },
+      {
+        "text": "Give each cell a vote. Some votes are large, and some are close to zero.",
+        "start": 9.13,
+        "end": 15.03
+      },
+      {
+        "text": "Add the votes up, and turn the total into a chance.",
+        "start": 15.38,
+        "end": 19.12
+      },
+      {
+        "text": "With enough votes, you can learn any past by heart. But what about tomorrow?",
+        "start": 19.47,
+        "end": 24.93
+      },
+      {
+        "text": "In this case, you will predict spikes from light, let cells vote, and put a price on large votes.",
+        "start": 25.73,
+        "end": 32.62
+      },
+      {
+        "text": "By the end, you have a decoder that was tested on trials it had never seen.",
+        "start": 33.42,
+        "end": 38.64
+      }
+    ]
+  },
+  "9.1": {
+    "seconds": 39.44,
+    "lines": [
+      {
+        "text": "You recorded three hundred cells. A chart on your screen has two axes.",
+        "start": 0.0,
+        "end": 5.27
+      },
+      {
+        "text": "Let's draw two cells, and forget the rest!",
+        "start": 5.62,
+        "end": 8.89
+      },
+      {
+        "text": "A cloud of points throws a shadow. From one side, it is a thin line.",
+        "start": 9.69,
+        "end": 14.95
+      },
+      {
+        "text": "From another side, you can see the whole shape.",
+        "start": 15.3,
+        "end": 18.73
+      },
+      {
+        "text": "So which side should you choose? And what does even the best shadow hide?",
+        "start": 19.08,
+        "end": 24.09
+      },
+      {
+        "text": "In this case, you will turn a cloud, rebuild a picture from a few pieces, and test a pretty map.",
+        "start": 24.89,
+        "end": 31.89
+      },
+      {
+        "text": "By the end, you can draw hundreds of cells in one picture, and say what got lost.",
+        "start": 32.69,
+        "end": 38.64
+      }
+    ]
+  },
+  "10.1": {
+    "seconds": 42.85,
+    "lines": [
+      {
+        "text": "The box says neural network. It sounds like a brain, and it costs a fortune.",
+        "start": 0.0,
+        "end": 5.43
+      },
+      {
+        "text": "Nobody can understand what is inside!",
+        "start": 5.78,
+        "end": 8.8
+      },
+      {
+        "text": "Open it, and you find small voters. Each adds up its inputs, and squashes the total.",
+        "start": 9.6,
+        "end": 16.27
+      },
+      {
+        "text": "One voter can only draw a straight line. So some work as helpers for others.",
+        "start": 16.62,
+        "end": 22.4
+      },
+      {
+        "text": "At first, all their weights are nonsense. How do you make them better?",
+        "start": 22.75,
+        "end": 27.54
+      },
+      {
+        "text": "In this case, you will set the weights of one voter, call in helpers, and hunt for the one to blame.",
+        "start": 28.34,
+        "end": 34.99
+      },
+      {
+        "text": "By the end, you can explain a neural network to a friend, and say when to stop training it.",
+        "start": 35.79,
+        "end": 42.05
+      }
+    ]
+  },
+  "11.1": {
+    "seconds": 39.86,
+    "lines": [
+      {
+        "text": "A mouse looks at stripes. A machine looks at the same stripes. Both can tell left from right.",
+        "start": 0.0,
+        "end": 7.16
+      },
+      {
+        "text": "So they see in the same way!",
+        "start": 7.51,
+        "end": 9.72
+      },
+      {
+        "text": "A machine can search a picture with one small stencil.",
+        "start": 10.52,
+        "end": 14.86
+      },
+      {
+        "text": "Its units may like some angles more than others. Cells in the brain do, too.",
+        "start": 15.21,
+        "end": 20.75
+      },
+      {
+        "text": "But how do you compare thousands of cells with ten units?",
+        "start": 21.1,
+        "end": 25.13
+      },
+      {
+        "text": "In this case, you will slide a stencil, turn stripes, and lay two grids side by side.",
+        "start": 25.93,
+        "end": 32.33
+      },
+      {
+        "text": "By the end, you can compare a brain with a machine, and say what a match doesn't prove.",
+        "start": 33.13,
+        "end": 39.06
+      }
+    ]
+  },
+  "12.1": {
+    "seconds": 39.63,
+    "lines": [
+      {
+        "text": "The fish are on the left or on the right. You see one bite on the left.",
+        "start": 0.0,
+        "end": 4.85
+      },
+      {
+        "text": "So they are on the left. Settled!",
+        "start": 5.2,
+        "end": 8.07
+      },
+      {
+        "text": "You believed something before you saw the bite.",
+        "start": 8.87,
+        "end": 12.22
+      },
+      {
+        "text": "The bite is a hint. How strong it is depends on how often a bite fools you.",
+        "start": 12.57,
+        "end": 18.22
+      },
+      {
+        "text": "Put both together, and you get a new belief. But is that enough for a good choice?",
+        "start": 18.57,
+        "end": 24.02
+      },
+      {
+        "text": "In this case, you will count imagined days, blend two sources, and steer round a satellite.",
+        "start": 24.82,
+        "end": 31.35
+      },
+      {
+        "text": "By the end, you can update a belief by the right amount, and choose well when mistakes have a price.",
+        "start": 32.15,
+        "end": 38.83
+      }
+    ]
+  },
+  "13.1": {
+    "seconds": 37.44,
+    "lines": [
+      {
+        "text": "Something is going on where you can't see it. All you get are trembling readings.",
+        "start": 0.0,
+        "end": 5.25
+      },
+      {
+        "text": "The last reading says it all!",
+        "start": 5.6,
+        "end": 8.04
+      },
+      {
+        "text": "Weak hints add up. But when should you stop collecting them?",
+        "start": 8.84,
+        "end": 13.13
+      },
+      {
+        "text": "What is hidden may also change. So how much of the past still counts?",
+        "start": 13.48,
+        "end": 18.79
+      },
+      {
+        "text": "Predict, measure, correct. How far should you move towards a reading?",
+        "start": 19.14,
+        "end": 24.18
+      },
+      {
+        "text": "In this case, you will wait for evidence, guess a hidden state, and track Astrocat.",
+        "start": 24.98,
+        "end": 30.77
+      },
+      {
+        "text": "By the end, you can follow something hidden, and say when you have seen enough.",
+        "start": 31.57,
+        "end": 36.64
       }
     ]
   }

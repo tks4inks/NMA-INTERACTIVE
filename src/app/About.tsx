@@ -37,7 +37,7 @@ export function About() {
         Nature.
       </p>
       <p>
-        The voices in the cartoons are computer-made, with{" "}
+        The voices in the intros are computer-made, with{" "}
         <a href="https://github.com/supertone-inc/supertonic">Supertonic</a>, an openly available speech model.
       </p>
       <p>This is an independent project, not affiliated with or endorsed by Neuromatch Academy.</p>

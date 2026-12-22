@@ -1,0 +1,345 @@
+import { hints, lesson, no, yes } from "../../build";
+
+export const lessons = [
+  lesson({
+    id: "prep-f6", title: "One move after another", minutes: 20, nmaSource: ["W0D3_T2"],
+    question: "Does it matter which table comes first?",
+    scene: "Signals pass through two sets of links, one after the other. Each set is a table of weights. The team swapped the two tables by accident and got other results. \"Impossible,\" says your assistant. \"3 times 5 is 5 times 3. The order can't matter.\" With numbers, that is true.",
+    predict: {
+      prompt: "You mirror a picture and then turn it a quarter to the left. Would turning first and mirroring second look the same?",
+      options: [
+        no("Yes, because both moves are done either way.", "order-never-matters", "Socks then shoes, or shoes then socks: do you look the same?"),
+        yes("No, the picture can end up in another position.", "Can you think of two moves where the order wouldn't matter?"),
+        no("It depends on the picture.", "tables-scramble", "If two moves differ for one letter F, do they differ as moves?"),
+      ],
+      hints: hints("What happens when you try it with a sheet of paper?", "Draw an F. Do both orders.", "Walk ten steps and turn left, or turn left and walk ten steps.", "This is a guess, so any answer lets you continue. In the lab, you will do both orders."),
+    },
+    lab: {
+      lab: "move-order", goal: ["solved", 2],
+      task: "Choose a first and a second move. The solid letter shows both, one after the other. One table can do both at once, and its rows are shown below.",
+      hints: hints("Which two moves does the dashed letter need?", "It needs the mirror and the turn, in one particular order.", "A move that only changes sideways and one that only changes up and down never disturb each other.", "First: Mirror, then Quarter turn left. Second: Mirror, then Stretch sideways."),
+    },
+    confront: { finding: "Mirror then turn landed on the target. Turn then mirror didn't. But the mirror and the stretch gave the same result in either order.", ask: "What is different about numbers, where order never matters?" },
+    explain: {
+      ask: "Why can two moves in a row be written as one single table?",
+      keyIdeas: ["The first table gives a new vector", "The second table takes that vector as its input", "Following (1, 0) and (0, 1) through both gives the columns", "The one that acts first stands on the right"],
+      sample: "I send (1, 0) through the first table and then through the second. Where it lands is the first column of the combined table. The same with (0, 1) gives the second column.",
+    },
+    name: {
+      term: "Matrix multiplication",
+      meaning: "Joining two tables into one that does both moves. Each number is a dot product: a row of the left table with a column of the right one. It is like putting two lenses in a row. But many lenses can be swapped, and matrices usually can't. The right-hand one acts first.",
+      equation: {
+        spoken: "First B acts on x, and then A acts on the result. The table A times B does both.",
+        numbers: "Rows (1, 2), (0, 1) times rows (3, 0), (1, 1): the top left is 1×3 + 2×1 = 5",
+        parts: [{ show: "C", means: "The one table that does both moves." }, "=", { show: "A", means: "The move that comes second.", lab: "Second move" }, { show: "B", means: "The move that comes first.", lab: "First move" }],
+        code: "C = A @ B",
+      },
+    },
+    transfer: {
+      prompt: "5 inputs go to 3 neurons, and those 3 go to 2 neurons. The tables have 3 rows of 5, and 2 rows of 3. What does the combined table look like?",
+      options: [
+        yes("2 rows of 5", "What does one number in it tell you?"),
+        no("5 rows of 2", "rows-are-inputs", "Each row makes one output. So how many rows do you need?"),
+        no("It can't be done, because the shapes differ.", "shapes-must-match", "The first table gives 3 numbers. How many does the second one take in?"),
+      ],
+      hints: hints("How many numbers go in at the start, and how many come out at the end?", "Rows are outputs and columns are inputs.", "Four ingredients make three dishes, and three dishes make one menu: 1 row of 4.", "5 numbers go in and 2 come out: 2 rows of 5. The 3 in the middle disappears."),
+    },
+    code: [
+      {
+        level: "run",
+        task: "Multiply two tables in both orders. Before you run it, predict whether the two results match. Then change A so that they do: make it a stretch, [[2, 0], [0, 1]].",
+        packages: ["numpy"],
+        starter: "import numpy as np\nA = np.array([[0, -1], [1, 0]])\nB = np.array([[-1, 0], [0, 1]])\nprint(A @ B)\nprint(B @ A)\n",
+        solution: "import numpy as np\nA = np.array([[2, 0], [0, 1]])\nB = np.array([[-1, 0], [0, 1]])\nprint(A @ B)\nprint(B @ A)\n",
+        notes: { "A = np.array([[0, -1], [1, 0]])": "A quarter turn to the left.", "B = np.array([[-1, 0], [0, 1]])": "A mirror.", "print(A @ B)": "B first, then A.", "print(B @ A)": "A first, then B." },
+        tests: [{ name: "Both orders now agree", code: "import numpy as np\nassert A.tolist() == [[2, 0], [0, 1]] and (A @ B == B @ A).all()", ask: "Did you change all four numbers of A?" }],
+        hints: hints("Which line holds A?", "Replace its two inner lists.", "No change at all would be [[1, 0], [0, 1]].", "Line 2 becomes A = np.array([[2, 0], [0, 1]])."),
+      },
+      {
+        level: "write",
+        task: "Write a function twice(W, x) that sends x through W, and then sends the result through W again. Then store in both the single table that does the same for W.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nW = np.array([[1, 2], [0, 1]])\n",
+        solution: "import numpy as np\nW = np.array([[1, 2], [0, 1]])\n\ndef twice(W, x):\n    return W @ (W @ x)\n\nboth = W @ W\n",
+        tests: [
+          { name: "twice goes through W two times", code: "import numpy as np\nassert list(twice(np.array([[1, 2], [0, 1]]), np.array([3, 1]))) == [7, 1]", ask: "What goes in the second time: x, or the first result?" },
+          { name: "both does it in one go", code: "import numpy as np\nassert np.allclose(both @ np.array([3, 1]), twice(W, np.array([3, 1])))", ask: "Did you use @, rather than *?" },
+        ],
+        hints: hints("What is the input of the second trip?", "W @ (W @ x). And the one table is W @ W.", "Three times would be W @ W @ W.", "def twice(W, x): return W @ (W @ x), and then both = W @ W"),
+      },
+    ],
+    clue: ["f-order", "Two tables in a row make one table. The right-hand one acts first, and swapping them usually changes the result."],
+  }),
+  lesson({
+    id: "prep-f7", title: "Can you undo it?", minutes: 25, nmaSource: ["W0D3_T2"],
+    question: "If you know what came out, can you find what went in?",
+    scene: "You recorded two neurons deep in the brain and know their weights exactly. The team asks which inputs caused the recording. \"Easy,\" says your assistant. \"Run it backwards. Whatever goes forwards can go backwards.\" Try unmixing two paints, or reading a page that was squashed flat.",
+    predict: {
+      prompt: "You know the table of weights and the outputs. Can you always work out the inputs?",
+      options: [
+        no("Always. You run it backwards.", "always-reversible", "If a table turns every input into (0, 0), what would you get from running it backwards?"),
+        yes("Only if the table keeps different inputs apart.", "What would the picture look like if it didn't?"),
+        no("Never, because the weights mix everything.", "mixing-destroys", "If a table doubles everything, can you undo that?"),
+      ],
+      hints: hints("Can you undo \"times 2\"? And \"times 0\"?", "It depends on whether two different inputs can give the same output.", "Your shadow is flat. Can anyone tell your thickness from it?", "This is a guess, so any answer lets you continue. In the lab, you will squash a letter."),
+    },
+    lab: {
+      lab: "undo-move", goal: ["solved", 3],
+      task: "The determinant says how many times larger every area becomes. Below 0 means that the picture was also flipped over. Set the table and meet the three requests.",
+      hints: hints("What happens to the area when both small arrows lie on one line?", "The determinant is top left × bottom right, minus top right × bottom left.", "For rows (3, 1) and (1, 2): 3 × 2 − 1 × 1 = 5.", "First: 2, 0, 0, 3. Second: all four at 1. Third: 0, 1, 1, 0."),
+    },
+    confront: { finding: "With a determinant of 6, everything grew. At 0, the letter was squashed onto a line, and its points could no longer be told apart.", ask: "Which kind of table would your assistant's idea fail for?" },
+    explain: {
+      ask: "Why does a determinant of 0 mean that nobody can go back?",
+      keyIdeas: ["The picture is squashed flat", "Different inputs land on the same output", "From the output alone, you can't choose between them", "With any other determinant, each output has one input"],
+      sample: "When everything is squashed onto a line, many inputs share each place on it. If I only see the place, I can't know which of them it was. No rule can bring back what was lost.",
+    },
+    name: {
+      term: "Determinant",
+      meaning: "How many times larger a matrix makes every area. If it isn't 0, there is an [[inverse]]: a matrix that undoes the first. Squeezing a sponge is similar, since it can come back. But a real sponge squeezed flat still springs back, and a space with a determinant of 0 never does.",
+      equation: {
+        spoken: "Top left times bottom right, minus top right times bottom left.",
+        numbers: "Rows (2, 1) and (1, 3): 2 × 3 − 1 × 1 = 5",
+        parts: [{ show: "det", means: "The determinant: how areas grow." }, "=", { show: "a", means: "The number at the top left.", lab: "Top left" }, { show: "d", means: "The number at the bottom right.", lab: "Bottom right" }, "−", { show: "b", means: "The number at the top right.", lab: "Top right" }, { show: "c", means: "The number at the bottom left.", lab: "Bottom left" }],
+        code: "np.linalg.det(W)",
+      },
+    },
+    transfer: {
+      prompt: "Two neurons listen to the same two inputs. The first has weights (1, 2), and the second has (3, 6). Can you find the inputs from the two responses?",
+      options: [
+        no("Yes, two responses are enough for two inputs.", "count-is-enough", "What is the second response, if the first one is 5?"),
+        yes("No, the second response is always three times the first.", "How would you change one weight to fix that?"),
+        no("Yes, because the weights are all different.", "always-reversible", "Work out 1 × 6 − 2 × 3. What does that tell you?"),
+      ],
+      hints: hints("Does the second neuron tell you anything new?", "Work out the determinant.", "If a friend always repeats what you said, three times as loud, you learn nothing new.", "1 × 6 − 2 × 3 = 0. The second neuron repeats the first, so many inputs fit."),
+    },
+    code: [
+      {
+        level: "fill",
+        task: "Two responses y and the weights W are known. np.linalg.solve finds the inputs. Fill in the two things it needs, the table first.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nW = np.array([[2, 1], [1, 3]])\ny = np.array([5, 10])\nprint(np.linalg.det(W))\nx = np.linalg.solve(___, ___)\nprint(x)\nprint(W @ x)\n",
+        solution: "import numpy as np\nW = np.array([[2, 1], [1, 3]])\ny = np.array([5, 10])\nprint(np.linalg.det(W))\nx = np.linalg.solve(W, y)\nprint(x)\nprint(W @ x)\n",
+        notes: { "print(np.linalg.det(W))": "Not 0, so there is exactly one answer.", "x = np.linalg.solve(___, ___)": "Finds the x for which W @ x gives y.", "print(W @ x)": "The check: this should print y again." },
+        tests: [{ name: "The inputs were 1 and 3", code: "import numpy as np\nassert np.allclose(x, [1, 3])", ask: "Which name is the table, and which one is the recording?" }],
+        hints: hints("What do you know, and what do you want?", "You know W and y.", "For a table A and results b: np.linalg.solve(A, b).", "The gaps are W and y."),
+      },
+      {
+        level: "write",
+        task: "Write a function find_inputs(W, y). If the determinant of W is closer to 0 than 0.000001, it returns None, which is Python's word for \"nothing\". Otherwise it returns the inputs.",
+        packages: ["numpy"],
+        starter: "import numpy as np\n",
+        solution: "import numpy as np\n\ndef find_inputs(W, y):\n    if abs(np.linalg.det(W)) < 0.000001:\n        return None\n    return np.linalg.solve(W, y)\n",
+        tests: [
+          { name: "It finds the inputs when it can", code: "import numpy as np\nassert np.allclose(find_inputs(np.array([[1, 2], [3, 4]]), np.array([5, 11])), [1, 2])", ask: "Do you return the result of np.linalg.solve?" },
+          { name: "It says None for a table that can't be undone", code: "import numpy as np\nassert find_inputs(np.array([[1, 2], [3, 6]]), np.array([5, 15])) is None", ask: "A computer's 0 is often a tiny number instead. Do you allow for that when you test the determinant?" },
+        ],
+        hints: hints("What must you check before you solve?", "abs(np.linalg.det(W)) tells how close it is to 0.", "To guard a division: if abs(b) < 0.000001: return None.", "if abs(np.linalg.det(W)) < 0.000001: return None. After it: return np.linalg.solve(W, y)"),
+      },
+    ],
+    clue: ["f-undo", "A table can be undone only if its determinant isn't 0. At 0, different inputs give the same output."],
+  }),
+  lesson({
+    id: "prep-f8", title: "What gets lost", minutes: 20, nmaSource: ["W0D3_T2"],
+    question: "What can two neurons fail to notice?",
+    scene: "Two neurons watch the same two inputs. You change the inputs quite a lot. Both neurons keep firing as if nothing had happened. \"Then nothing did happen,\" says your assistant. \"Two inputs, two neurons. They would have noticed.\" But you know that you turned both knobs.",
+    predict: {
+      prompt: "Two neurons listen to two inputs. Can the inputs change without either neuron noticing?",
+      options: [
+        no("No, two neurons always see two inputs.", "count-is-enough", "What if both listen in exactly the same way?"),
+        yes("Yes, if both neurons weigh the inputs in the same proportions.", "What would such an invisible change look like?"),
+        no("Yes, neurons miss things at random.", "all-is-luck", "These two repeat their answer exactly. Where would the luck come in?"),
+      ],
+      hints: hints("When would two witnesses be no better than one?", "If the second neuron is a louder copy of the first, it adds nothing.", "Two photos of a cup from the same side don't show its handle at the back.", "This is a guess, so any answer lets you continue. In the lab, you will hide a change from both."),
+    },
+    lab: {
+      lab: "what-is-lost", goal: ["solved", 3],
+      task: "The map shows the two responses. The faint dots are the responses to many inputs. The first cell takes 0.5 of A plus 1 of B. The second takes 1 of A plus 2 of B.",
+      hints: hints("Why do the faint dots form a line?", "The second cell gives the first one's answer, doubled. A change in A can be paid back with B.", "If tea costs 1 and cake 2, then 4 teas cost as much as 2 cakes.", "First: A 0, B 2. Second: A 4, B −2. Third: any other weight, such as 1."),
+    },
+    confront: { finding: "Quite different inputs gave the same two responses. One set of inputs gave silence. Once the second cell weighed B differently, nothing was hidden any more.", ask: "What should you tell your assistant about counting neurons?" },
+    explain: {
+      ask: "How can a hundred neurons carry only three different messages?",
+      keyIdeas: ["What counts is how many listen in their own way", "A neuron that mixes the others adds nothing new", "Everything they miss lies in the null space", "Fewer independent rows mean more is lost"],
+      sample: "If all hundred are mixes of the same three patterns, then three of them tell you everything the rest do. Any change that those three patterns miss stays invisible to all hundred.",
+    },
+    name: {
+      term: "Rank",
+      meaning: "How many independent things a matrix can tell you: the number of its rows that aren't mixes of the others. All inputs that give 0 form the [[null space]]. It is like witnesses who saw the same side of a thing. But witnesses can forget, and here nothing is random: the same change is missed every time.",
+    },
+    transfer: {
+      prompt: "A camera turns a solid room into a flat picture: three directions become two. What is in its null space?",
+      options: [
+        no("The things at the edge of the picture.", "null-is-small", "Do things at the edge vanish, or do they still show?"),
+        yes("Movement straight towards the camera or away from it.", "How do your two eyes get some of that back?"),
+        no("Nothing, since the picture shows everything.", "count-is-enough", "Can you tell from one photo exactly how far away things are?"),
+      ],
+      hints: hints("Which movement would leave the picture almost the same?", "Three directions go in, and two come out. One must be lost.", "On a map, a lift going up looks as if it stood still.", "Depth is lost: moving along the line of sight hardly changes the picture. A real camera also makes far things smaller, so this is a simple version."),
+    },
+    code: [
+      {
+        level: "run",
+        task: "Ask NumPy for the rank of three neurons that listen to two inputs. Predict it first. Then change the last row to [1, 0] and see what happens.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nW = np.array([[1, 2],\n              [2, 4],\n              [3, 6]])\nprint(np.linalg.matrix_rank(W))\nprint(W @ np.array([2, -1]))\n",
+        solution: "import numpy as np\nW = np.array([[1, 2],\n              [2, 4],\n              [1, 0]])\nprint(np.linalg.matrix_rank(W))\nprint(W @ np.array([2, -1]))\n",
+        notes: { "print(np.linalg.matrix_rank(W))": "How many of the rows bring something new.", "print(W @ np.array([2, -1]))": "The responses to one input. All zeros means that nobody notices it." },
+        tests: [{ name: "The rank is now 2", code: "import numpy as np\nassert np.linalg.matrix_rank(W) == 2 and W.shape == (3, 2)", ask: "Did you change only the last row?" }],
+        hints: hints("Which line holds the last neuron's weights?", "It is the one that ends with ]]).", "A neuron that listens only to the second input: [0, 1].", "Line 4 becomes [1, 0]]). The third neuron now notices the input that the others miss."),
+      },
+      {
+        level: "write",
+        task: "Write a function hidden(W, change). It returns True if no neuron notices the change, so that every response to it is closer to 0 than 0.000001.",
+        packages: ["numpy"],
+        starter: "import numpy as np\n",
+        solution: "import numpy as np\n\ndef hidden(W, change):\n    return np.all(np.abs(W @ change) < 0.000001)\n",
+        tests: [
+          { name: "(2, -1) is hidden from weights (1, 2) and (2, 4)", code: "import numpy as np\nassert hidden(np.array([[1, 2], [2, 4]]), np.array([2, -1]))", ask: "np.all is True only if every item is. Do you test every response with it?" },
+          { name: "(1, 0) is not", code: "import numpy as np\nassert not hidden(np.array([[1, 2], [2, 4]]), np.array([1, 0]))", ask: "What are the responses to (1, 0)?" },
+          { name: "Responses below 0 count as noticing", code: "import numpy as np\nassert not hidden(np.array([[1, 2], [2, 4]]), np.array([-1, 0]))", ask: "Did you use np.abs before comparing?" },
+        ],
+        hints: hints("What are the responses to a change?", "W @ change. Their sizes must all be tiny.", "To test that all are positive: np.all(x > 0).", "def hidden(W, change): return np.all(np.abs(W @ change) < 0.000001)"),
+      },
+    ],
+    clue: ["f-lost", "Neurons that listen in the same proportions count as one. What all of them miss is the null space."],
+  }),
+  lesson({
+    id: "prep-f9", title: "Directions that keep their heading", minutes: 25, nmaSource: ["W0D3_T2"],
+    question: "When everything turns, does anything keep its direction?",
+    scene: "You send arrows through a table of weights. Nearly every arrow comes out pointing somewhere else. \"The table turns everything,\" says your assistant. Then one arrow comes out exactly along its old line, only three times as long. Luck, or something special about that direction?",
+    predict: {
+      prompt: "A table pulls and slants all arrows. Could some arrows stay on their own line?",
+      options: [
+        no("No, a table moves every arrow in the same way.", "same-turn-for-all", "In the lab with the mirror, what happened to the arrow that pointed straight up?"),
+        yes("Yes, a few special directions often do.", "What would such a direction tell you about the table?"),
+        no("Yes, any arrow does if it is long enough.", "length-is-direction", "Does making an arrow longer change where it points?"),
+      ],
+      hints: hints("When you pull a rubber sheet at two corners, what happens to an arrow along the pull?", "Along the pull it only gets longer. Across the pull it doesn't turn either.", "A globe spins, and every city moves. Do the poles?", "This is a guess, so any answer lets you continue. In the lab, you will hunt for them."),
+    },
+    lab: {
+      lab: "keep-heading", goal: ["solved", 3],
+      task: "The table changes the short arrow into the one called \"after\". The dashed line shows the old heading. Turn the arrow until \"after\" stays on that line.",
+      hints: hints("Do both arrows lie on the dashed line?", "For the stretch, look half way between right and up. Then add a right angle.", "For a table that doubles only sideways, the special lines are sideways and up.", "First: 45 degrees. Second: 135. Third: choose the mirror, 0 degrees."),
+    },
+    confront: { finding: "At 45 degrees the arrow came out three times as long, on the same line. At 135 it came out unchanged. In the mirror, one arrow came out backwards: stretched by −1.", ask: "Was that arrow in the lab book luck?" },
+    explain: {
+      ask: "Why are these special directions a handy way to describe a table?",
+      keyIdeas: ["Along them, the table only stretches", "One number per direction says how much", "Every other arrow can be made from them", "So a complicated table becomes a few stretches"],
+      sample: "On those lines, the table is as easy as multiplying by one number. Since any arrow is a mix of them, I can stretch each part and add up. So I know what the table does to everything.",
+    },
+    name: {
+      term: "Eigenvector",
+      meaning: "A direction that a matrix leaves on its own line. How much it is stretched there is the [[eigenvalue]]. Below 0, it points backwards. \"Eigen\" is German for \"own\". It is like the grain in wood: along it, things are simple. But wood has one grain, and a matrix may have several such lines, or none you can draw.",
+      equation: {
+        spoken: "The matrix times v gives the same as one number times v.",
+        numbers: "Rows (2, 1), (1, 2) with (1, 1): (3, 3) = 3 × (1, 1)",
+        parts: [{ show: "W", means: "The matrix.", lab: "Table" }, { show: "v", means: "An eigenvector: a direction that keeps its line.", lab: "Direction" }, "=", { show: "λ", means: "Lambda, the eigenvalue: how much it is stretched." }, { show: "v", means: "An eigenvector: a direction that keeps its line.", lab: "Direction" }],
+        code: "values, vectors = np.linalg.eig(W)",
+      },
+    },
+    transfer: {
+      prompt: "A table turns every arrow by a quarter turn. Which arrows on the map keep their line?",
+      options: [
+        no("Up and right, because they are the main directions.", "main-directions-are-special", "Where does up point after a quarter turn?"),
+        yes("None of them", "What does that tell you about eigenvalues you could see on the map?"),
+        no("All of them, because all are turned by the same angle.", "same-turn-for-all", "Does an arrow stay on its line when it is turned?"),
+      ],
+      hints: hints("Turn an arrow by 90 degrees. Is it still on its old line?", "Only 0 or 180 degrees would keep it there.", "The hands of a clock never rest on one line while they move.", "A quarter turn takes every arrow off its line. NumPy still finds eigenvalues, but they contain i, a number you can't draw on this map. You will meet it in lesson F10."),
+    },
+    code: [
+      {
+        level: "fill",
+        task: "NumPy finds the special directions. Each column of vectors is one of them. Fill in the check: the table times v should equal the eigenvalue times v.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nW = np.array([[2, 1], [1, 2]])\nvalues, vectors = np.linalg.eig(W)\nprint(values)\nv = vectors[:, 0]\nprint(v)\nafter = ___ @ v\nprint(after, values[0] * v)\n",
+        solution: "import numpy as np\nW = np.array([[2, 1], [1, 2]])\nvalues, vectors = np.linalg.eig(W)\nprint(values)\nv = vectors[:, 0]\nprint(v)\nafter = W @ v\nprint(after, values[0] * v)\n",
+        notes: { "values, vectors = np.linalg.eig(W)": "Two results at once: the eigenvalues, and a table with one eigenvector in each column.", "v = vectors[:, 0]": "The first column: all rows, column 0.", "print(after, values[0] * v)": "If v is an eigenvector, these two match." },
+        tests: [{ name: "after equals the eigenvalue times v", code: "import numpy as np\nassert np.allclose(after, values[0] * v) and np.allclose(after, W @ v)", ask: "Which table should v be sent through?" }],
+        hints: hints("What are you checking v against?", "The table from line 2.", "For a table called A: A @ v.", "The gap is W."),
+      },
+      {
+        level: "write",
+        task: "Write a function keeps_line(W, v) for vectors of two numbers. Send v through W, and return True if the result lies on the line of v. Remember: x[0] * y[1] equals x[1] * y[0] for two vectors on one line. Allow a difference of 0.000001.",
+        packages: ["numpy"],
+        starter: "import numpy as np\n",
+        solution: "import numpy as np\n\ndef keeps_line(W, v):\n    y = W @ v\n    return abs(v[0] * y[1] - v[1] * y[0]) < 0.000001\n",
+        tests: [
+          { name: "(1, 1) and (1, -1) keep their lines", code: "import numpy as np\nW = np.array([[2, 1], [1, 2]])\nassert keeps_line(W, np.array([1, 1])) and keeps_line(W, np.array([1, -1]))", ask: "Do you compare v with W @ v?" },
+          { name: "(1, 0) doesn't", code: "import numpy as np\nassert not keeps_line(np.array([[2, 1], [1, 2]]), np.array([1, 0]))", ask: "Do you return the result of the comparison?" },
+        ],
+        hints: hints("Which two vectors do you compare?", "v, and what the table makes of it.", "In lesson F2: x[0] * y[1] == x[1] * y[0].", "y = W @ v, then return abs(v[0] * y[1] - v[1] * y[0]) < 0.000001"),
+      },
+    ],
+    clue: ["f-eigen", "Along an eigenvector, a matrix only stretches. The eigenvalue says by how much."],
+  }),
+  lesson({
+    id: "prep-f10", title: "Two neurons talking", minutes: 25, nmaSource: ["W0D3_T3"],
+    question: "Will the chatter between two neurons die, explode or go round?",
+    scene: "Two neurons are linked in a loop. At each step, their activity goes through the same table of weights again. Your assistant wants to simulate ten thousand steps to see how it ends. \"There is no other way to know,\" they say. You look at four weights and suspect that there is.",
+    predict: {
+      prompt: "The activity goes through the same table again and again. What decides whether it dies away or explodes?",
+      options: [
+        no("How strong the activity was at the start.", "start-lasts-forever", "If each step halves it, does a large start save it?"),
+        yes("Whether the table stretches or shrinks along its special directions.", "Which number would mark the border between the two?"),
+        no("How many steps you simulate.", "steps-cause-growth", "Does watching for longer change what the neurons do?"),
+      ],
+      hints: hints("What happens if you multiply by 1.1 again and again? And by 0.9?", "Along an eigenvector, each step is one multiplication by the eigenvalue.", "Money at 1% interest grows. At minus 1%, it melts away.", "This is a guess, so any answer lets you continue. In the lab, you will set the links."),
+    },
+    lab: {
+      lab: "two-neurons", goal: ["solved", 3],
+      task: "Each neuron passes on some of its activity to itself and to the other. Below 0 means it calms the other one down. Set the links and meet the three requests.",
+      hints: hints("What size does the largest eigenvalue have, compared with 1?", "Below 1 dies away. Above 1 explodes. An i means that it goes round.", "Self 0.5 with both links at 0.4 gives eigenvalues 0.9 and 0.1: it dies away.", "First: both links 0. Second: self 0.8, A to B 0.5, B to A −0.5. Third: self 0.8, both links 0.2."),
+    },
+    confront: { finding: "Below 1, the activity died. Above 1, it exploded. At exactly 1, it settled. When one neuron excited and the other calmed, the two took turns.", ask: "Did you need ten thousand steps to know?" },
+    explain: {
+      ask: "How can you tell the future of the pair from the eigenvalues alone?",
+      keyIdeas: ["Each step multiplies by the eigenvalue", "Larger than 1 in size: it grows", "Smaller than 1 in size: it dies away", "An i means that the activity goes round"],
+      sample: "The largest eigenvalue wins in the end. If its size is above 1, everything grows. Below 1, everything fades. If the eigenvalues contain i, the two neurons take turns while they grow or fade.",
+    },
+    name: {
+      term: "Dynamical system",
+      meaning: "Anything whose next state follows from its present state by a fixed rule. The size of its largest eigenvalue decides between growth and decay. A microphone too near its loudspeaker is the classic example: the howl grows on every trip. But a real howl stops at the speaker's limit, and this simple rule has none.",
+      equation: {
+        spoken: "The next activity is the table times the present activity.",
+        numbers: "Along an eigenvector with 0.9: after 10 steps, 0.9¹⁰ ≈ 0.35 is left",
+        parts: [{ show: "a", low: "next", means: "The activity of both neurons, one step later." }, "=", { show: "W", means: "The links between the neurons.", lab: "A to B" }, { show: "a", low: "now", means: "The activity of both neurons now." }],
+        code: "a = W @ a",
+      },
+    },
+    transfer: {
+      prompt: "A linked pair has the eigenvalues 1.05 and 0.2. You start it with very little activity. What happens in the long run?",
+      options: [
+        no("It dies away, because the start was so small.", "start-lasts-forever", "What does multiplying by 1.05 do, over and over?"),
+        yes("It grows, slowly at first.", "Why does the 0.2 hardly matter in the end?"),
+        no("It settles between the two, since 1.05 and 0.2 average out.", "eigenvalues-average", "After 50 steps, how big is 1.05⁵⁰, and how big is 0.2⁵⁰?"),
+      ],
+      hints: hints("Which of the two parts is still there after 50 steps?", "The part with 0.2 vanishes fast. The other grows by 5% per step.", "Two bank accounts, one at 5% interest and one losing most of its money each year: which one do you own in the end?", "1.05 is above 1, so that part grows. The other is soon gone. A model with limits would stop somewhere, but this one grows."),
+    },
+    code: [
+      {
+        level: "fill",
+        task: "Simulate the pair for 30 steps and compare with the eigenvalues. Fill in the rule for the next activity.",
+        packages: ["numpy", "matplotlib"],
+        starter: "import numpy as np\nimport matplotlib.pyplot as plt\nW = np.array([[0.8, -0.5], [0.5, 0.8]])\na = np.array([2, 0.5])\npath = [a]\nfor step in range(30):\n    a = ___\n    path.append(a)\npath = np.array(path)\nplt.plot(path)\nprint(np.abs(np.linalg.eigvals(W)))\n",
+        solution: "import numpy as np\nimport matplotlib.pyplot as plt\nW = np.array([[0.8, -0.5], [0.5, 0.8]])\na = np.array([2, 0.5])\npath = [a]\nfor step in range(30):\n    a = W @ a\n    path.append(a)\npath = np.array(path)\nplt.plot(path)\nprint(np.abs(np.linalg.eigvals(W)))\n",
+        notes: { "W = np.array([[0.8, -0.5], [0.5, 0.8]])": "Each keeps 0.8 of itself. A excites B, and B calms A.", "    a = ___": "The next activity, from the present one.", "plt.plot(path)": "One line for each neuron.", "print(np.abs(np.linalg.eigvals(W)))": "The sizes of the eigenvalues. Below 1 means that it dies away." },
+        tests: [{ name: "The activity follows the table and dies away", code: "import numpy as np\nassert path.shape == (31, 2) and np.allclose(path[1], W @ path[0]) and np.linalg.norm(path[-1]) < 0.5", ask: "What do you send through the table at each step?" }],
+        hints: hints("What was the rule on the last page?", "The table times the activity, with @.", "For a table M and a state s: s = M @ s.", "The gap is W @ a."),
+      },
+      {
+        level: "write",
+        task: "Write a function fate(W). It returns \"grows\" if the size of the largest eigenvalue is above 1, and \"fades\" if it is below. np.linalg.eigvals(W) gives the eigenvalues, and np.abs gives their sizes.",
+        packages: ["numpy"],
+        starter: "import numpy as np\n",
+        solution: "import numpy as np\n\ndef fate(W):\n    if np.abs(np.linalg.eigvals(W)).max() > 1:\n        return \"grows\"\n    return \"fades\"\n",
+        tests: [
+          { name: "Strong links grow", code: 'import numpy as np\nassert fate(np.array([[1, 0.2], [0.1, 1]])) == "grows"', ask: "Do you look at the largest one?" },
+          { name: "Weak links fade", code: 'import numpy as np\nassert fate(np.array([[0.2, 0.1], [1, 0.2]])) == "fades"', ask: "What do you return when the size is below 1?" },
+          { name: "It works when the pair takes turns", code: 'import numpy as np\nassert fate(np.array([[0.8, -0.5], [0.5, 0.8]])) == "fades" and fate(np.array([[0.9, -0.6], [0.6, 0.9]])) == "grows"', ask: "Did you take np.abs before the comparison?" },
+        ],
+        hints: hints("Which three steps lead from W to one number?", "Eigenvalues, sizes, largest.", "np.abs(x).max() is the largest size in x.", "if np.abs(np.linalg.eigvals(W)).max() > 1: return \"grows\", and otherwise return \"fades\""),
+      },
+    ],
+    clue: ["f-fate", "When activity runs through the same links again and again, eigenvalues tell its fate: above 1 grows, below 1 fades, an i goes round."],
+  }),
+];

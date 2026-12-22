@@ -1,11 +1,15 @@
-import { useId, type ReactNode } from "react";
+import { Machine } from "../components/Machine";
+import { useId, useState, type ReactNode } from "react";
+import { Bars } from "../components/Bars";
 import { Disc } from "../components/Disc";
+import { EquationView } from "../components/Equation";
 import { Reply } from "../components/ExerciseCard";
 import { HintPanel } from "../components/Hints";
 import { Options } from "../components/Options";
 import { Rich } from "../components/Rich";
 import type { Lesson } from "../engine/lessons";
 import type { Beat, BeatOf, Hints } from "../engine/schema";
+import { CodeTask } from "../python/CodeTask";
 import { labs } from "../labs/registry";
 import { save, type Progress } from "../progress/store";
 
@@ -25,11 +29,12 @@ const visuals: Record<string, ReactNode> = {
       <Disc tilt={60} label="Tilted stripes" />
     </div>
   ),
+  "cut-bars": <Bars bars={[{ name: "Before", value: 50 }, { name: "After", value: 54 }]} from={46} to={56} showScale={false} />,
 };
 export const visualIds = Object.keys(visuals);
 
-function SavedHints({ hints, id, progress, suggest }: { hints: Hints; id: string; progress: Progress; suggest?: boolean }) {
-  return <HintPanel hints={hints} opened={progress.hints[id] ?? 0} onOpen={(n) => save.hint(id, n)} suggest={suggest} />;
+function SavedHints({ hints, id, progress, ...rest }: { hints: Hints; id: string; progress: Progress; suggest?: boolean; solution?: string }) {
+  return <HintPanel hints={hints} opened={progress.hints[id] ?? 0} onOpen={(n) => save.hint(id, n)} {...rest} />;
 }
 
 function SceneBeat({ beat }: Props<"scene">) {
@@ -144,7 +149,8 @@ function ExplainBeat({ beat, id, progress }: Props<"explain">) {
   );
 }
 
-function NameBeat({ beat }: Props<"name">) {
+function NameBeat({ beat, lesson }: Props<"name">) {
+  const lab = lesson.beats.find((b) => b.kind === "lab");
   return (
     <>
       <p className="quiet">Scientists have a name for what you found.</p>
@@ -152,6 +158,7 @@ function NameBeat({ beat }: Props<"name">) {
       <p className="story">
         <Rich text={beat.meaning} />
       </p>
+      {beat.equation && lab?.kind === "lab" && <EquationView equation={beat.equation} Lab={labs[lab.lab]!.Lab} />}
     </>
   );
 }
@@ -175,6 +182,32 @@ function TransferBeat({ beat, id, progress }: Props<"transfer">) {
   );
 }
 
+const codeAsk = {
+  run: "Read it first and guess what it will do. Then run it.",
+  arrange: "Put the lines in an order that works. Then run them.",
+  fill: "Fill the gap where you see ___. Then run it.",
+  write: "Write it yourself. Then run it.",
+};
+
+function CodeBeat({ beat, id, lesson, progress }: Props<"code">) {
+  const before = lesson.beats.slice(0, lesson.beats.indexOf(beat)).findLast((b) => b.kind === "code");
+  const carried = beat.carry && before && progress.goals[`${lesson.code}/${before.id}`] ? progress.code[`${lesson.code}/${before.id}`] : undefined;
+  const [tries, setTries] = useState(0);
+  const done = progress.goals[id];
+  return (
+    <>
+      <p className="story"><Rich text={beat.task} /></p>
+      <p className="quiet">{codeAsk[beat.level]}</p>
+      <CodeTask code={beat} saved={progress.code[id] ?? carried} onSave={(t) => save.code(id, t)}
+        onResult={(passed) => {
+          setTries(tries + 1);
+          if (passed) save.goal(id);
+        }} />
+      <SavedHints hints={beat.hints} id={id} progress={progress} suggest={tries >= 2 && !done} solution={beat.solution} />
+    </>
+  );
+}
+
 export function ClueCard({ text, code, fresh }: { text: string; code: string; fresh?: boolean }) {
   return (
     <div className={fresh ? "clue fresh" : "clue"}>
@@ -193,7 +226,9 @@ export function BeatView({ beat, lesson, progress }: { beat: Beat; lesson: Lesso
     case "confront": return <ConfrontBeat beat={beat} {...shared} />;
     case "explain": return <ExplainBeat beat={beat} {...shared} />;
     case "name": return <NameBeat beat={beat} {...shared} />;
+    case "machine": return <Machine beat={beat} />;
     case "transfer": return <TransferBeat beat={beat} {...shared} />;
+    case "code": return <CodeBeat key={beat.id} beat={beat} {...shared} />;
     case "clue": return <ClueCard text={beat.text} code={lesson.code} fresh />;
   }
 }

@@ -1,22 +1,23 @@
 import { useSyncExternalStore } from "react";
-import { findLesson, openTrack } from "../engine/lessons";
+import { boardOf, findLesson, openTrack } from "../engine/lessons";
 
 export type Route =
-  | { page: "map" | "about" | "glossary" | "notebook" | "not-found" }
+  | { page: "map" | "about" | "glossary" | "notebook" | "second-look" | "report" | "not-found" }
   | { page: "lesson"; lesson: string; step?: string }
-  | { page: "board" | "checkpoint"; track: string };
+  | { page: "board" | "checkpoint"; group: string };
 
 export function parseRoute(hash: string): Route {
   const [page = "", id = "", step, ...rest] = hash.replace(/^#?\/?/, "").split("/");
   if (rest.length) return { page: "not-found" };
   if (!id) {
     if (page === "") return { page: "map" };
-    if (page === "about" || page === "glossary" || page === "notebook") return { page };
+    if (page === "about" || page === "glossary" || page === "notebook" || page === "second-look" || page === "report") return { page };
   }
   const lesson = page === "lesson" && findLesson(id);
-  if (lesson && openTrack(lesson.track)) return { page: "lesson", lesson: lesson.code, step };
+  if (lesson) return { page: "lesson", lesson: lesson.code, step };
   if (page === "track" && openTrack(id) && (step === "board" || step === "checkpoint"))
-    return { page: step, track: id.toUpperCase() };
+    return { page: step, group: id.toUpperCase() };
+  if (page === "case" && boardOf(id) && step === "board") return { page: "board", group: id };
   return { page: "not-found" };
 }
 

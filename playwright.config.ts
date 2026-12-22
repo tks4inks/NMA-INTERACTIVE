@@ -2,8 +2,10 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "tests/e2e",
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  timeout: 60_000, // some tests walk through a whole lesson
   use: { baseURL: "http://localhost:4173" },
   // Tests the built site, which is what learners receive.
   webServer: {

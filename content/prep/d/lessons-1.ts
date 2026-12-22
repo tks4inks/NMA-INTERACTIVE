@@ -1,0 +1,331 @@
+import { hints, lesson, no, yes } from "../../build";
+
+export const lessons = [
+  lesson({
+    id: "prep-d1", title: "Typical and spread", minutes: 20, nmaSource: ["W0D5_T1"],
+    question: "Which one number should stand for many?",
+    scene: "You timed five waits between spikes: 4, 5, 6, 7 and 60 milliseconds. The team wants one number for a typical wait. Your assistant adds them up and shares them out. \"The average is 16.4,\" they announce. \"So a typical wait is 16.4 milliseconds.\" Yet no wait was anywhere near that.",
+    predict: {
+      prompt: "Four waits are short and one is very long. Which number describes a typical wait best?",
+      options: [
+        no("The average, 16.4", "mean-is-typical", "How many of the five waits are close to 16.4?"),
+        yes("The one in the middle once they are sorted, 6", "What would happen to it if the longest wait were 600?"),
+        no("The biggest, 60", "biggest-is-typical", "How often did you wait 60 milliseconds?"),
+      ],
+      hints: hints("Which number would surprise you least on your next wait?", "Compare each answer with the four ordinary waits.", "Four friends earn 20 coins and one earns 2000. The average is 416. Nobody earns that.", "This is a guess, so any answer lets you continue. In the lab, you will drag the last wait around."),
+    },
+    lab: {
+      lab: "odd-one-out", goal: ["solved", 3],
+      task: "Four waits stay put. Drag the last one. Watch the mean, which is the average, and the median, which is the value in the middle. The standard deviation says how spread out they are.",
+      hints: hints("Which of the numbers moves when the last wait moves far away?", "Small, even gaps bring the mean and median together. Tight packing brings the spread down.", "For 1, 2, 3 and 4 plus a last value of 5, the mean and the median are both 3.", "First: 38. Second: 8, which keeps the gaps even. Third: 6, in the middle of the crowd."),
+    },
+    confront: { finding: "Dragging one wait far away pulled the mean up to 12. The median stayed at 6. The spread grew as well, because it measures distance from the mean.", ask: "Which number would you now give the team?" },
+    explain: {
+      ask: "When would you report the median instead of the mean?",
+      keyIdeas: ["The mean uses the size of every value", "One extreme value can drag the mean away", "The median only cares about order", "The spread tells how far values usually sit from the mean"],
+      sample: "If a few values are extreme, the mean moves towards them and stops being typical. The median stays with the crowd. I would also give the spread, so people know how much the values vary.",
+    },
+    name: {
+      term: "Standard deviation",
+      meaning: "The usual distance of a value from the [[mean]]. Square each distance, average the squares, then take the square root. The average of the squares is the [[variance]]. Think of darts around a bullseye. But darts miss in every direction, and values only go up or down.",
+      equation: {
+        spoken: "Take each value minus the mean, and square it. Average those squares. Then take the square root.",
+        numbers: "For 4, 5, 6, 7, 8 the squares are 4, 1, 0, 1, 4. Their average is 2, and √2 ≈ 1.4",
+        parts: [{ show: "σ", means: "Sigma, the standard deviation. This is what you want." }, "= √ average of (", { show: "x", means: "One value. You do this for each value in turn.", lab: "Last wait" }, "−", { show: "μ", means: "Mu, the mean of all the values." }, ")²"],
+        code: "sd = np.sqrt(np.mean((x - np.mean(x)) ** 2))",
+      },
+    },
+    transfer: {
+      prompt: "Two neurons both fire 10 spikes a second on average. Over many seconds, A gives 9, 10, 11 and B gives 0, 10, 20. What differs?",
+      options: [
+        no("Nothing. The averages match, so they behave the same.", "mean-says-all", "Would you be surprised by a silent second from A? And from B?"),
+        yes("B has a larger standard deviation.", "Which neuron would you trust to send the same message twice?"),
+        no("B has a larger mean.", "biggest-is-typical", "What do 0, 10 and 20 add up to, shared between three?"),
+      ],
+      hints: hints("How far does each neuron stray from 10?", "Work out the distances from the mean for each one.", "Buses every 10 minutes, or in random clumps: the average wait can match while the feel is very different.", "A strays by at most 1, and B by 10. The means match, but B's spread is much larger."),
+    },
+    code: [
+      {
+        level: "run",
+        task: "NumPy finds all three numbers. Guess the mean and the median first, then run it. Next, change 60 to 8 and run it again. Which numbers moved?",
+        packages: ["numpy"],
+        starter: "import numpy as np\nwaits = np.array([4, 5, 6, 7, 60])\nprint(np.mean(waits))\nprint(np.median(waits))\nprint(np.std(waits))\n",
+        solution: "import numpy as np\nwaits = np.array([4, 5, 6, 7, 8])\nprint(np.mean(waits))\nprint(np.median(waits))\nprint(np.std(waits))\n",
+        notes: { "waits = np.array([4, 5, 6, 7, 60])": "Five waits, one of them very long.", "print(np.mean(waits))": "The mean: add them and share out.", "print(np.median(waits))": "The median: the middle one after sorting.", "print(np.std(waits))": "The standard deviation: the usual distance from the mean." },
+        tests: [{ name: "The last wait is 8", code: "assert list(waits) == [4, 5, 6, 7, 8]", ask: "Which number in the first list was the odd one out?" }],
+        hints: hints("Which line holds the data?", "Change only the last number in the square brackets.", "np.array([1, 2, 90]) becomes np.array([1, 2, 3]).", "Line 2 becomes waits = np.array([4, 5, 6, 7, 8]). The mean and the spread fall. The median stays at 6."),
+      },
+      {
+        level: "write",
+        task: "Write a function called spread that takes an array x and returns its standard deviation. Build it from np.mean and np.sqrt, without np.std.",
+        packages: ["numpy"],
+        starter: "import numpy as np\n",
+        solution: "import numpy as np\n\ndef spread(x):\n    away = x - np.mean(x)\n    return np.sqrt(np.mean(away ** 2))\n",
+        tests: [
+          { name: "Values 2, 4, 4, 4, 5, 5, 7, 9 have a spread of 2", code: "import numpy as np\nassert abs(spread(np.array([2, 4, 4, 4, 5, 5, 7, 9])) - 2) < 1e-9", ask: "Did you square the distances, average them, and take the root last?" },
+          { name: "Equal values have no spread", code: "import numpy as np\nassert spread(np.array([3, 3, 3])) == 0", ask: "How far is each 3 from the mean of three 3s?" },
+          { name: "It doesn't use np.std", code: 'assert ".std" not in source', ask: "Can you build it from the three steps instead?" },
+        ],
+        hints: hints("What are the three steps, in order?", "Distances from the mean, then the average of their squares, then the root.", "To average the cubes of x: np.mean(x ** 3).", "def spread(x): then away = x - np.mean(x), then return np.sqrt(np.mean(away ** 2))"),
+      },
+    ],
+    clue: ["d-typical", "One extreme value drags the mean but not the median. The standard deviation is the usual distance from the mean."],
+  }),
+  lesson({
+    id: "prep-d2", title: "Random but not lawless", minutes: 20, nmaSource: ["W0D5_T1"],
+    question: "If every outcome is equally likely, why do the results look lumpy?",
+    scene: "The computer throws spikes at random into ten time boxes. Each box has the same chance. After 20 spikes, two boxes are empty and one holds five. \"The computer is cheating,\" says your assistant. \"Fair would be two in every box.\"",
+    predict: {
+      prompt: "Every box has the same chance, and you make 20 draws. What do you expect to see?",
+      options: [
+        no("Exactly two in every box, if the draws are fair.", "random-is-even", "If you roll a die six times, do you get each face once?"),
+        yes("An uneven picture, which levels out with many more draws.", "How many draws do you think it takes to look level?"),
+        no("No pattern at all, however many draws you make.", "random-is-lawless", "If you rolled a die a million times, could you guess how many sixes you would get?"),
+      ],
+      hints: hints("What happens when you toss a coin ten times?", "Think about a few draws, then about thousands.", "Four children and four sweets thrown in the air: some child ends up with none.", "This is a guess, so any answer lets you continue. In the lab, you can make thousands of draws."),
+    },
+    lab: {
+      lab: "many-draws", goal: ["solved", 2],
+      task: "Every draw lands in one of ten boxes, all with the same chance. Choose how many draws to make, and which seed to start from. Meet the two requests.",
+      hints: hints("Is it the seed that levels the bars, or the number of draws?", "For the first, set Draws to 20 and step through the seeds. For the second, push Draws up.", "Ten people choosing seats at random leave gaps in a cinema. Ten thousand people don't.", "First: Draws 20 and Seed 4. Then push Draws to 5000."),
+    },
+    confront: { finding: "With 20 draws, some boxes stayed empty although every box was fair. With 5000, the bars were nearly level.", ask: "Was the computer cheating your assistant?" },
+    explain: {
+      ask: "How can something be random and still have a pattern?",
+      keyIdeas: ["One draw can't be predicted", "Many draws settle into a steady shape", "Few draws look lumpy even when all is fair", "The shape tells you the chances"],
+      sample: "You never know where the next one lands. But over thousands of draws, each box gets close to its fair share. Small samples look uneven because chance has not evened out.",
+    },
+    name: { term: "Distribution", meaning: "The full list of what can happen, and how likely each outcome is. When every outcome is equally likely, it is called [[uniform]]. A [[sample]] is the handful of draws you really made. A distribution is like a recipe and a sample is one cake. But two cakes from the same recipe look alike, and two small samples may not." },
+    transfer: {
+      prompt: "You record a neuron for 2 seconds, and its waits make a bumpy histogram. What should you do before you explain each bump?",
+      options: [
+        yes("Record for longer and see which bumps stay.", "Which bumps would you expect to vanish?"),
+        no("Explain them all, since the data can't be wrong.", "every-bump-matters", "In the lab, was there a reason why one box was empty?"),
+        no("Give up, because chance has no shape.", "random-is-lawless", "What did the bars look like after 5000 draws?"),
+      ],
+      hints: hints("Could these bumps come from chance alone?", "Think of 20 draws compared with 5000.", "One rainy Monday doesn't show that Mondays are wet. A hundred Mondays might.", "A short recording is a small sample, and small samples are lumpy. More data shows which bumps are real."),
+    },
+    code: [
+      {
+        level: "fill",
+        task: "Draw 1000 numbers between 0 and 100, all equally likely. Fill in how many to draw. Then look at the picture.",
+        packages: ["numpy", "matplotlib"],
+        starter: "import numpy as np\nimport matplotlib.pyplot as plt\nrng = np.random.default_rng(0)\nplaces = rng.uniform(0, 100, size=___)\nplt.hist(places, bins=10)\nplt.xlabel(\"Place\")\nplt.ylabel(\"How many draws\")\n",
+        solution: "import numpy as np\nimport matplotlib.pyplot as plt\nrng = np.random.default_rng(0)\nplaces = rng.uniform(0, 100, size=1000)\nplt.hist(places, bins=10)\nplt.xlabel(\"Place\")\nplt.ylabel(\"How many draws\")\n",
+        notes: { "rng = np.random.default_rng(0)": "Starts the random numbers from seed 0.", "places = rng.uniform(0, 100, size=___)": "Draws numbers between 0 and 100. Size says how many.", "plt.hist(places, bins=10)": "Counts them into ten bars." },
+        tests: [{ name: "There are 1000 draws between 0 and 100", code: "assert len(places) == 1000 and places.min() >= 0 and places.max() <= 100", ask: "Which part of the line says how many numbers to draw?" }],
+        hints: hints("How many draws does the task ask for?", "The gap comes after size=.", "rng.uniform(0, 1, size=5) gives five numbers.", "The gap is 1000."),
+      },
+      {
+        level: "write",
+        task: "Roll a fair die 600 times and store the rolls in rolls. Use rng.integers(1, 7, size=600). Its second number is never drawn. Then store the share of sixes in sixes.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nrng = np.random.default_rng(1)\n",
+        solution: "import numpy as np\nrng = np.random.default_rng(1)\nrolls = rng.integers(1, 7, size=600)\nsixes = np.mean(rolls == 6)\n",
+        tests: [
+          { name: "There are 600 rolls from 1 to 6", code: "assert len(rolls) == 600 and set(rolls.tolist()) == {1, 2, 3, 4, 5, 6}", ask: "Did you copy both numbers and the size into rng.integers?" },
+          { name: "sixes is the share of sixes", code: "assert abs(sixes - (rolls == 6).sum() / 600) < 1e-9", ask: "A mask counts as 1 and 0. What is the mean of a mask?" },
+        ],
+        hints: hints("How did you count spikes with a mask in lesson C11?", "rolls == 6 is True for each six. The mean of a mask is a share.", "The share of heads: np.mean(coins == 1).", "rolls = rng.integers(1, 7, size=600), then sixes = np.mean(rolls == 6). It comes out near one sixth, 0.17."),
+      },
+    ],
+    clue: ["d-lumpy", "Small samples look lumpy even when every chance is equal. Many draws show the true shape."],
+  }),
+  lesson({
+    id: "prep-d3", title: "A drunkard's walk", minutes: 20, nmaSource: ["W0D5_T1"],
+    question: "How far do you get if every step is a coin toss?",
+    scene: "A mouse explores a corridor. At each step, it turns left or right as if tossing a coin. You also know that push and pull messages reach a neuron in much the same way. \"Lefts and rights cancel,\" says your assistant. \"So nobody gets anywhere.\"",
+    predict: {
+      prompt: "2000 mice start in one spot. Each takes many coin-toss steps. Where are they afterwards?",
+      options: [
+        no("All close to the start, because steps cancel out.", "chance-cancels", "If you toss ten coins, do you always get five heads?"),
+        yes("Centred on the start, but more and more spread out.", "If they take twice as many steps, are they twice as spread out?"),
+        no("Drifting together towards one side.", "chance-has-favourites", "Which side would a fair coin choose?"),
+      ],
+      hints: hints("What happens to the average place, and what happens to one mouse?", "Think about the crowd's centre and its width as two different things.", "Spill sugar on a table and shake it. The pile stays centred, and it gets wider.", "This is a guess, so any answer lets you continue. In the lab, you will count their steps."),
+    },
+    lab: {
+      lab: "random-walk", goal: ["solved", 2],
+      task: "You see six of 2000 walkers. The shaded band shows the typical distance from the start. Change the number of steps and meet the two requests.",
+      hints: hints("Does twice the distance need twice the steps?", "Find a distance of 4 first. Then keep adding steps, and don't stop at double.", "For a typical distance of 3, it takes 9 steps. For 6, it takes 36.", "First: 16 steps. Then 64 steps, four times as many."),
+    },
+    confront: { finding: "The average place stayed near 0. The typical distance grew, but slowly: 16 steps for a distance of about 4, and 64 steps for about 8.", ask: "Was your assistant right about the average, about each mouse, or about both?" },
+    explain: {
+      ask: "Why does a random walk spread out, although it goes nowhere on average?",
+      keyIdeas: ["Left and right balance over the whole crowd", "One walker rarely gets a perfect balance", "The spread keeps growing with time", "Four times the steps give twice the spread"],
+      sample: "The crowd stays centred, because left and right are equally likely. But each walker has some extra steps to one side, by luck. Over time, that luck adds up, though more and more slowly.",
+    },
+    name: {
+      term: "Random walk",
+      meaning: "A path built from chance steps, one after another. A person who has had too much to drink is the usual comparison. But real people see walls, and this walker has no memory or aim.",
+      equation: {
+        spoken: "The typical distance from the start is the square root of the number of steps.",
+        numbers: "√16 = 4, and √64 = 8",
+        parts: [{ show: "d", means: "The typical distance from the start, as a standard deviation." }, "= √", { show: "n", means: "How many steps have been taken.", lab: "Steps" }],
+        code: "distance = np.sqrt(steps)",
+      },
+    },
+    transfer: {
+      prompt: "Chance pushes make a neuron's voltage wander by about 2 millivolts in 25 steps. How far does it typically wander in 100 steps?",
+      options: [
+        no("8 millivolts, because 100 is four times 25.", "spread-grows-evenly", "In the lab, did four times the steps give four times the distance?"),
+        yes("4 millivolts", "How many steps would it need for 8?"),
+        no("2 millivolts, because it always comes back.", "chance-cancels", "Did the band in the lab stop growing?"),
+      ],
+      hints: hints("How much further did four times the steps take the crowd?", "The distance grows with the square root of the steps.", "From 9 steps to 36 steps is four times as many. The distance goes from 3 to 6.", "Four times the steps gives twice the distance. 2 × 2 = 4 millivolts."),
+    },
+    code: [
+      {
+        level: "arrange",
+        task: "Build one walk. Draw 100 steps, each -1 or 1. Add them up as you go with np.cumsum, which keeps a running total. Then draw the path.",
+        packages: ["numpy", "matplotlib"], starter: "",
+        solution: "import numpy as np\nimport matplotlib.pyplot as plt\nrng = np.random.default_rng(3)\nsteps = rng.choice([-1, 1], size=100)\nplace = np.cumsum(steps)\nplt.plot(place)\n",
+        tests: [{ name: "The path adds up the 100 steps", code: "assert len(place) == 100 and place[-1] == steps.sum()", ask: "What must exist before you can add the steps up?" }],
+        hints: hints("Which line needs steps to exist already?", "Toolboxes first, then the random source, then the steps, then their running total.", "To add up daily savings: draw the savings, then np.cumsum(savings), then plot.", "import numpy, import matplotlib, rng, steps, place, plt.plot(place)."),
+      },
+      {
+        level: "write",
+        task: "Now walk 500 mice at once. walks holds 500 rows of 64 steps. Add up each row with walks.sum(axis=1) and store the result in ends. Store the standard deviation of ends in typical.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nrng = np.random.default_rng(4)\nwalks = rng.choice([-1, 1], size=(500, 64))\n",
+        solution: "import numpy as np\nrng = np.random.default_rng(4)\nwalks = rng.choice([-1, 1], size=(500, 64))\nends = walks.sum(axis=1)\ntypical = np.std(ends)\nprint(typical)\n",
+        tests: [
+          { name: "ends holds one place for each mouse", code: "assert ends.shape == (500,) and (ends == walks.sum(axis=1)).all()", ask: "Which axis runs along the steps of one mouse?" },
+          { name: "typical is their spread, close to 8", code: "assert abs(typical - ends.std()) < 1e-9 and 7 < typical < 9", ask: "Which NumPy tool gave the standard deviation in lesson D1?" },
+        ],
+        hints: hints("Each mouse is one row. Which direction adds up a row?", "The first line is in the task. For the second, use np.std.", "For daily sales by shop: totals = sales.sum(axis=1), then np.std(totals).", "ends = walks.sum(axis=1), then typical = np.std(ends). It is near 8, the square root of 64."),
+      },
+    ],
+    clue: ["d-walk", "Chance steps cancel on average, yet each path drifts. Four times the steps give twice the spread."],
+  }),
+  lesson({
+    id: "prep-d4", title: "Counting events", minutes: 20, nmaSource: ["W0D5_T1"],
+    question: "How surprised should you be by a count of six?",
+    scene: "A mouse at a junction turned left 7 times out of 10. A neuron fired 7 spikes in one second. \"Seven and seven,\" says your assistant. \"The same sum works for both.\" One count could never have passed ten. Could the other?",
+    predict: {
+      prompt: "What is the main difference between counting left turns out of 10 and counting spikes in a second?",
+      options: [
+        no("There is none. A count is a count.", "a-count-is-a-count", "Could the mouse turn left 14 times in 10 turns?"),
+        yes("The turns have a top limit, and the spikes have no fixed one.", "What two numbers would you need to describe the turns?"),
+        no("Spikes can be predicted exactly, and turns can't.", "neurons-are-clockwork", "In lesson C11, did the noisy neuron fire the same way each time?"),
+      ],
+      hints: hints("What is the biggest count each one could give?", "Ask how many chances there were for the thing to happen.", "Sixes in 4 rolls can't pass 4. Emails in a day could be any number.", "This is a guess, so any answer lets you continue. In the lab, you will fit both kinds of count."),
+    },
+    lab: {
+      lab: "kinds-of-count", goal: ["solved", 2],
+      task: "The grey bars are data. The line is your model. Choose the kind of count, then slide its number until the line fits the bars.",
+      hints: hints("Is there a largest possible count in this data?", "The chance slider only matters for a fixed number. The average slider only matters for no fixed limit.", "Heads in 10 tosses has a limit and peaks at 5. Cars passing in a minute has no limit.", "First: Out of a fixed number, 70%. Then: No fixed limit, with an average of 3."),
+    },
+    confront: { finding: "The turns fitted a count out of ten with a 70% chance. The spikes needed the other model, with an average of 3 and no top limit.", ask: "Would you still use one sum for both sevens?" },
+    explain: {
+      ask: "How do you decide which kind of count you have?",
+      keyIdeas: ["Ask if there was a fixed number of tries", "With a limit, you need the number of tries and the chance", "Without one, the average is enough", "Both give chances for every count, not one answer"],
+      sample: "If something could happen on each of a fixed number of tries, there is a top limit. If it can happen at any moment, there isn't. Then the average count is all I need.",
+    },
+    name: { term: "Poisson", meaning: "A distribution for counts with no fixed limit, such as spikes in a second. It needs only the average. Its partner, the [[binomial]], is for counts out of a fixed number of tries. Raindrops on a tile are a good picture of Poisson. But raindrops don't care about each other, and a neuron must rest after a spike, so the match is not perfect." },
+    transfer: {
+      prompt: "In each of 20 trials, a person either notices a faint light or doesn't. You count the trials with a yes. Which model fits?",
+      options: [
+        no("Poisson, because it is a count.", "a-count-is-a-count", "Could the count ever reach 25?"),
+        yes("Binomial, with 20 tries", "What other number would you need?"),
+        no("Neither, because people are not coins.", "models-must-be-real", "Does a model have to be true in every detail to be useful?"),
+      ],
+      hints: hints("What is the largest count you could get?", "Look for a fixed number of tries, each with a yes or a no.", "Goals from 5 penalties are out of 5. Goals in a match have no fixed limit.", "There are 20 tries, each yes or no. So the count is out of a fixed number: binomial."),
+    },
+    code: [
+      {
+        level: "fill",
+        task: "Watch a neuron for 1000 separate seconds. It fires 4 spikes a second on average. Fill in the average, and look at how much the counts vary.",
+        packages: ["numpy", "matplotlib"],
+        starter: "import numpy as np\nimport matplotlib.pyplot as plt\nrng = np.random.default_rng(0)\ncounts = rng.poisson(___, size=1000)\nprint(np.mean(counts), np.var(counts))\nplt.hist(counts, bins=range(14))\n",
+        solution: "import numpy as np\nimport matplotlib.pyplot as plt\nrng = np.random.default_rng(0)\ncounts = rng.poisson(4, size=1000)\nprint(np.mean(counts), np.var(counts))\nplt.hist(counts, bins=range(14))\n",
+        notes: { "counts = rng.poisson(___, size=1000)": "Draws 1000 counts. The first number is the average.", "print(np.mean(counts), np.var(counts))": "The mean and the variance. For Poisson counts, the two are nearly equal.", "plt.hist(counts, bins=range(14))": "One bar for each count from 0 to 12." },
+        tests: [{ name: "The counts average about 4", code: "assert len(counts) == 1000 and abs(counts.mean() - 4) < 0.3", ask: "Which number sets the average of a Poisson count?" }],
+        hints: hints("How many spikes a second does this neuron average?", "The gap is the first number in the brackets.", "rng.poisson(9, size=50) draws 50 counts that average about 9.", "The gap is 4. The mean and variance both come out close to 4."),
+      },
+      {
+        level: "write",
+        task: "A mouse makes 10 turns, each with a 0.8 chance of left. Use rng.binomial(10, 0.8, size=2000) to repeat that 2000 times, and store it in lefts. Then store the share of times it turned left all ten times in perfect.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nrng = np.random.default_rng(2)\n",
+        solution: "import numpy as np\nrng = np.random.default_rng(2)\nlefts = rng.binomial(10, 0.8, size=2000)\nperfect = np.mean(lefts == 10)\nprint(perfect)\n",
+        tests: [
+          { name: "lefts holds 2000 counts out of 10", code: "assert len(lefts) == 2000 and lefts.max() <= 10 and abs(lefts.mean() - 8) < 0.2", ask: "Which number is the tries, which the chance, and which the repeats?" },
+          { name: "perfect is the share of tens", code: "assert abs(perfect - (lefts == 10).sum() / 2000) < 1e-9", ask: "What does the mean of a mask tell you?" },
+        ],
+        hints: hints("How did you find the share of sixes in lesson D2?", "Store the draws first. Then take the mean of a mask.", "The share of empty days: np.mean(sales == 0).", "lefts = rng.binomial(10, 0.8, size=2000), then perfect = np.mean(lefts == 10). It is near 0.11."),
+      },
+    ],
+    clue: ["d-counts", "Counts out of a fixed number are binomial. Counts with no fixed limit, such as spikes, are close to Poisson."],
+  }),
+  lesson({
+    id: "prep-d5", title: "The bell curve", minutes: 20, nmaSource: ["W0D5_T1"],
+    question: "What is the chance of getting one exact number?",
+    scene: "You ask people to point at a hidden sound. Most point close to it, and a few are far off. Draw many attempts as a histogram and a bell shape appears. \"The curve is 0.4 high in the middle,\" says your assistant. \"So there's a 40% chance of a perfect hit.\"",
+    predict: {
+      prompt: "The bell curve is 0.4 high at its centre. What does that 0.4 tell you?",
+      options: [
+        no("There is a 40% chance of hitting the centre exactly.", "height-is-chance", "Could the curve ever rise above 1? Could a chance?"),
+        yes("How crowded values are there, not a chance by itself.", "What would you need besides height to get a chance?"),
+        no("40% of people point to the right side.", "height-counts-people", "What share of a balanced curve lies to the right of its centre?"),
+      ],
+      hints: hints("How often would someone point at exactly 0.000000 degrees?", "Think about a range of directions, and then make the range smaller.", "A town with 400 people per square kilometre: how many stand on one exact point?", "This is a guess, so any answer lets you continue. In the lab, you will measure areas under the curve."),
+    },
+    lab: {
+      lab: "bell-curve", goal: ["solved", 3],
+      task: "The shaded area is the chance of landing in the window. Move the centre, the standard deviation and the window. Meet the three requests.",
+      hints: hints("Which readout changes when only the window changes?", "First, widen the window in small steps. Then squeeze the curve. Last, close the window.", "With a standard deviation of 2, a window of 4 each side holds 95%.", "First: Window 2. Then Standard deviation 0.25. Last: Window 0."),
+    },
+    confront: { finding: "A window of two standard deviations each side held 95% of values. A narrow curve rose above 1. A window with no width held nothing at all.", ask: "What would you say to your assistant about the 40%?" },
+    explain: {
+      ask: "What is the difference between the height of the curve and a chance?",
+      keyIdeas: ["Height shows how crowded values are", "A chance is an area, so it needs a width", "The whole area is 1", "Height can pass 1, and a chance can't"],
+      sample: "The height says where values pile up. To get a chance I need a range, and then I take the area above it. One exact value has no width, so its chance is zero.",
+    },
+    name: {
+      term: "Normal distribution",
+      meaning: "The bell curve, also called Gaussian. Its height is a [[density]]: how crowded values are there. It appears when many small, separate effects add up. Think of a crowd around a stage. But a crowd ends somewhere, and the bell's tails never do.",
+      equation: {
+        spoken: "The density at x depends on how many standard deviations x is from the mean. Further away means lower, and the drop gets steep.",
+        numbers: "At the centre with a standard deviation of 1: 1 ÷ 2.5 = 0.4",
+        parts: [{ show: "p", means: "The height of the curve at x. A density, not a chance." }, "= 1 ÷ (", { show: "σ", means: "The standard deviation: how wide the bell is.", lab: "Standard deviation" }, "√2π) × e^ −(x −", { show: "μ", means: "The mean: where the bell is centred.", lab: "Centre" }, ")² ÷ 2σ²"],
+        code: "p = np.exp(-(x - mu)**2 / (2 * sd**2)) / (sd * np.sqrt(2 * np.pi))",
+      },
+    },
+    transfer: {
+      prompt: "A resting voltage is normal, with a mean of -70 and a standard deviation of 2 millivolts. How often is it between -74 and -66?",
+      options: [
+        no("About 68% of the time", "one-sd-is-all", "How many standard deviations from the mean is -66?"),
+        yes("About 95% of the time", "And between -72 and -68?"),
+        no("Always, because that is the normal range", "tails-are-impossible", "Do the bell's tails stop at two standard deviations?"),
+      ],
+      hints: hints("How many standard deviations is it from -70 to -66?", "One standard deviation each side holds 68%. Two hold about 95%.", "Mean 100, spread 15: from 70 to 130 is two spreads each way, so 95%.", "-66 is 4 away, and 4 is two standard deviations of 2. Two each side holds about 95%."),
+    },
+    code: [
+      {
+        level: "fill",
+        task: "Check the 95% rule with 10,000 draws. Fill in the standard deviation, 2. The mask marks draws within 4 of the mean.",
+        packages: ["numpy"],
+        starter: "import numpy as np\nrng = np.random.default_rng(0)\nvoltages = rng.normal(-70, ___, size=10000)\nclose = abs(voltages - -70) < 4\nprint(np.mean(close))\n",
+        solution: "import numpy as np\nrng = np.random.default_rng(0)\nvoltages = rng.normal(-70, 2, size=10000)\nclose = abs(voltages - -70) < 4\nprint(np.mean(close))\n",
+        notes: { "voltages = rng.normal(-70, ___, size=10000)": "Draws from a bell curve: the mean, then the standard deviation, then how many.", "close = abs(voltages - -70) < 4": "abs drops the minus sign, so this is the distance from -70.", "print(np.mean(close))": "The share of draws inside the window." },
+        tests: [{ name: "About 95% are close", code: "assert abs(np.mean(close) - 0.954) < 0.01", ask: "Is the spread in the gap the one from the task?" }],
+        hints: hints("What is the standard deviation in this story?", "The order is mean, standard deviation, size.", "rng.normal(100, 15, size=5) gives five test scores.", "The gap is 2. The answer is near 0.95."),
+      },
+      {
+        level: "write",
+        task: "Write a function called bell(x, mu, sd) that returns the height of the normal curve at x. Follow the line of Python from the last page.",
+        packages: ["numpy"],
+        starter: "import numpy as np\n",
+        solution: "import numpy as np\n\ndef bell(x, mu, sd):\n    return np.exp(-(x - mu) ** 2 / (2 * sd ** 2)) / (sd * np.sqrt(2 * np.pi))\n",
+        tests: [
+          { name: "The centre is about 0.4 high when sd is 1", code: "assert abs(bell(0, 0, 1) - 0.39894228) < 1e-6", ask: "Do you divide by sd times the square root of 2 pi?" },
+          { name: "It is lower away from the centre", code: "assert abs(bell(7, 5, 2) - 0.12098536) < 1e-6", ask: "Is the distance squared, with a minus sign in front of it all?" },
+          { name: "The whole area is 1", code: "import numpy as np\nx = np.arange(-30, 30, 0.01)\nassert abs(np.sum(bell(x, 3, 2)) * 0.01 - 1) < 1e-6", ask: "Are there brackets round (2 * sd ** 2), so that you divide by all of it?" },
+        ],
+        hints: hints("Which part makes the curve fall, and which part sets its height?", "np.exp( ) of minus the squared distance over 2 * sd ** 2. Then divide by sd * np.sqrt(2 * np.pi).", "For a curve that falls with distance only: np.exp(-(x - mu) ** 2).", "return np.exp(-(x - mu) ** 2 / (2 * sd ** 2)) / (sd * np.sqrt(2 * np.pi))"),
+      },
+    ],
+    clue: ["d-bell", "Under a bell curve, chance is area and not height. Two standard deviations each side hold about 95%."],
+  }),
+];

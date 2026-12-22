@@ -1,5 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { tracks } from "../../src/engine/course";
+import { caseContents } from "../../content/cases";
+import { finishedTrack, noFaults, startWith } from "./helpers";
+
+const open = tracks.filter((t) => t.status === "open").length + 1 + caseContents.length; // the Qualifying Case is always open
 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const path of ["#/", "#/about", "#/glossary", "#/notebook", "#/nowhere"]) {
@@ -16,11 +21,11 @@ for (const colorScheme of ["light", "dark"] as const) {
   }
 }
 
-test("lists every track and case, and only Track A is open", async ({ page }) => {
+test("lists every track and case, and only finished ones are open", async ({ page }) => {
   await page.goto("./");
   // 7 tracks, the Qualifying Case, 15 cases and the finale.
   await expect(page.locator("summary")).toHaveCount(24);
-  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(23);
+  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(24 - open);
 });
 
 test("works by keyboard alone", async ({ page }) => {
@@ -54,4 +59,15 @@ test("remembers the chosen theme", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("button", { name: "Light theme" })).toBeVisible();
+});
+
+test("the map offers a second look on a later day, and it can be skipped", async ({ page }) => {
+  await startWith(page, { ...finishedTrack(), looked: "2026-01-01" });
+  await page.goto("./");
+  await page.getByRole("link", { name: "Take a second look" }).click();
+  await expect(page.getByText(/^Question 1 of 3/)).toBeVisible();
+  await noFaults(page, "second look");
+  await page.getByRole("link", { name: /^Skip:/ }).click();
+  await page.goto("./");
+  await expect(page.getByRole("link", { name: "Take a second look" })).toHaveCount(0);
 });

@@ -58,6 +58,7 @@ export const tracks: TrackInput[] = [
     letter: "B",
     title: "Numbers and pictures",
     startsFrom: "counting and basic arithmetic",
+    status: "open",
     lessons: [
       {
         id: "B1",
@@ -108,6 +109,7 @@ export const tracks: TrackInput[] = [
     letter: "C",
     title: "Python from zero",
     startsFrom: "Track B",
+    status: "open",
     lessons: [
       {
         id: "C1",
@@ -198,6 +200,7 @@ export const tracks: TrackInput[] = [
   {
     id: "prep-d",
     letter: "D",
+    status: "open",
     title: "Chance and statistics",
     startsFrom: "Tracks B and C",
     lessons: [
@@ -260,6 +263,7 @@ export const tracks: TrackInput[] = [
   {
     id: "prep-e",
     letter: "E",
+    status: "open",
     title: "Change (calculus)",
     startsFrom: "Tracks B and C",
     lessons: [
@@ -322,6 +326,7 @@ export const tracks: TrackInput[] = [
   {
     id: "prep-f",
     letter: "F",
+    status: "open",
     title: "Arrows and tables (linear algebra)",
     startsFrom: "Tracks B and C",
     lessons: [
@@ -392,6 +397,7 @@ export const tracks: TrackInput[] = [
     letter: "G",
     title: "How a machine learns",
     startsFrom: "Tracks D, E and F",
+    status: "open",
     lessons: [
       {
         id: "G1",
@@ -468,6 +474,7 @@ export const cases: CaseInput[] = [
     investigations: [
       "Is this a question or a topic?",
       "What must the model include?",
+      "When is the model good enough?",
     ],
   },
   {

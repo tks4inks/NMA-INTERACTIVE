@@ -18,10 +18,17 @@ export function About() {
         with a certificate. The certificate only says that you did the work. It is not a qualification from Neuromatch
         Academy or any school.
       </p>
+      <p>
+        The <a href="#/research">research level</a> is an extra for people who want to do research. It has a harder Python project for each case.
+      </p>
       <h2>About the data</h2>
       <p>
         All data in the labs are made up by a computer, and marked “Simulated data”. They follow the story of a real
         experiment, but the numbers you find here are not findings about real mice.
+      </p>
+      <p>
+        Many projects at research level use real recordings, shared by Nicholas Steinmetz and colleagues and by the Allen Institute. Each
+        project says which kind it uses.
       </p>
       <h2>Your privacy</h2>
       <p>

@@ -10,6 +10,7 @@ import { NotFound } from "./NotFound";
 import { Glossary } from "./Glossary";
 import { Notebook } from "./Notebook";
 import { Report } from "./Report";
+import { ProjectPage, Research } from "./Research";
 import { parseRoute, useHash, type Route } from "./route";
 import { ThemeButton } from "./ThemeButton";
 
@@ -29,6 +30,8 @@ function show(route: Route): { title: string; page: React.JSX.Element } {
       return { title: `Second look | ${site}`, page: <SecondLookPage /> };
     case "report":
       return { title: `Your Case Report | ${site}`, page: <Report /> };
+    case "research":
+      return { title: `Research level | ${site}`, page: route.project ? <ProjectPage key={route.project} id={route.project} /> : <Research /> };
     case "lesson":
       return {
         title: `${route.lesson} | ${site}`,
@@ -79,7 +82,7 @@ export function App() {
           NMA Interactive
         </a>
         <nav aria-label="Main">
-          {(["map", "notebook", "report", "glossary", "about"] as const).map((name) => (
+          {(["map", "research", "notebook", "report", "glossary", "about"] as const).map((name) => (
             <a key={name} href={name === "map" ? "#/" : `#/${name}`} aria-current={route.page === name ? "page" : undefined}>
               {name.charAt(0).toUpperCase() + name.slice(1)}
             </a>

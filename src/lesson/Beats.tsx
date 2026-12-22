@@ -118,8 +118,15 @@ function ExplainBeat({ beat, id, progress }: Props<"explain">) {
   const answer = progress.answers[id] ?? { text: "", ticked: [], compared: false };
   const tick = (i: number) =>
     save.answer(id, { ...answer, ticked: answer.ticked.includes(i) ? answer.ticked.filter((x) => x !== i) : [...answer.ticked, i] });
+  const before = beat.recall && progress.answers[beat.recall]?.text.trim();
   return (
     <>
+      {beat.recall && (
+        <div className="ticket">
+          <p><strong>What you wrote earlier</strong></p>
+          <p>{before || <>Nothing yet. You can still <a href={`#/lesson/${beat.recall.split("/")[0]!.toLowerCase()}`}>write that page</a>, or start fresh here.</>}</p>
+        </div>
+      )}
       <label className="question" htmlFor={field}>
         {beat.ask}
       </label>

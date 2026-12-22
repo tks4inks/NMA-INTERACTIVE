@@ -7,19 +7,29 @@ export function About() {
         is for curious people with no technical background. You need no maths beyond arithmetic, and no
         programming.
       </p>
-      <h2>Where things stand</h2>
+      <h2>What is in it</h2>
       <p>
-        The course is being built in stages. The map shows the whole route. Each lesson and case is marked
-        “Not open yet” until it is finished.
+        The Prep Course starts from zero, with brain basics, maths and Python. Fifteen cases follow, and then the finale, in
+        which you answer a question of your own. Everything is open. Checkpoints tell you what to look at again, and
+        never stop you.
+      </p>
+      <p>
+        You write a page of your Case Report after each case. At the end, you can print it, or save it as a PDF, together
+        with a certificate. The certificate only says that you did the work. It is not a qualification from Neuromatch
+        Academy or any school.
+      </p>
+      <h2>About the data</h2>
+      <p>
+        All data in the labs are made up by a computer, and marked “Simulated data”. They follow the story of a real
+        experiment, but the numbers you find here are not findings about real mice.
       </p>
       <h2>Your privacy</h2>
       <p>
         There are no accounts, and this site has no cookies or tracking. Your answers, progress and
-        theme are saved in this browser, on this device, and are never sent anywhere. GitHub hosts the site, and it handles visits under{" "}
-        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
-          its own privacy statement
-        </a>
-        .
+        theme are saved in this browser, on this device, and are never sent anywhere. The site has two
+        addresses, one on Netlify and one on GitHub. Each host handles visits under its own privacy statement:{" "}
+        <a href="https://www.netlify.com/privacy/">Netlify’s</a> or{" "}
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s</a>.
       </p>
       <h2>Credits and licences</h2>
       <p>

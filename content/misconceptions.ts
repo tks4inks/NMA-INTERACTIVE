@@ -1,6 +1,7 @@
 import { misconceptionsD } from "./prep/d/misconceptions";
 import { misconceptionsE } from "./prep/e/misconceptions";
 import { caseContents } from "./cases";
+import { finaleMisconceptions } from "./finale";
 import { misconceptionsG } from "./prep/g/misconceptions";
 import { misconceptionsF } from "./prep/f/misconceptions";
 
@@ -93,4 +94,5 @@ export const misconceptions: Record<string, Misconception> = {
   "self-is-me": { belief: "self means the person who writes the code.", tempting: "In English, self points at a person.", counterexample: "In b.push(5), self is b." },
   ...misconceptionsD, ...misconceptionsE, ...misconceptionsF, ...misconceptionsG,
   ...Object.assign({}, ...caseContents.map((c) => c.misconceptions)),
+  ...finaleMisconceptions,
 };

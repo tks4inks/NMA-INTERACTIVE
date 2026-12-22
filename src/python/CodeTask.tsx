@@ -59,7 +59,7 @@ export function CodeTask({ code, saved, onSave, onResult, locked }: Props) {
       {arranging ? (
         <Arranger key={round} text={text} onChange={change} locked={locked} />
       ) : (
-        <Suspense fallback={<pre className="code-block"><code>{text}</code></pre>}>
+        <Suspense fallback={<pre className="code-block" tabIndex={0} role="group" aria-label="Python code"><code>{text}</code></pre>}>
           <Editor key={round} label="Your Python code" value={text} onChange={change} onLine={setLine} readOnly={locked} />
         </Suspense>
       )}

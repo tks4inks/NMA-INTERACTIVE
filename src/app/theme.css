@@ -475,6 +475,7 @@ h2.kicker {
 
 .steps {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   max-width: 44rem;
   margin-block: 0.25rem 1rem;
@@ -483,7 +484,7 @@ h2.kicker {
 }
 
 .steps li {
-  flex: 1;
+  flex: 1 0 24px;
 }
 
 /* A thin bar inside a target tall enough to press. */
@@ -1061,6 +1062,7 @@ h2.kicker {
 }
 
 textarea,
+#certificate-name,
 .number-answer input,
 .search input {
   width: 100%;
@@ -1638,7 +1640,51 @@ textarea,
   margin: 1rem 0;
 }
 
+.certificate {
+  margin: 1.5rem 0;
+  padding: 2rem 1.5rem;
+  border: 3px double var(--ink);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.certificate-name {
+  margin: 0.5rem 0 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 @media print {
+  /* Paper is white, whatever the theme on screen. */
+  :root:root:root {
+    color-scheme: light;
+    --paper: #fff;
+    --sheet: #fff;
+    --ink: #1d2b36;
+    --ink-soft: #4c5c67;
+    --rule: #c3cec9;
+    --accent: #a8430f;
+    --tab: #d5dfda;
+    --teal: #1f6f72;
+    --plum: #8a3b6b;
+  }
+
+  main {
+    padding-bottom: 0 !important;
+  }
+
+  .report-page:last-of-type > :last-child,
+  .report-page:last-of-type dl {
+    margin-bottom: 0;
+  }
+
+  .certificate {
+    margin-top: 0;
+    padding: 6rem 3rem;
+    break-after: page;
+  }
+
   .site-header,
   .site-footer,
   .no-print,

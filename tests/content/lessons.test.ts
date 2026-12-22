@@ -4,7 +4,7 @@ import { define, glossary } from "../../content/glossary";
 import { intros as introContent } from "../../content/intros";
 import { misconceptions } from "../../content/misconceptions";
 import { cases, tracks } from "../../src/engine/course";
-import { allClues, findCase, intros, lessons, openCases, openTrack, prep, qualifyingCase } from "../../src/engine/lessons";
+import { allClues, finale, findCase, intros, lessons, openCases, openTrack, prep, qualifyingCase } from "../../src/engine/lessons";
 import { checkpointSet, identity, markCheckpoint, practiceSet, replyToNumber, type Exercise } from "../../src/engine/practice";
 import { seeded } from "../../src/engine/random";
 import { drawings } from "../../src/intro/drawings";
@@ -72,6 +72,7 @@ describe("lessons", () => {
           expect(best, `${lesson.code} ${b.lab}.${b.goal.metric}`).toBeDefined();
           expect(b.goal.op === ">=" ? best! >= b.goal.value : best! <= b.goal.value).toBe(true);
         }
+        if (b.kind === "explain" && b.recall) expect(lessons.flatMap((l) => l.beats.flatMap((x) => (x.kind === "explain" ? [`${l.code}/${x.id}`] : [])))).toContain(b.recall);
         if (b.kind === "scene" && b.visual) expect(visualIds).toContain(b.visual);
         if (b.kind === "machine") for (const { word } of b.words) expect(define(word), word).toBeDefined();
         if (b.kind === "name") for (const word of b.term.split(" and ")) expect(define(word), word).toBeDefined();
@@ -109,7 +110,7 @@ describe("lessons", () => {
   });
 
   test("every report page has a picture and something to write", () => {
-    for (const l of [qualifyingCase, ...openCases.map((c) => c.report)]) expect(figures, l.code).toHaveProperty(l.figure ?? "missing");
+    for (const l of [qualifyingCase, ...openCases.map((c) => c.report), finale]) expect(figures, l.code).toHaveProperty(l.figure ?? "missing");
   });
 
   test("each clue board can be solved from its own track's clues", () => {
@@ -123,7 +124,7 @@ describe("lessons", () => {
 
 describe("animated intros", () => {
   test("every open lesson has one, with a drawing for each scene", () => {
-    expect(intros.map((i) => i.lesson)).toEqual(lessons.filter((l) => openTrack(l.track) || l === qualifyingCase || openCases.some((c) => c.investigations[0] === l)).map((l) => l.code));
+    expect(intros.map((i) => i.lesson)).toEqual(lessons.filter((l) => openTrack(l.track) || l === qualifyingCase || l === finale || openCases.some((c) => c.investigations[0] === l)).map((l) => l.code));
     for (const i of intros) for (const s of i.scenes) expect(drawings[i.lesson]?.[s.kind], `${i.lesson} ${s.kind}`).toBeTypeOf("function");
   });
 

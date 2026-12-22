@@ -72,6 +72,7 @@ export const Beat = z.discriminatedUnion("kind", [
     ...base,
     kind: z.literal("explain"),
     ask: question,
+    recall: z.string().optional(), // an earlier answer to show above the question, such as "3.R/e1"
     keyIdeas: z.array(z.string()).min(2).max(4),
     sample: plain,
   }),

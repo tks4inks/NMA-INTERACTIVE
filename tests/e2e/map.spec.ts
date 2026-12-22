@@ -4,7 +4,7 @@ import { tracks } from "../../src/engine/course";
 import { caseContents } from "../../content/cases";
 import { finishedTrack, noFaults, startWith } from "./helpers";
 
-const open = tracks.filter((t) => t.status === "open").length + 1 + caseContents.length; // the Qualifying Case is always open
+const open = tracks.filter((t) => t.status === "open").length + 2 + caseContents.length; // the Qualifying Case and the finale are always open
 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const path of ["#/", "#/about", "#/glossary", "#/notebook", "#/nowhere"]) {

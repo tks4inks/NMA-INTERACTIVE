@@ -1,0 +1,292 @@
+import { hints, lesson, no, project, yes } from "../build";
+
+const lessons = [
+  lesson({
+    id: "c14-1", title: "What does surprise teach?", minutes: 20, nmaSource: ["W3D4_T1"], needsLessons: ["B7", "G2"],
+    question: "What does surprise teach?",
+    scene: "A light comes on. Ten steps later, a drop of juice. The mouse gets this pair again and again, and you listen to one cell deep in its brain. At first, the cell bursts at the juice. A week later, it is silent there. \"It got bored of juice,\" says your assistant. The mouse licks its lips.",
+    predict: {
+      prompt: "The light has announced the juice a hundred times. When does the cell burst now?",
+      options: [
+        no("At the juice, as on the first day.", "reward-is-signal", "Does the juice still tell the mouse anything new?"),
+        yes("At the light.", "What does the light tell the mouse, that it didn't know a moment before?"),
+        no("Never again. It has grown tired.", "cell-is-tired", "How could you test whether the cell can still burst?"),
+      ],
+      hints: hints("What is news to the mouse, and what isn't?", "The light comes at a random moment. The juice follows it every time.", "You cheer when the letter says that you won. When the prize arrives a week later, you knew.", "This is a guess, so any answer lets you continue. In the lab, you will watch the surprise move."),
+    },
+    lab: {
+      lab: "moving-surprise", goal: ["solved", 3],
+      task: "A small model learns what to expect at each moment of a trial. The bars show its surprise: how much better or worse things are than expected. Let it practise, and watch where the bars go.",
+      hints: hints("Where is the bar at first, and where is it later?", "It starts at the juice, and creeps towards the light.", "A smell in the kitchen promises dinner. Later, the sound of the oven door already does.", "First: 20 trials. Second: 120 trials. Third: keep 120, and leave the juice out."),
+    },
+    confront: { finding: "After 120 trials, the juice surprised nobody, and the light did. When the juice was left out, the surprise fell below zero at that very moment.", ask: "The juice was the same all along. So what did the model learn from?" },
+    explain: {
+      ask: "What teaches the model: the juice, or something else?",
+      keyIdeas: ["It learns from the gap between what it got and what it expected", "If the juice is fully expected, there is nothing left to learn", "The surprise moves to the earliest sign of juice", "Missing juice gives a surprise below zero"],
+      sample: "The juice alone doesn't teach. The gap does: got minus expected. On day one, the juice is a gift, so the gap is large. Later, it is expected, and the gap is zero. Then the light is the first good news. And if no juice comes, the gap is negative.",
+    },
+    name: {
+      term: "Prediction error",
+      meaning: "What you got, minus what you expected. Using it at every step is [[temporal difference learning]]. It is like a budget, where only a gap makes you change the plan. But a budget is checked once a month. Many [[dopamine]] cells behave much like this. We don't know if that is all they do.",
+      equation: {
+        spoken: "Surprise is the reward, plus what you expect next, minus what you expected here.",
+        numbers: "Day one: 1 + 0 − 0 = 1. Later: 1 + 0 − 1 = 0",
+        parts: [{ show: "δ", means: "The surprise." }, "=", { show: "r", means: "The reward now.", lab: "On this trial" }, "+", { show: "V", low: "next", means: "What you expect next." }, "−", { show: "V", low: "now", means: "What you expected here.", lab: "Trials of practice" }],
+        code: "surprise = reward + V[t + 1] - V[t]",
+      },
+    },
+    transfer: {
+      prompt: "A vending machine has always given you one bar for your coin. Today, it gives you two. And tomorrow?",
+      options: [
+        no("You learn nothing, because you got your bar as always.", "reward-is-signal", "Was it what you expected?"),
+        yes("You expect a little more than one bar next time.", "What if it gives you none?"),
+        no("From now on, you expect two bars every time.", "one-surprise-all", "How sure can one single surprise make you?"),
+      ],
+      hints: hints("What was the gap between got and expected?", "One bar more than expected. So the expectation should move up.", "With a learning rate of 0.2, an expectation of 5 and a result of 10 become 6.", "It moves up by a part of the gap, and not all the way."),
+    },
+    code: [{
+      level: "write", packages: ["numpy"],
+      task: "Write learn(V, juice_at, rate). It goes through one trial. For t from 0 to 19, the reward is 1 if t == juice_at, and 0 otherwise. Take surprise = reward + V[t + 1] - V[t], and add rate * surprise to V[t]. Return V. Then your 100 trials will run.",
+      starter: "import numpy as np\n\n\n",
+      solution: "import numpy as np\n\ndef learn(V, juice_at, rate):\n    for t in range(20):\n        reward = 1 if t == juice_at else 0\n        surprise = reward + V[t + 1] - V[t]\n        V[t] = V[t] + rate * surprise\n    return V\n\nV = np.zeros(21)\nfor trial in range(100):\n    V = learn(V, 15, 0.2)\nprint(np.round(V, 2))\n",
+      tests: [
+        { name: "One trial teaches only the moment of the juice", code: "import numpy as np\nv = learn(np.zeros(21), 15, 0.2)\nassert abs(v[15] - 0.2) < 1e-9 and np.sum(v != 0) == 1", ask: "What is the surprise at the juice on the first trial, and what part of it is learned?" },
+        { name: "After many trials, all moments before the juice expect it", code: "import numpy as np\nv = np.zeros(21)\nfor k in range(300):\n    v = learn(v, 15, 0.2)\nassert np.all(v[8:16] > 0.95) and np.all(v[16:] == 0)", ask: "Does the surprise include V[t + 1], the next moment?" },
+      ],
+      hints: hints("What are the three parts of the surprise?", "The reward now, what comes next, and what you expected here.", "For one number only: V = V + rate * (reward - V).", "In the loop: reward = 1 if t == juice_at else 0, then surprise = reward + V[t + 1] - V[t], then V[t] = V[t] + rate * surprise"),
+    }],
+    clue: ["c14-gap", "Learning can be driven by the gap between what was expected and what came."],
+  }),
+  lesson({
+    id: "c14-2", title: "Stick or explore?", minutes: 20, nmaSource: ["W3D4_T2"], needsLessons: ["D5", "G2"],
+    question: "Should you stick with what works, or explore?",
+    scene: "Four machines give juice, some more than others. Your agent tried the first one, got two drops, and has stayed there ever since. \"A winner,\" says your assistant. \"Never change a winning team.\" You look at the other three levers. They are covered in dust.",
+    predict: {
+      prompt: "An agent always takes the machine that has paid best so far. How will it do in the long run?",
+      options: [
+        no("Best of all. It never wastes a play.", "never-explore", "How would it know that another machine pays more?"),
+        yes("It may get stuck with a machine that is only fairly good.", "How could it find out, without losing too much?"),
+        no("As badly as an agent that picks at random.", "greedy-is-random", "Does it use anything that it has learned?"),
+      ],
+      hints: hints("What does the agent know about a machine it has never tried?", "Nothing. And it has no reason to try it.", "If you always order the first dish you liked, you will never know the others.", "This is a guess, so any answer lets you continue. In the lab, you will set how curious the agents are."),
+    },
+    lab: {
+      lab: "slot-machines", goal: ["solved", 3],
+      task: "Three hundred agents each play the four machines 200 times. Mostly, they take the one that seems best. On some plays, they pick at random: they explore. Set how often, and how fast they learn.",
+      hints: hints("What does an agent gain by exploring, and what does it lose?", "It finds better machines. But each random pick may be a poor one.", "A new restaurant now and then: most are worse than your favourite, and one is better.", "First: explore 50%. Second: 100%. Third: 50%, with a learning rate of 1."),
+    },
+    confront: { finding: "Without exploring, the agents earned 2 drops for each play. With half of the plays random, 2.55. With all of them random, they knew the best machine and earned only 2.4.", ask: "Why did both ends of the slider earn less than the middle?" },
+    explain: {
+      ask: "Why does an agent need both exploring and using? What did the learning rate do?",
+      keyIdeas: ["Without exploring, it never finds the best machine", "With only exploring, it never uses what it knows", "A small share of random tries can pay for itself", "With a rate of 1, it believes the last play alone, and noise fools it"],
+      sample: "If it never explores, it stays with the first thing that pays. If it always explores, its knowledge is useless. So it needs a mix. A learning rate of 1 is not better either. Then the agent forgets everything but the last play, and one unlucky play turns it away from the best machine.",
+    },
+    name: {
+      term: "Exploration and exploitation",
+      meaning: "Trying new things, against using what you know. One rule is [[epsilon-greedy]]: with a small chance ε, pick at random, and otherwise take the best so far. It is like trying a new recipe every tenth evening. But a cook knows which recipes are left. This rule picks blindly.",
+      equation: {
+        spoken: "The new estimate is the old one, plus the learning rate times the surprise.",
+        numbers: "Estimate 2, got 3, rate 0.1: 2 + 0.1 × (3 − 2) = 2.1",
+        parts: [{ show: "q", low: "new", means: "The estimate after this play." }, "=", { show: "q", means: "The estimate before it." }, "+", { show: "α", means: "The learning rate.", lab: "Learning rate" }, "× (", { show: "r", means: "The juice you got this time." }, "−", { show: "q", means: "The estimate before it." }, ")"],
+        code: "q[machine] += rate * (juice - q[machine])",
+      },
+    },
+    transfer: {
+      prompt: "You are in a city for one last evening. Do you try a new restaurant, or go back to your favourite?",
+      options: [
+        no("Try a new one. Exploring is always good.", "always-explore", "When could you use what you find out tonight?"),
+        yes("Go back. There is no evening left on which a discovery could pay.", "And on the first of thirty evenings?"),
+        no("It makes no difference.", "greedy-is-random", "What do you know about each of the two?"),
+      ],
+      hints: hints("What is a discovery good for?", "For all the times that come after it.", "A better way to work pays off if you go there each day. On your last day, it doesn't.", "The fewer plays are left, the less exploring pays."),
+    },
+    code: [{
+      level: "write", packages: ["numpy"],
+      task: "Write choose(q, explore, rng). With the chance explore, return a random machine: rng.integers(len(q)). Otherwise, return the machine with the largest estimate: np.argmax(q). Use rng.random() < explore as the toss.",
+      starter: "import numpy as np\nrng = np.random.default_rng(14)\n\n\n",
+      solution: "import numpy as np\nrng = np.random.default_rng(14)\n\ndef choose(q, explore, rng):\n    if rng.random() < explore:\n        return rng.integers(len(q))\n    return np.argmax(q)\n\nq = np.array([2.0, 2.4, 3.0, 2.2])\nprint([int(choose(q, 0.2, rng)) for play in range(20)])\n",
+      tests: [
+        { name: "Without exploring, it always takes the best", code: "import numpy as np\ng = np.random.default_rng(0)\nassert all(choose(np.array([1.0, 5.0, 2.0]), 0, g) == 1 for k in range(50))", ask: "What should happen when explore is 0?" },
+        { name: "With exploring at 0.4, the best of four gets about 70%", code: "import numpy as np\ng = np.random.default_rng(1)\npicks = [choose(np.array([1.0, 5.0, 2.0, 0.0]), 0.4, g) for k in range(4000)]\nassert 0.66 < np.mean(np.array(picks) == 1) < 0.74 and set(int(p) for p in picks) == {0, 1, 2, 3}", ask: "Can a random pick reach every machine, the best one included?" },
+      ],
+      hints: hints("Which question comes first: explore or not?", "Toss first. If it says explore, pick any machine, and be done.", "A coin toss: if rng.random() < 0.5: return \"heads\". Then return \"tails\".", "if rng.random() < explore: return rng.integers(len(q)). After that: return np.argmax(q)"),
+    }],
+    clue: ["c14-explore", "Some exploring keeps an agent from settling for second best."],
+  }),
+  lesson({
+    id: "c14-3", title: "How can a late reward teach an early step?", minutes: 25, nmaSource: ["W3D4_T3"], needsLessons: ["C4", "G2"],
+    question: "How can a late reward teach an early step?",
+    scene: "Your agent wanders through a maze. After 49 steps, it bumps into the juice. \"Wonderful!\" says your assistant. \"Now praise it for all 49 steps.\" You look at its path. It ran into a wall six times, and went round in a circle twice.",
+    predict: {
+      prompt: "After its first run, what does the agent know about the way from the start?",
+      options: [
+        no("The whole way. It has walked it once.", "one-run-whole-way", "Which of the 49 steps were good ones?"),
+        yes("Nearly nothing. Only the last step before the juice was rewarded.", "How could the step before that one find out?"),
+        no("That the start is a bad place, because there was no juice.", "no-reward-is-bad", "Does a square without juice have to be a bad square?"),
+      ],
+      hints: hints("On which step did it get any reward?", "Only on the last one. All others gave nothing.", "In a treasure hunt, the last note is worth a lot, because the treasure lies next to it.", "This is a guess, so any answer lets you continue. In the lab, you will watch the promise spread."),
+    },
+    lab: {
+      lab: "value-maze", goal: ["solved", 3],
+      task: "Each square can promise juice: the darker, the more. After every step, the agent sets the promise of its square a bit closer to that of the next one. Send it through the maze, and watch the dark squares.",
+      hints: hints("Which square gets a promise first?", "The one beside the juice. Then the one beside that.", "A rumour starts at the source, and passes from neighbour to neighbour.", "First: 1 run. Second: 40 runs. Third: 40 runs, and × 0.5."),
+    },
+    confront: { finding: "After one run, a single square promised something. After 40 runs, the promise had reached the start, and the walk took about 10 steps instead of 49.", ask: "Nobody ever rewarded the first step. So how did it become a good one?" },
+    explain: {
+      ask: "How does the promise get from the juice back to the start? What does the worth of a later step do?",
+      keyIdeas: ["Each square learns from the best promise of the next one", "So the promise moves back by about one square at a time", "Each step back makes it a bit smaller", "If a later step is worth little, the start hardly hears of the juice"],
+      sample: "The square next to the juice learns first. On the next run, the square before that one sees a promising neighbour, and learns from it. So it goes back step by step, and shrinks a little each time. If it shrinks by half at each step, nothing is left at the start.",
+    },
+    name: {
+      term: "Q-learning",
+      meaning: "Learning what each step is worth, from the best value that you can reach next. It is like house prices: a street near a good street gains value. But prices also rise by rumour.",
+      equation: {
+        spoken: "Move the old value towards the reward plus the best next value.",
+        numbers: "0 + 0.5 × (0 + 0.9 × 1 − 0) = 0.45",
+        parts: [{ show: "Q", low: "new", means: "The new value of this step." }, "=", { show: "Q", means: "The old value." }, "+", { show: "α", means: "The learning rate." }, "× (", { show: "r", means: "The reward. Mostly 0." }, "+", { show: "γ", means: "The [[discount factor]]: what a step later is worth.", lab: "Worth of a step later" }, "×", { show: "best", means: "The highest value there.", lab: "Runs through the maze" }, "−", { show: "Q", means: "The old value." }, ")"],
+        code: "Q[s, a] += rate * (r + gamma * Q[s2].max() - Q[s, a])",
+      },
+    },
+    transfer: {
+      prompt: "A chess program loses a game of 60 moves. What should it learn about move 20?",
+      options: [
+        no("That it was bad. The game was lost.", "blame-all-steps", "What if the mistake came at move 55?"),
+        yes("It should ask how good the position after move 20 looked, given all other games.", "How does that position get its value?"),
+        no("Nothing. Only the last move counts.", "only-last-step", "How did the start of the maze get its promise?"),
+      ],
+      hints: hints("Did all steps cause the result to the same degree?", "No. Each step is judged by the place it led to.", "In the maze, the start was judged by the square after it, and not by the end of one run.", "A move is worth as much as the position it leads to."),
+    },
+    code: [{
+      level: "fill", packages: ["numpy"],
+      task: "The agent lives in a corridor with 6 squares. Juice waits in the last one. It can go left (0) or right (1). Q has a row for each square, and a column for each step. Fill in the Q-learning line: the reward, plus gamma times the best value of the next square, minus the old value.",
+      starter: "import numpy as np\nrng = np.random.default_rng(3)\nQ = np.zeros((6, 2))\nrate, gamma = 0.5, 0.9\n\nfor run in range(200):\n    here = 0\n    while here != 5:\n        go = rng.integers(2)\n        after = max(0, here - 1) if go == 0 else here + 1\n        reward = 1 if after == 5 else 0\n        surprise = ___\n        Q[here, go] += rate * surprise\n        here = after\nprint(np.round(Q, 2))\n",
+      solution: "import numpy as np\nrng = np.random.default_rng(3)\nQ = np.zeros((6, 2))\nrate, gamma = 0.5, 0.9\n\nfor run in range(200):\n    here = 0\n    while here != 5:\n        go = rng.integers(2)\n        after = max(0, here - 1) if go == 0 else here + 1\n        reward = 1 if after == 5 else 0\n        surprise = reward + gamma * np.max(Q[after]) - Q[here, go]\n        Q[here, go] += rate * surprise\n        here = after\nprint(np.round(Q, 2))\n",
+      notes: { "go = rng.integers(2)": "The agent walks at random here. It still learns the best way, because it asks for the best next value.", "after = max(0, here - 1) if go == 0 else here + 1": "Left stops at the wall. Right moves on by one square." },
+      tests: [
+        { name: "Going right is better in every square", code: "import numpy as np\nassert np.all(Q[:5, 1] > Q[:5, 0])", ask: "Does the surprise use the best value of the square that comes after?" },
+        { name: "The value shrinks by 0.9 for each square further away", code: "import numpy as np\nassert np.allclose(Q[:5, 1], 0.9 ** np.arange(4, -1, -1), atol=0.02)", ask: "Did you multiply the best next value by gamma?" },
+      ],
+      hints: hints("What are the three parts of the surprise?", "The reward, what the next square promises, and what you thought before.", "In investigation 1, it was reward + V[t + 1] - V[t].", "The gap is reward + gamma * np.max(Q[after]) - Q[here, go]"),
+    }],
+    clue: ["c14-back", "Value can pass back from one step to the one before it."],
+  }),
+  lesson({
+    id: "c14-4", title: "Is it worth imagining?", minutes: 20, nmaSource: ["W3D4_T4"], needsLessons: ["C3"],
+    question: "Is it worth imagining?",
+    scene: "The mouse has found its way through the maze, and now it naps. You go on recording. The cells that fired along the path fire again, in the same order, many times faster. \"It is walking in its sleep,\" says your assistant. The mouse hasn't moved a paw. What could that be good for?",
+    predict: {
+      prompt: "An agent may go over its old steps in its head, again and again. No new steps are added. Can it learn from that?",
+      options: [
+        no("No. There is no new information in old steps.", "replay-adds-nothing", "Had it learned everything from them the first time?"),
+        yes("Yes. An old step can teach more, once its neighbour has learned something.", "How many times would you repeat it?"),
+        no("Yes, and the more the better, without limit.", "replay-is-free", "What does an hour of thinking cost?"),
+      ],
+      hints: hints("In the maze, what did the first step learn on the first run?", "Nothing, because its neighbour didn't promise anything yet. Later it would have.", "Read the first chapter again after the last one, and it tells you more.", "This is a guess, so any answer lets you continue. In the lab, you will let an agent replay."),
+    },
+    lab: {
+      lab: "steps-in-its-head", goal: ["solved", 3],
+      task: "Twenty agents look for juice, and there is a long wall in between. They remember every step they made. After each real step, they may replay some old ones in their head. The line shows how many real steps each run takes.",
+      hints: hints("What changes in the chart when they replay?", "The line drops much earlier.", "After one real tennis lesson, you can go over the strokes in your mind.", "First: 5 steps. Second: no replay, and the wall opens. Third: 5 steps again."),
+    },
+    confront: { finding: "Without replay, run 5 took more than 200 steps. With five replayed steps for each real one, it took 14. And only the agents with replay learned to use the shortcut.", ask: "The replay added no new experience. So what did it add?" },
+    explain: {
+      ask: "What does replay do for an agent, and what are its limits?",
+      keyIdeas: ["It spreads what one real step has taught to all the others", "So fewer real steps are needed", "It costs computing time", "It is only as good as the memory of the world, which may be out of date"],
+      sample: "One real step teaches one square. In its head, the agent can carry that news to all squares before it. That saves many real walks. But thinking takes time. And if the world has changed and it doesn't know, it will practise the old way.",
+    },
+    name: {
+      term: "Model-based learning",
+      meaning: "Learning with a model of the world in your head. Mixing real steps with replayed ones is called [[Dyna-Q]]. It is like going over a route on a map in the evening. But a map also shows streets where you have never been, and this memory doesn't. Rats and mice do replay paths at rest. Whether it serves this kind of learning is still being studied.",
+    },
+    transfer: {
+      prompt: "A robot has to learn to walk. Every fall costs a repair. What would you do?",
+      options: [
+        no("Let it walk day and night. Only real steps count.", "replay-adds-nothing", "How many repairs can you pay for?"),
+        yes("Let it practise in a simulation, and check with real steps now and then.", "What if the simulated floor is less slippery than the real one?"),
+        no("Only use the simulation. It never has to walk for real.", "model-is-world", "Where does the simulation get its floor from?"),
+      ],
+      hints: hints("What is expensive here, and what is cheap?", "Falling is expensive. Computing is cheap.", "Pilots train in a simulator, and then they fly for real.", "Both: many cheap steps in the head, and a few real ones to keep the model honest."),
+    },
+    code: [{
+      level: "fill", packages: ["numpy"],
+      task: "The same corridor. The agent has walked it only once, and wrote down every step as (here, go, reward, after). Now it replays 500 of them, picked at random. Fill in the line that picks one memory: memory[k], with k = rng.integers(len(memory)).",
+      starter: "import numpy as np\nrng = np.random.default_rng(4)\nmemory = [(0, 1, 0, 1), (1, 1, 0, 2), (2, 0, 0, 1), (2, 1, 0, 3), (3, 1, 0, 4), (4, 1, 1, 5)]\nQ = np.zeros((6, 2))\n\nfor dream in range(500):\n    here, go, reward, after = ___\n    Q[here, go] += 0.5 * (reward + 0.9 * np.max(Q[after]) - Q[here, go])\nprint(np.round(Q, 2))\n",
+      solution: "import numpy as np\nrng = np.random.default_rng(4)\nmemory = [(0, 1, 0, 1), (1, 1, 0, 2), (2, 0, 0, 1), (2, 1, 0, 3), (3, 1, 0, 4), (4, 1, 1, 5)]\nQ = np.zeros((6, 2))\n\nfor dream in range(500):\n    here, go, reward, after = memory[rng.integers(len(memory))]\n    Q[here, go] += 0.5 * (reward + 0.9 * np.max(Q[after]) - Q[here, go])\nprint(np.round(Q, 2))\n",
+      notes: { "here, go, reward, after = ___": "One memory has four parts. This line gives each part its own name." },
+      tests: [
+        { name: "One real walk was enough to teach the whole corridor", code: "import numpy as np\nassert np.allclose(Q[:5, 1], 0.9 ** np.arange(4, -1, -1), atol=0.02)", ask: "Can every memory be picked, the last one included?" },
+        { name: "What it never did, it knows nothing about", code: "assert Q[0, 0] == 0 and Q[3, 0] == 0", ask: "Did you pick from the memory, and not make up new steps?" },
+      ],
+      hints: hints("How do you pick one thing from a list at random?", "Take a random place in the list, and look up what is there.", "A random word: words[rng.integers(len(words))].", "The gap is memory[rng.integers(len(memory))]"),
+    }],
+    clue: ["c14-replay", "With a model of the world, an agent can learn from replay."],
+  }),
+];
+
+export const c14 = {
+  number: 14,
+  lessons,
+  board: {
+    track: "14",
+    title: "How does the mouse learn what pays?",
+    intro: "The mouse knew nothing about wheels when it came here. Now it turns one like an expert, for a drop of water. Four gaps are left in your account. The assistant's suggestions are in the pile too, and they are mistaken.",
+    decoys: [
+      { id: "x14-juice", text: "The juice itself teaches, and its size is the lesson." },
+      { id: "x14-stick", text: "The best agent never tries anything else." },
+      { id: "x14-fast", text: "The faster an agent learns, the better." },
+    ],
+    blanks: [
+      { id: "b1", prompt: "The juice has stayed the same. What drives the learning?", answer: "c14-gap", ask: "Which card compares two things?" },
+      { id: "b2", prompt: "How does the mouse find out that another way pays more?", answer: "c14-explore", ask: "Which card is about trying?" },
+      { id: "b3", prompt: "The water comes at the end. How does the first turn of the wheel learn of it?", answer: "c14-back", ask: "Which card talks about neighbouring steps?" },
+      { id: "b4", prompt: "What could be the use of a nap after training?", answer: "c14-replay", ask: "Which card needs no new steps?" },
+    ],
+    solved: "The mouse turns the wheel, gets its water, and shows no surprise at all. You do: with a few lines of arithmetic, an agent learned the same task. Whether the mouse uses those lines is another question. For that, you would have to interfere.",
+  },
+  report: project({
+    id: "c14-report", title: "You against a learning agent", minutes: 25, nmaSource: [], figure: "c14",
+    question: "How do you learn which side pays?",
+    beats: [
+      { kind: "scene", text: "Two sides, and one of them pays more often. Somewhere along the way, they swap. You will play thirty rounds yourself. Then you compare yourself with a learning agent that plays the same task. The figure on your page shows how 400 such agents deal with a swap." },
+      { kind: "lab", lab: "juice-left-right", task: "Choose left or right, thirty times. A dark dot is a round that paid. Try to get as much juice as you can, and note down your result for the next step.", goal: { metric: "rounds", op: ">=", value: 30 }, hints: hints("Which side has more dark dots lately?", "Look at the last few rounds, more than at the first ones.", "If your usual bus fails you three times in a row, you may want to look at the timetable.", "Stay with the side that pays, try the other one now and then, and switch if it dries up. Any thirty choices will do.") },
+      { kind: "explain", ask: "How much juice did you get, how did the agent do, and what happened at the swap?", keyIdeas: ["My number of drops, beside the agent's average", "How long I took to notice the swap", "Thirty rounds are few, so luck plays a part"], sample: "I got 18 drops, and the agent gets about 16 on average. I found the better side after a few rounds. After the swap, I needed about four rounds to notice. But one lucky round is worth a drop, so I may not be better than the agent." },
+      { kind: "explain", ask: "Look at the figure. When is a high learning rate an advantage, and does the agent describe how you played?", keyIdeas: ["A high rate notices a swap sooner", "In a steady world, it is fooled more easily by noise", "I may have used another strategy, such as counting", "Similar juice isn't proof of the same method"], sample: "After the swap, the agents with the higher rate recover fast, and the others are still on the old side at the end. In a world that never changes, slow learning would be fine. I think I switched after three misses in a row. The agent doesn't count misses, so we may differ, even with equal juice." },
+      { kind: "clue", clueId: "c14-page", text: "I have learned a task beside an agent, and I know what our comparison can't show." },
+    ],
+  }),
+  misconceptions: {
+    "reward-is-signal": { belief: "The reward itself teaches.", tempting: "No reward, no learning.", counterexample: "The same juice taught a lot on day one, and nothing once it was expected." },
+    "cell-is-tired": { belief: "The cell stops at the juice because it is worn out.", tempting: "It has fired so often.", counterexample: "It still bursts, only earlier, at the light." },
+    "one-surprise-all": { belief: "After one surprise, expect the new thing every time.", tempting: "It is the latest news.", counterexample: "With a learning rate of 1, one unlucky play made agents leave the best machine." },
+    "never-explore": { belief: "The best agent never explores.", tempting: "A random try can cost you something.", counterexample: "Agents without exploring earned 2 drops for each play. Curious ones earned 2.55." },
+    "greedy-is-random": { belief: "Sticking with the best so far is no better than picking at random.", tempting: "Both can miss the best machine.", counterexample: "One uses what it knows, and the other doesn't. They fail for different reasons." },
+    "always-explore": { belief: "The more you explore, the better.", tempting: "You find out more.", counterexample: "Agents that only explored knew the best machine, and hardly used it." },
+    "one-run-whole-way": { belief: "One successful run teaches the whole way.", tempting: "It did arrive.", counterexample: "After one run, a single square promised anything." },
+    "no-reward-is-bad": { belief: "A place without a reward is a bad place.", tempting: "Nothing good happened there.", counterexample: "The start never had juice. After 40 runs, it promised 0.43." },
+    "blame-all-steps": { belief: "If it ends badly, every step was bad.", tempting: "They all led there.", counterexample: "In the maze, each step was judged by the square it led to." },
+    "only-last-step": { belief: "Only the last step before the result matters.", tempting: "It is the one that was rewarded.", counterexample: "Without the promise at earlier squares, the agent would never find the last one again." },
+    "replay-adds-nothing": { belief: "Going over old steps teaches nothing.", tempting: "They contain nothing new.", counterexample: "With replay, run 5 took 14 steps instead of more than 200." },
+    "replay-is-free": { belief: "The more replay, the better, without limit.", tempting: "It costs no real steps.", counterexample: "Twenty replayed steps cost four times as much computing as five, and helped little more." },
+    "model-is-world": { belief: "With a good model, you never need the real world.", tempting: "Real steps are expensive.", counterexample: "When the wall opened, only a real visit could tell the agent." },
+  },
+  words: {
+    "prediction error": "What you got, minus what you expected.",
+    "temporal difference learning": "Learning at every moment from the gap between what you expected and what the next moment brings.",
+    dopamine: "A chemical that some cells deep in the brain release. Many of those cells react to surprises about rewards.",
+    exploration: "Trying something new, to find out what it is worth.",
+    exploitation: "Using what you know already.",
+    "epsilon-greedy": "A rule for choosing: with a small chance ε pick at random, and otherwise take the best so far.",
+    "Q-learning": "Learning a value for each step in each place, from the best value that can be reached next.",
+    "discount factor": "How much a reward is still worth if it comes one step later.",
+    "model-based learning": "Learning with the help of a model of the world.",
+    "Dyna-Q": "Q-learning that mixes real steps with steps replayed from memory.",
+    agent: "Something that makes choices and learns from what comes back.",
+    reward: "Something good that follows a choice, such as a drop of juice.",
+    δ: "A prediction error, or surprise.",
+    α: "A learning rate: which part of a surprise is learned.",
+    γ: "A discount factor: what a step later is worth.",
+    q: "The estimated worth of one choice.",
+    Q: "The worth of one step, taken in one place.",
+    best: "The highest value that can be reached from the next place.",
+  },
+};

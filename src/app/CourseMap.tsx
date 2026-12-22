@@ -1,12 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { acts, cases, nmaOrder, tracks, tutorial } from "../engine/course";
-import { findCase, isDone, lessonHref, nextUp, openTrack, passed, qualifyingCase, type Lesson } from "../engine/lessons";
+import { acts, nmaOrder, tracks, tutorial } from "../engine/course";
+import { finale, findCase, isDone, lessonHref, nextUp, openTrack, passed, qualifyingCase, type Lesson } from "../engine/lessons";
 import type { Case, Track } from "../engine/map-schema";
 import { isDue } from "../engine/second-look";
 import { useProgress } from "../progress/store";
 import { TwoPictures } from "./TwoPictures";
-
-const openRows = cases.filter((c) => findCase(c.number)).length;
 
 function Sources({ ids, label }: { ids: string[]; label: string }) {
   if (!ids.length) return null;
@@ -158,13 +156,18 @@ function QualifyingCase() {
 }
 
 function Finale() {
+  const { progress } = useProgress();
   return (
     <Section title="Finale" intro="Finish with a certificate and your own Case Report.">
-      <Row tab="?" title="Left or right?" note="Your final project" open={false}>
+      <Row tab="?" title={finale.title} note="Your final project" open status={isDone(finale, progress) ? "Complete" : undefined}>
         <p>
           You use what you built to predict the mouse’s choices from its brain activity. Then you test your
           answer, try to break it, and say what it does not show.
         </p>
+        <div className="button-row">
+          <a className="action" href={lessonHref(finale)}>Open the finale</a>
+          <a className="action" href="#/report">Your Case Report</a>
+        </div>
       </Row>
     </Section>
   );
@@ -249,7 +252,7 @@ export function CourseMap() {
               Welcome back. <a href="#/second-look">Take a second look</a>: three quick questions from earlier lessons. You can skip it.
             </p>
           )}
-          <p>{openRows < cases.length ? `The Prep Course is open${openRows ? `, and so are ${openRows} of the ${cases.length} cases` : ""}. The rest is still being built, and this map shows the whole route.` : "Everything on this map is open. Going in order is the easiest way."}</p>
+          <p>Everything on this map is open. Going in order is the easiest way.</p>
         </div>
         <TwoPictures />
       </div>

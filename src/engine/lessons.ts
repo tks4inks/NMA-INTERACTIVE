@@ -1,4 +1,5 @@
 import { caseContents } from "../../content/cases";
+import { finale as finaleContent } from "../../content/finale";
 import { qualifying } from "../../content/prep/qualifying";
 import { LOCKED_DOOR } from "../../content/settings";
 import { board as boardA } from "../../content/prep/a/board";
@@ -45,9 +46,11 @@ export const openCases = caseContents.map((c) => ({
   report: project(c.report) as Lesson,
   cold: (c.cold ?? []).map(investigation) as Lesson[],
 }));
+/** The last project: the learner answers the question they wrote in Case 3. */
+export const finale: Lesson = project(finaleContent);
 export type OpenCase = (typeof openCases)[number];
 export const findCase = (n: number | string) => openCases.find((c) => String(c.number) === String(n));
-export const lessons: Lesson[] = [...prep, qualifyingCase, ...openCases.flatMap((c) => [...c.investigations, c.report, ...c.cold])];
+export const lessons: Lesson[] = [...prep, qualifyingCase, ...openCases.flatMap((c) => [...c.investigations, c.report, ...c.cold]), finale];
 export const findLesson = (code: string) => lessons.find((l) => l.code.toUpperCase() === code.toUpperCase());
 
 export type Timing = { seconds: number; lines: { text: string; start: number; end: number }[] };
@@ -160,6 +163,7 @@ export function nextUp(p: Progress): (Step & { started: boolean }) | undefined {
     ...tracks.map((t) => () => nextInTrack(t.letter, p)),
     () => (isDone(qualifyingCase, p) ? undefined : { href: lessonHref(qualifyingCase), label: "The Qualifying Case" }),
     ...openCases.map((c) => () => nextInCase(c, p)),
+    () => (isDone(finale, p) ? undefined : { href: lessonHref(finale), label: "The finale" }),
   ];
   for (const step of steps) {
     const next = step();

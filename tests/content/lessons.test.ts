@@ -18,14 +18,28 @@ import { missions } from "../../src/labs/choose-a-tool/sim";
 import { plan } from "../../src/labs/plan-the-day/sim";
 import { questions } from "../../src/labs/zoom-levels/sim";
 import { visualIds } from "../../src/lesson/Beats";
+import * as errorClinic from "../../src/labs/error-clinic/sim";
+import * as pickFromList from "../../src/labs/pick-from-list/sim";
+import * as whichBranch from "../../src/labs/which-branch/sim";
+import * as barCount from "../../src/labs/bar-count/sim";
+import * as stepTheVoltage from "../../src/labs/step-the-voltage/sim";
+import * as cutASlice from "../../src/labs/cut-a-slice/sim";
+import * as rowsAndColumns from "../../src/labs/rows-and-columns/sim";
+import * as noisyRaster from "../../src/labs/noisy-raster/sim";
+import * as restPeriod from "../../src/labs/rest-period/sim";
+import * as bugHunt from "../../src/labs/bug-hunt/sim";
+import * as blueprint from "../../src/labs/blueprint/sim";
+import { programs } from "../../src/labs/tracer/programs";
 
 const open = tracks.filter((t) => t.status === "open").map((t) => openTrack(t.letter)!);
 const generators = open.flatMap((t) => t.practice);
 
+/** Python is read by the learner's computer, so the language rules don't apply to it. */
+const PYTHON = new Set(["code", "starter", "solution", "line", "fixed", "message"]);
 /** Every string inside some content. */
 function strings(value: unknown): string[] {
   if (typeof value === "string") return [value];
-  if (value && typeof value === "object") return Object.values(value).flatMap(strings);
+  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => (PYTHON.has(k) && typeof v === "string" ? [] : strings(v)));
   return [];
 }
 const plainWords = (s: string) => s.replace(/\[\[|\]\]/g, "");
@@ -33,7 +47,8 @@ const wordCount = (s: string) => s.split(/\s+/).filter((w) => /\w/.test(w)).leng
 const sentences = (s: string) => plainWords(s).split(/(?<=[.?!]["”]?)\s+(?=["“]?[A-Z0-9])/).filter((x) => /\s/.test(x.trim()));
 
 const samples = generators.flatMap((g) => Array.from({ length: 40 }, (_, i) => g.make(seeded(i))));
-const taught = [lessons, introContent, open.map((t) => t.board), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
+const newLabs = [errorClinic.faults, bugHunt.hunts, programs, ...[pickFromList, whichBranch, barCount, stepTheVoltage, cutASlice, rowsAndColumns, noisyRaster, restPeriod, blueprint].map((l) => l.requests)];
+const taught = [newLabs, lessons, introContent, open.map((t) => t.board), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
 const allText = [...new Set(taught.flatMap(strings))];
 
 describe("lessons", () => {
@@ -63,7 +78,7 @@ describe("lessons", () => {
           for (const o of b.options) if (o.misconception) expect(misconceptions, o.misconception).toHaveProperty(o.misconception);
       }
     for (const text of allText)
-      for (const [, word] of text.matchAll(/\[\[(.+?)\]\]/g)) expect(define(word!), word).toBeDefined();
+      for (const [, word] of text.matchAll(/\[\[([^[\],]+)\]\]/g)) expect(define(word!), word).toBeDefined();
   });
 
   test("clue ids are unique, and no misconception is unused", () => {
@@ -110,7 +125,7 @@ function checkExercise(e: Exercise, where: string) {
     expect(new Set(options.map((o) => o.text)).size, where).toBe(options.length);
     expect(options.length, where).toBeGreaterThan(1);
     for (const o of options) expect(o.ask, where).toMatch(/\?$/);
-  } else {
+  } else if (e.answer.kind === "number") {
     const { answer } = e;
     expect(Number.isFinite(answer.value) && Math.abs(answer.value) < 1000, where).toBe(true);
     expect(Number.isInteger(answer.value), `${where}: ${answer.value}`).toBe(true);
@@ -144,13 +159,14 @@ describe("practice", () => {
         }
   });
 
-  test("a Checkpoint has 10 to 15 tasks and covers every skill twice", () => {
+  test("a Checkpoint has 10 to 15 tasks and covers every skill, twice in a short track", () => {
     for (const t of open)
       for (let seed = 0; seed < 60; seed++) {
         const set = checkpointSet(t.practice, seed);
         expect(set.length).toBeGreaterThanOrEqual(10);
         expect(set.length).toBeLessThanOrEqual(15);
-        for (const l of t.lessons) expect(set.filter((e) => e.skill === l.id)).toHaveLength(2);
+        for (const l of t.lessons) expect(set.filter((e) => e.skill === l.id)).toHaveLength(t.lessons.length > 7 ? 1 : 2);
+        expect(set.filter((e) => e.answer.kind === "code").length).toBeLessThanOrEqual(8);
       }
   });
 
@@ -162,6 +178,14 @@ describe("practice", () => {
     expect(mark([0, 5, 9])).toBe(false); // 11 of 14
     expect(mark([0, 1])).toBe(false); // 12 of 14, but one skill has none
     expect(markCheckpoint([]).passed).toBe(false);
+  });
+
+  test("a second chance can prove a missed skill, but never lifts the 80%", () => {
+    const sat = (wrong: number) => Array.from({ length: 14 }, (_, i) => ({ skill: `S${i}`, right: i >= wrong }));
+    expect(markCheckpoint(sat(2))).toMatchObject({ passed: false, enough: true, missing: ["S0", "S1"] });
+    const again = [{ skill: "S0", right: true, again: true }, { skill: "S1", right: true, again: true }];
+    expect(markCheckpoint([...sat(2), ...again])).toMatchObject({ passed: true, right: 12, total: 14 });
+    expect(markCheckpoint([...sat(3), ...again]).enough).toBe(false);
   });
 });
 
@@ -179,7 +203,7 @@ describe("language", () => {
   test("shows at most 120 words before the learner does something", () => {
     for (const lesson of lessons)
       for (const b of lesson.beats) {
-        const shown = b.kind === "explain" ? [b.ask] : b.kind === "predict" || b.kind === "transfer" ? [b.prompt, ...b.options.map((o) => o.text)] : strings({ ...b, hints: undefined });
+        const shown = b.kind === "explain" ? [b.ask] : b.kind === "predict" || b.kind === "transfer" ? [b.prompt, ...b.options.map((o) => o.text)] : b.kind === "code" ? [b.task] : strings({ ...b, hints: undefined }); // notes on code show one at a time, when a line is tapped
         expect(wordCount(shown.join(" ")), `${lesson.code}/${b.id}`).toBeLessThanOrEqual(120);
       }
   });

@@ -1,8 +1,9 @@
 import type { IntroInput } from "../src/engine/schema";
+import { introsC } from "./intros/c.ts";
 
 /**
  * The cartoon shown before each lesson: under a minute, always four scenes in this order.
- * After changing any words, run tools/intros/record.py to record the voices again.
+ * Later tracks have their own files in the intros folder. After changing any words, run tools/intros/record.py to record the voices again.
  */
 export const intros: IntroInput[] = [
   {
@@ -512,4 +513,5 @@ export const intros: IntroInput[] = [
       },
     ],
   },
+  ...introsC,
 ];

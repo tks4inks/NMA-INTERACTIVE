@@ -3,7 +3,7 @@ import { define } from "../../content/glossary";
 
 /** Shows text whose [[marked words]] open their glossary entry. */
 export function Rich({ text }: { text: string }) {
-  return text.split(/\[\[(.+?)\]\]/).map((part, i) => (i % 2 ? <Term key={i} word={part} /> : <Fragment key={i}>{part}</Fragment>));
+  return text.split(/\[\[([^[\],]+)\]\]/).map((part, i) => (i % 2 ? <Term key={i} word={part} /> : <Fragment key={i}>{part}</Fragment>));
 }
 
 function Term({ word }: { word: string }) {

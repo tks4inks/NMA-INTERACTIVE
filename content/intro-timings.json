@@ -573,5 +573,565 @@
         "end": 41.7
       }
     ]
+  },
+  "C1": {
+    "seconds": 41.71,
+    "lines": [
+      {
+        "text": "You type your first line of code, and red words fill the screen. What happened?",
+        "start": 0.0,
+        "end": 5.66
+      },
+      {
+        "text": "You broke it! Close the lid!",
+        "start": 6.01,
+        "end": 8.83
+      },
+      {
+        "text": "A program is a list of written instructions. The computer reads it from top to bottom.",
+        "start": 9.63,
+        "end": 16.37
+      },
+      {
+        "text": "It does exactly what each line says, letter by letter. It never guesses what you meant.",
+        "start": 16.72,
+        "end": 23.01
+      },
+      {
+        "text": "So when one mark is missing, it stops, and tells you where.",
+        "start": 23.36,
+        "end": 27.57
+      },
+      {
+        "text": "In this lesson, you will read four real error messages, and point to the fault in each line.",
+        "start": 28.37,
+        "end": 34.66
+      },
+      {
+        "text": "By the end, you can run a program, change it, and read an error without fear.",
+        "start": 35.46,
+        "end": 40.91
+      }
+    ]
+  },
+  "C2": {
+    "seconds": 43.49,
+    "lines": [
+      {
+        "text": "A program stores a voltage, and makes a copy. Then the voltage changes. What happens to the copy?",
+        "start": 0.0,
+        "end": 7.52
+      },
+      {
+        "text": "They are tied together, so both change!",
+        "start": 7.87,
+        "end": 10.75
+      },
+      {
+        "text": "A program remembers things by giving them a name. Think of a box with a label.",
+        "start": 11.55,
+        "end": 17.48
+      },
+      {
+        "text": "The equals sign means, store this. The right side is worked out first, and the result goes in the box.",
+        "start": 17.83,
+        "end": 24.85
+      },
+      {
+        "text": "Store something new, and the old value is gone.",
+        "start": 25.2,
+        "end": 28.71
+      },
+      {
+        "text": "In this lesson, you will run a program one line at a time, and say what each box will hold.",
+        "start": 29.51,
+        "end": 36.04
+      },
+      {
+        "text": "By the end, you can store values, calculate with them, and print a tidy result.",
+        "start": 36.84,
+        "end": 42.69
+      }
+    ]
+  },
+  "C3": {
+    "seconds": 41.25,
+    "lines": [
+      {
+        "text": "A neuron fired five times, and you have the list. You ask Python for item number one.",
+        "start": 0.0,
+        "end": 6.11
+      },
+      {
+        "text": "Number one must be the first spike. Easy!",
+        "start": 6.46,
+        "end": 9.84
+      },
+      {
+        "text": "A list keeps many values in order, under one name.",
+        "start": 10.64,
+        "end": 14.59
+      },
+      {
+        "text": "To pick one out, you say how many steps to walk from the start. That number is called the index.",
+        "start": 14.94,
+        "end": 21.69
+      },
+      {
+        "text": "You are already standing at the first item. So how many steps is that?",
+        "start": 22.04,
+        "end": 27.04
+      },
+      {
+        "text": "In this lesson, you will slide along a list of spike times, and pick out the ones the team needs.",
+        "start": 27.84,
+        "end": 34.33
+      },
+      {
+        "text": "By the end, you can store spike times in a list, and pick out any one of them.",
+        "start": 35.13,
+        "end": 40.45
+      }
+    ]
+  },
+  "C4": {
+    "seconds": 36.93,
+    "lines": [
+      {
+        "text": "Three numbers are easy to add up. Tomorrow there will be a thousand.",
+        "start": 0.0,
+        "end": 5.15
+      },
+      {
+        "text": "I will need a longer line. And more coffee.",
+        "start": 5.5,
+        "end": 8.77
+      },
+      {
+        "text": "Computers are happy to repeat themselves. A loop runs the same lines again and again.",
+        "start": 9.57,
+        "end": 16.22
+      },
+      {
+        "text": "Each time round, it takes the next item from the list.",
+        "start": 16.57,
+        "end": 20.42
+      },
+      {
+        "text": "A box outside the loop can collect the results as they come.",
+        "start": 20.77,
+        "end": 25.19
+      },
+      {
+        "text": "In this lesson, you will step through a loop, and say what happens on each turn.",
+        "start": 25.99,
+        "end": 31.31
+      },
+      {
+        "text": "By the end, you can write a loop, and trace it by hand.",
+        "start": 32.11,
+        "end": 36.13
+      }
+    ]
+  },
+  "C5": {
+    "seconds": 39.19,
+    "lines": [
+      {
+        "text": "Your neuron needs a rule. Above a certain voltage, it fires. Below it, it stays quiet.",
+        "start": 0.0,
+        "end": 6.83
+      },
+      {
+        "text": "If two rules fit, it will do both!",
+        "start": 7.18,
+        "end": 9.88
+      },
+      {
+        "text": "A program can ask a question with only two answers, true or false.",
+        "start": 10.68,
+        "end": 15.9
+      },
+      {
+        "text": "If the answer is true, it takes one path. If not, it tries the next question.",
+        "start": 16.25,
+        "end": 21.76
+      },
+      {
+        "text": "The exact edge matters most. Is the number itself in, or out?",
+        "start": 22.11,
+        "end": 26.74
+      },
+      {
+        "text": "In this lesson, you will slide a voltage, and watch which line of the program lights up.",
+        "start": 27.54,
+        "end": 33.36
+      },
+      {
+        "text": "By the end, you can write rules that let a program decide.",
+        "start": 34.16,
+        "end": 38.39
+      }
+    ]
+  },
+  "C6": {
+    "seconds": 37.87,
+    "lines": [
+      {
+        "text": "You teach Python a new trick, and give it a name. Then you wait.",
+        "start": 0.0,
+        "end": 4.45
+      },
+      {
+        "text": "It did nothing at all. It must be broken.",
+        "start": 4.8,
+        "end": 7.7
+      },
+      {
+        "text": "A function is a set of steps, wrapped up under one name.",
+        "start": 8.5,
+        "end": 12.92
+      },
+      {
+        "text": "Writing it down is like writing a recipe. Nothing is cooked yet.",
+        "start": 13.27,
+        "end": 18.02
+      },
+      {
+        "text": "When you use it, you hand in the ingredients. It does the steps, and hands back the result.",
+        "start": 18.37,
+        "end": 24.54
+      },
+      {
+        "text": "In this lesson, you will follow a program as it jumps into a function and out again.",
+        "start": 25.34,
+        "end": 31.4
+      },
+      {
+        "text": "By the end, you can write a function, with inputs and an answer.",
+        "start": 32.2,
+        "end": 37.07
+      }
+    ]
+  },
+  "C7": {
+    "seconds": 40.15,
+    "lines": [
+      {
+        "text": "You have twenty-one waits between spikes. Drawn as one wide bar, they look dull.",
+        "start": 0.0,
+        "end": 5.4
+      },
+      {
+        "text": "Nothing interesting here!",
+        "start": 5.75,
+        "end": 7.51
+      },
+      {
+        "text": "A histogram sorts numbers into bars. Each bar counts how many fall inside it.",
+        "start": 8.31,
+        "end": 14.78
+      },
+      {
+        "text": "The width of the bars is your choice. The numbers stay the same, but the picture can change.",
+        "start": 15.13,
+        "end": 21.67
+      },
+      {
+        "text": "And every picture needs names on its axes, or nobody can read it.",
+        "start": 22.02,
+        "end": 26.94
+      },
+      {
+        "text": "In this lesson, you will change the number of bars, and look for a pattern that was hiding.",
+        "start": 27.74,
+        "end": 33.71
+      },
+      {
+        "text": "By the end, you can draw a labelled line and a histogram in Python.",
+        "start": 34.51,
+        "end": 39.35
+      }
+    ]
+  },
+  "C8": {
+    "seconds": 42.34,
+    "lines": [
+      {
+        "text": "Your neuron is heading for a higher voltage. At every step, it closes a tenth of the gap.",
+        "start": 0.0,
+        "end": 6.54
+      },
+      {
+        "text": "A tenth each time. So ten steps, and we are there!",
+        "start": 6.89,
+        "end": 10.91
+      },
+      {
+        "text": "A computer can't watch time flow. It takes small steps, one after another.",
+        "start": 11.71,
+        "end": 17.15
+      },
+      {
+        "text": "At each step, the neuron looks at the gap between where it is and where it is heading.",
+        "start": 17.5,
+        "end": 23.38
+      },
+      {
+        "text": "It moves a small share of that gap. Then it looks again, from the new place.",
+        "start": 23.73,
+        "end": 29.33
+      },
+      {
+        "text": "In this lesson, you will choose the push, take the steps, and watch where the voltage goes.",
+        "start": 30.13,
+        "end": 36.14
+      },
+      {
+        "text": "By the end, you can write the loop that makes a model neuron move.",
+        "start": 36.94,
+        "end": 41.54
+      }
+    ]
+  },
+  "C9": {
+    "seconds": 43.35,
+    "lines": [
+      {
+        "text": "A light was on for three boxes in the middle of a recording. You want only those three.",
+        "start": 0.0,
+        "end": 5.96
+      },
+      {
+        "text": "Start at three, stop at five. What could go wrong?",
+        "start": 6.31,
+        "end": 9.93
+      },
+      {
+        "text": "A slice cuts a stretch out of a list. You give it a place to start, and a place to stop.",
+        "start": 10.73,
+        "end": 17.31
+      },
+      {
+        "text": "An array is a row of numbers built for sums. Change it once, and every number changes together.",
+        "start": 17.66,
+        "end": 24.93
+      },
+      {
+        "text": "So you can cut, multiply and average, without writing a loop.",
+        "start": 25.28,
+        "end": 29.89
+      },
+      {
+        "text": "In this lesson, you will set the start and the stop, and see which boxes you really get.",
+        "start": 30.69,
+        "end": 36.45
+      },
+      {
+        "text": "By the end, you can cut, change and average a whole recording in one line.",
+        "start": 37.25,
+        "end": 42.55
+      }
+    ]
+  },
+  "C10": {
+    "seconds": 44.04,
+    "lines": [
+      {
+        "text": "Three neurons, four tries each. The counts sit in a table, and the team wants an average.",
+        "start": 0.0,
+        "end": 6.65
+      },
+      {
+        "text": "An average is an average. Any direction will do!",
+        "start": 7.0,
+        "end": 10.98
+      },
+      {
+        "text": "A table has two directions. Here, each row is one neuron, and each column is one try.",
+        "start": 11.78,
+        "end": 18.52
+      },
+      {
+        "text": "Go along a row, and you blend the tries of one neuron.",
+        "start": 18.87,
+        "end": 22.83
+      },
+      {
+        "text": "Go down a column, and you blend the neurons in one try. Those are two different questions.",
+        "start": 23.18,
+        "end": 29.72
+      },
+      {
+        "text": "In this lesson, you will pick boxes, rows and columns, to answer three questions.",
+        "start": 30.52,
+        "end": 36.43
+      },
+      {
+        "text": "By the end, you can find one number in a table, and average it in the direction you mean.",
+        "start": 37.23,
+        "end": 43.24
+      }
+    ]
+  },
+  "C11": {
+    "seconds": 44.65,
+    "lines": [
+      {
+        "text": "Real neurons are a little unsteady, so you add chance to your model. Now a colleague wants to see yesterday's exact result.",
+        "start": 0.0,
+        "end": 8.92
+      },
+      {
+        "text": "It was random. It's gone for ever!",
+        "start": 9.27,
+        "end": 11.81
+      },
+      {
+        "text": "A computer makes random numbers by following a rule. The result looks like chance.",
+        "start": 12.61,
+        "end": 18.82
+      },
+      {
+        "text": "The seed says where the rule starts. Think of a page number in a very long book of mixed-up numbers.",
+        "start": 19.17,
+        "end": 26.56
+      },
+      {
+        "text": "Write down the page, and anyone can find it again.",
+        "start": 26.91,
+        "end": 30.78
+      },
+      {
+        "text": "In this lesson, you will add noise to a neuron, and hunt for the seed behind a lost picture.",
+        "start": 31.58,
+        "end": 37.87
+      },
+      {
+        "text": "By the end, you can add chance to a model, find its spikes, and draw them.",
+        "start": 38.67,
+        "end": 43.85
+      }
+    ]
+  },
+  "C12": {
+    "seconds": 45.06,
+    "lines": [
+      {
+        "text": "Push your model neuron hard, and it fires faster than any real one could. Something is missing.",
+        "start": 0.0,
+        "end": 6.89
+      },
+      {
+        "text": "Real neurons are lazy!",
+        "start": 7.24,
+        "end": 9.52
+      },
+      {
+        "text": "After every spike, a real neuron needs a short rest. While it rests, it can't fire again.",
+        "start": 10.32,
+        "end": 16.77
+      },
+      {
+        "text": "That is one more number to remember. And loose numbers are easy to mix up.",
+        "start": 17.12,
+        "end": 23.23
+      },
+      {
+        "text": "So we keep them in a dictionary. Every value has its own label, like a chest of drawers.",
+        "start": 23.58,
+        "end": 30.48
+      },
+      {
+        "text": "In this lesson, you will push a neuron as hard as you can, and see what a forced rest does.",
+        "start": 31.28,
+        "end": 37.71
+      },
+      {
+        "text": "By the end, you can store settings under labels, and give your neuron its rest.",
+        "start": 38.51,
+        "end": 44.26
+      }
+    ]
+  },
+  "C13": {
+    "seconds": 44.15,
+    "lines": [
+      {
+        "text": "This program runs without a complaint. It says the average of twenty and thirty is less than twenty.",
+        "start": 0.0,
+        "end": 7.45
+      },
+      {
+        "text": "No red text, so the code is fine!",
+        "start": 7.8,
+        "end": 10.55
+      },
+      {
+        "text": "A program can be perfectly written, and still do the wrong thing.",
+        "start": 11.35,
+        "end": 15.89
+      },
+      {
+        "text": "Every line changes some stored value. Before the mistake, the values are right. After it, they are wrong.",
+        "start": 16.24,
+        "end": 24.09
+      },
+      {
+        "text": "So look for the first wrong value. The fault is on that line.",
+        "start": 24.44,
+        "end": 29.11
+      },
+      {
+        "text": "In this lesson, you will look inside three programs, line by line, until you find what went wrong.",
+        "start": 29.91,
+        "end": 36.71
+      },
+      {
+        "text": "By the end, you can track down a bug, test your code, and look up how a tool works.",
+        "start": 37.51,
+        "end": 43.35
+      }
+    ]
+  },
+  "C14": {
+    "seconds": 44.28,
+    "lines": [
+      {
+        "text": "One neuron works. Now the team wants a hundred, each with its own voltage.",
+        "start": 0.0,
+        "end": 5.6
+      },
+      {
+        "text": "I will copy the code a hundred times. I should finish by spring!",
+        "start": 5.95,
+        "end": 10.74
+      },
+      {
+        "text": "A class is a blueprint. It says what every neuron holds, and what it can do.",
+        "start": 11.54,
+        "end": 17.44
+      },
+      {
+        "text": "From one blueprint, you can make as many as you like. Each one keeps its own values.",
+        "start": 17.79,
+        "end": 23.78
+      },
+      {
+        "text": "And you don't have to build everything. Scientists share toolboxes full of tested tools.",
+        "start": 24.13,
+        "end": 30.09
+      },
+      {
+        "text": "In this lesson, you will push two neurons made from the same blueprint, and see what they share.",
+        "start": 30.89,
+        "end": 37.24
+      },
+      {
+        "text": "By the end, you can borrow a tested tool, and read and extend a blueprint.",
+        "start": 38.04,
+        "end": 43.48
+      }
+    ]
   }
 }

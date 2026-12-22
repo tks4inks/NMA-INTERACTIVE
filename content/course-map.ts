@@ -109,6 +109,7 @@ export const tracks: TrackInput[] = [
     letter: "C",
     title: "Python from zero",
     startsFrom: "Track B",
+    status: "open",
     lessons: [
       {
         id: "C1",

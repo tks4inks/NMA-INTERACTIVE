@@ -20,6 +20,8 @@ from scipy import stats
 from scipy.optimize import minimize
 from scipy.special import expit
 
+np.set_printoptions(legacy="1.25")  # prints 0.5 and not np.float64(0.5)
+
 # %% [markdown]
 # ## 1. The mathematics
 #

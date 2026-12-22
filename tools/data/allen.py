@@ -70,7 +70,9 @@ def main(folder):
         channels = np.flatnonzero(table["location"][:].astype(str)[lfp["electrodes"][:]] == name)
         t = lfp["timestamps"][:]
         i, j = np.searchsorted(t, [start, stop])
-        x = lfp["data"][i:j, channels[len(channels) // 2]]
+        # Some channels are switched off or serve as the reference, and hold zeros. Take the liveliest of five.
+        tries = [lfp["data"][i:j, c] for c in channels[np.linspace(0, len(channels) - 1, 5).astype(int)]]
+        x = max(tries, key=np.std)
         out[f"{name}_fs"] = 1 / np.median(np.diff(t[i:j]))
         out[name] = np.round(x * 1e6).astype(np.int16)  # microvolts
         mine = [s[(s >= start) & (s < stop)] - start for s, w in zip(trains, area) if w == name]

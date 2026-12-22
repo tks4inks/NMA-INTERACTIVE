@@ -10,6 +10,8 @@ import { c08 } from "./c08";
 import { c09 } from "./c09";
 import { c10 } from "./c10";
 import { c11 } from "./c11";
+import { c12 } from "./c12";
+import { c13 } from "./c13";
 
 type Belief = { belief: string; tempting: string; counterexample: string };
 /** Everything needed to teach one case. `cold` holds its optional extra investigations. */
@@ -24,4 +26,4 @@ export type CaseContent = {
 };
 
 /** The cases that are ready, in order. */
-export const caseContents: CaseContent[] = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11];
+export const caseContents: CaseContent[] = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13];

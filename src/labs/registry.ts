@@ -38,6 +38,8 @@ import { labsC08 } from "./cases/c08";
 import { labsC09 } from "./cases/c09";
 import { labsC10 } from "./cases/c10";
 import { labsC11 } from "./cases/c11";
+import { labsC12 } from "./cases/c12";
+import { labsC13 } from "./cases/c13";
 import { labsC03 } from "./cases/c03";
 import { labsC02 } from "./cases/c02";
 import { tracerFor } from "./tracer/Lab";
@@ -90,4 +92,6 @@ export const labs: Record<string, { Lab: ComponentType<LabProps>; best: Record<s
   ...labsC09,
   ...labsC10,
   ...labsC11,
+  ...labsC12,
+  ...labsC13,
 };

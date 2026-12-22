@@ -172,7 +172,7 @@ export const glossary: Record<string, string> = {
   "P(ring|spike)": "The chance that a spike makes the alarm ring.",
   "P(ring)": "The chance that the alarm rings, for whatever reason.",
   V: "In formulas, a voltage.",
-  E: "In formulas, the resting voltage of a neuron, or the activity of cells that excite others.",
+  E: "In formulas, often a resting voltage, the evidence so far, or the activity of cells that excite others.",
   R: "In formulas, resistance: how strongly a cell's voltage answers a push.",
   I: "In formulas, the input to a cell, or the activity of cells that quiet others.",
   f: "In formulas, often the name of a rule, or function.",

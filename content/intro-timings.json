@@ -2893,5 +2893,85 @@
         "end": 39.06
       }
     ]
+  },
+  "12.1": {
+    "seconds": 39.63,
+    "lines": [
+      {
+        "text": "The fish are on the left or on the right. You see one bite on the left.",
+        "start": 0.0,
+        "end": 4.85
+      },
+      {
+        "text": "So they are on the left. Settled!",
+        "start": 5.2,
+        "end": 8.07
+      },
+      {
+        "text": "You believed something before you saw the bite.",
+        "start": 8.87,
+        "end": 12.22
+      },
+      {
+        "text": "The bite is a hint. How strong it is depends on how often a bite fools you.",
+        "start": 12.57,
+        "end": 18.22
+      },
+      {
+        "text": "Put both together, and you get a new belief. But is that enough for a good choice?",
+        "start": 18.57,
+        "end": 24.02
+      },
+      {
+        "text": "In this case, you will count imagined days, blend two sources, and steer round a satellite.",
+        "start": 24.82,
+        "end": 31.35
+      },
+      {
+        "text": "By the end, you can update a belief by the right amount, and choose well when mistakes have a price.",
+        "start": 32.15,
+        "end": 38.83
+      }
+    ]
+  },
+  "13.1": {
+    "seconds": 37.44,
+    "lines": [
+      {
+        "text": "Something is going on where you can't see it. All you get are trembling readings.",
+        "start": 0.0,
+        "end": 5.25
+      },
+      {
+        "text": "The last reading says it all!",
+        "start": 5.6,
+        "end": 8.04
+      },
+      {
+        "text": "Weak hints add up. But when should you stop collecting them?",
+        "start": 8.84,
+        "end": 13.13
+      },
+      {
+        "text": "What is hidden may also change. So how much of the past still counts?",
+        "start": 13.48,
+        "end": 18.79
+      },
+      {
+        "text": "Predict, measure, correct. How far should you move towards a reading?",
+        "start": 19.14,
+        "end": 24.18
+      },
+      {
+        "text": "In this case, you will wait for evidence, guess a hidden state, and track Astrocat.",
+        "start": 24.98,
+        "end": 30.77
+      },
+      {
+        "text": "By the end, you can follow something hidden, and say when you have seen enough.",
+        "start": 31.57,
+        "end": 36.64
+      }
+    ]
   }
 }

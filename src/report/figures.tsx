@@ -8,6 +8,7 @@ import { recorded, run } from "../labs/cases/c05.sim";
 import { crowd } from "../labs/cases/c06.sim";
 import { recording, smooth } from "../labs/cases/c07.sim";
 import { population } from "../labs/cases/c09.sim";
+import { after, record } from "../labs/cases/c13.sim";
 import { compare, grid, mouse, shuffled, systems } from "../labs/cases/c11.sim";
 import { accuracy, commoner, fitVote, hidden, training } from "../labs/cases/recording";
 import { trace } from "./sims";
@@ -24,6 +25,9 @@ const smoothed = smooth(recording, 60);
 const raised = (values: readonly number[], up: number) => values.map((v, i) => [i * 2, v + up] as const);
 const scoresOf = () => [commoner, ...[fitVote(training, 20), fitVote(training, 200), fitVote(training, 200, { plain: 0.05 })].map((v) => accuracy(v, hidden))].map((s) => 100 * s);
 let scores: number[] | undefined;
+let models: ReturnType<typeof record>[] | undefined;
+/** The share of a bell curve that lies below z. */
+const share = (z: number) => 1 / (1 + Math.exp(-1.7 * z));
 const qualifying = trace(18, 30, 1);
 /** The picture on each page of the Case Report. All of them come from simulated data. */
 export const figures: Record<string, Figure> = {
@@ -128,5 +132,21 @@ export const figures: Record<string, Figure> = {
       const bars = systems.flatMap(({ rows }, i) => [{ from: i + 0.15, to: i + 0.5, high: compare(real, grid(rows)), tone: "main" as const }, { from: i + 0.5, to: i + 0.85, high: compare(real, grid(shuffled(rows))), tone: "faint" as const }]);
       return <Chart summary={systems.map((s, i) => `${s.name}: ${bars[2 * i]!.high.toFixed(2)}, shuffled ${bars[2 * i + 1]!.high.toFixed(2)}`).join(". ")} x={{ label: "Part of the machine", min: 0, max: 3, ticks: [] }} y={{ label: "Match with the mouse", min: -0.5, max: 1, ticks: [-0.5, 0, 0.5, 1] }} bars={bars} labels={["picture", "first", "last"].map((text, i) => ({ at: [i + 0.5, -0.42], text }))} />;
     },
+  },
+  c12: {
+    caption: "A calculation, and no data. How often an ideal mouse turns right, if the right side has paid off on 80% of trials. Solid line: clear pictures. Dashed line: faint ones.",
+    Draw: () => {
+      /** The mouse turns right if its noisy view and its expectation together speak for right. */
+      const turns = (d: number, noise: number) => share((d + (Math.log(4) / 2) * noise ** 2) / noise);
+      return <Chart summary="With clear pictures, the share of right turns climbs steeply around zero. With faint ones, it is above 90% at zero, and falls only for much stronger left pictures." x={{ label: "How much stronger the right picture is", min: -4, max: 4, ticks: [-4, 0, 4] }} y={{ label: "Share of right turns", min: 0, max: 1, ticks: [0, 0.5, 1] }} marks={[{ x: 0 }]}
+        lines={[{ points: curve((d) => turns(d, 0.5), -4, 4) }, { points: curve((d) => turns(d, 2), -4, 4), tone: "other", dashed: true }]} />;
+    },
+  },
+  c13: {
+    caption: "Simulated data. Good decisions against looks. The line is the best possible with a fixed number of looks. The dots are a model that stops once it has enough evidence. Where was your own point?",
+    Draw: () => (
+      <Chart summary="A curve rises from 69% at one look to 98% at sixteen. The dots of the model lie on it or a little above." x={{ label: "Looks", min: 0, max: 16, ticks: [0, 4, 8, 12, 16] }} y={{ label: "Good decisions (%)", min: 40, max: 105, ticks: [50, 75, 100] }} marks={[{ y: 50, label: "guessing" }]}
+        lines={[{ points: Array.from({ length: 16 }, (_, i) => [i + 1, 100 * after(i + 1)] as const) }]} dots={(models ??= [1, 2, 3, 4].map((limit) => record(0.5, limit, 600))).map((r) => ({ at: [r.looks, 100 * r.right], tone: "other" as const }))} />
+    ),
   },
 };

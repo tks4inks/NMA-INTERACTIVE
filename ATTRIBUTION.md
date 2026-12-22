@@ -22,7 +22,12 @@ NMA's own, with their "Tutorial 1:" labels removed.
   action and engagement across the mouse brain. *Nature*, 576, 266-273.
   https://doi.org/10.1038/s41586-019-1787-x
 
-No research data is included yet. Each dataset will have a note beside it with its source, licence and changes.
+No research data is included yet. Labs in Track A use simulated data and say so. Each dataset will have a note beside it with its source, licence and changes.
+
+## Voices
+
+The cartoon intros use computer-made voices from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache
+License 2.0, run with [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT licence. The words are ours.
 
 ## Fonts
 

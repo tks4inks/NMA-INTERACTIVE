@@ -18,6 +18,8 @@ Do one phase per session, open a pull request, and stop. Never merge it yourself
 - `content/`: teaching content as typed data. No teaching text in components, apart from page introductions.
 - `src/engine/`: schemas that enforce the teaching rules, and course logic
 - `src/app/`: pages, layout and theme
+- `content/intros.ts`: words of the cartoon before each lesson. After changing them, run `tools/intros/record.py`.
+- `src/labs/`: one folder per lab, with its simulation in `sim.ts`. Register new labs in `registry.ts`.
 - To open a track or case on the map, set `status: "open"` in `content/course-map.ts`.
 
 ## Writing rules
@@ -33,6 +35,7 @@ Do one phase per session, open a pull request, and stop. Never merge it yourself
 
 ## Working rules
 
+- Every lesson and case opens with a cartoon of under a minute (build prompt, section 3.4).
 - Read the NMA notebook before writing its case.
 - Never weaken a schema rule or a test to make content pass. Fix the content.
 - Label simulated data "Simulated data" on the lab itself.

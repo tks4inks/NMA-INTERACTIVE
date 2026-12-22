@@ -7,6 +7,7 @@ export const tracks: TrackInput[] = [
     letter: "A",
     title: "Meet the brain",
     startsFrom: "nothing",
+    status: "open",
     lessons: [
       {
         id: "A1",

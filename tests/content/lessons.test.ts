@@ -1,0 +1,186 @@
+import { existsSync, statSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import * as boardFile from "../../content/prep/a/board";
+import { define, glossary } from "../../content/glossary";
+import { intros as introContent } from "../../content/intros";
+import { misconceptions } from "../../content/misconceptions";
+import { tracks } from "../../src/engine/course";
+import { allClues, intros, lessons, openTrack } from "../../src/engine/lessons";
+import { checkpointSet, identity, markCheckpoint, practiceSet, replyToNumber, type Exercise } from "../../src/engine/practice";
+import { seeded } from "../../src/engine/random";
+import { drawings } from "../../src/intro/drawings";
+import { labs } from "../../src/labs/registry";
+import { missions } from "../../src/labs/choose-a-tool/sim";
+import { plan } from "../../src/labs/plan-the-day/sim";
+import { questions } from "../../src/labs/zoom-levels/sim";
+import { visualIds } from "../../src/lesson/Beats";
+
+const open = tracks.filter((t) => t.status === "open").map((t) => openTrack(t.letter)!);
+const generators = open.flatMap((t) => t.practice);
+
+/** Every string inside some content. */
+function strings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (value && typeof value === "object") return Object.values(value).flatMap(strings);
+  return [];
+}
+const plainWords = (s: string) => s.replace(/\[\[|\]\]/g, "");
+const wordCount = (s: string) => s.split(/\s+/).filter((w) => /\w/.test(w)).length;
+const sentences = (s: string) => plainWords(s).split(/(?<=[.?!]["”]?)\s+(?=["“]?[A-Z0-9])/).filter((x) => /\s/.test(x.trim()));
+
+const samples = generators.flatMap((g) => Array.from({ length: 40 }, (_, i) => g.make(seeded(i))));
+const taught = [lessons, introContent, boardFile.board, glossary, misconceptions, missions, plan, questions, samples];
+const allText = [...new Set(taught.flatMap(strings))];
+
+describe("lessons", () => {
+  test("every open track teaches every lesson on its map, from the same sources", () => {
+    for (const t of open) {
+      expect(t.investigations.map((l) => l.code)).toEqual(t.lessons.map((l) => l.id));
+      for (const [i, l] of t.investigations.entries()) {
+        expect(l.nmaSource).toEqual(t.lessons[i]!.nmaSource);
+        expect(l.title).toBe(t.lessons[i]!.title);
+      }
+    }
+  });
+
+  test("every reference exists, and every lab goal can be reached", () => {
+    for (const lesson of lessons)
+      for (const b of lesson.beats) {
+        if (b.kind === "lab") {
+          const best = labs[b.lab]?.best[b.goal.metric];
+          expect(best, `${lesson.code} ${b.lab}.${b.goal.metric}`).toBeDefined();
+          expect(b.goal.op === ">=" ? best! >= b.goal.value : best! <= b.goal.value).toBe(true);
+        }
+        if (b.kind === "scene" && b.visual) expect(visualIds).toContain(b.visual);
+        if (b.kind === "name") for (const word of b.term.split(" and ")) expect(define(word), word).toBeDefined();
+        if (b.kind === "predict" || b.kind === "transfer")
+          for (const o of b.options) if (o.misconception) expect(misconceptions, o.misconception).toHaveProperty(o.misconception);
+      }
+    for (const text of allText)
+      for (const [, word] of text.matchAll(/\[\[(.+?)\]\]/g)) expect(define(word!), word).toBeDefined();
+  });
+
+  test("clue ids are unique, and no misconception is unused", () => {
+    const ids = allClues.map(({ clue }) => ("clueId" in clue ? clue.clueId : ""));
+    expect(new Set(ids).size).toBe(ids.length);
+    const used = new Set(lessons.flatMap((l) => l.beats).flatMap((b) => ("options" in b ? b.options.map((o) => o.misconception) : [])));
+    expect(Object.keys(misconceptions).filter((m) => !used.has(m))).toEqual([]);
+  });
+
+  test("each clue board can be solved from its own track's clues", () => {
+    for (const t of open) {
+      const own = t.investigations.flatMap((l) => l.beats.flatMap((b) => (b.kind === "clue" ? [b.clueId] : [])));
+      for (const b of t.board.blanks) expect(own).toContain(b.answer);
+      for (const d of t.board.decoys) expect(own).not.toContain(d.id);
+    }
+  });
+});
+
+describe("cartoon intros", () => {
+  test("every open lesson has one, with a drawing for each scene", () => {
+    expect(intros.map((i) => i.lesson)).toEqual(lessons.map((l) => l.code));
+    for (const i of intros) for (const s of i.scenes) expect(drawings[i.lesson]?.[s.kind], `${i.lesson} ${s.kind}`).toBeTypeOf("function");
+  });
+
+  test("each lasts under a minute, and its recording says the words on screen", () => {
+    for (const i of intros) {
+      expect(i.timing.seconds, i.lesson).toBeLessThan(60);
+      // If this fails, the words changed after recording. Run tools/intros/record.py again.
+      expect(i.timing.lines.map((l) => l.text)).toEqual(i.scenes.flatMap((s) => s.lines.map((l) => l.text)));
+      i.timing.lines.forEach((l, n) => expect(l.start).toBeGreaterThanOrEqual(i.timing.lines[n - 1]?.end ?? 0));
+      const file = `public/intros/${i.lesson.toLowerCase()}.mp3`;
+      expect(existsSync(file), file).toBe(true);
+      expect(statSync(file).size).toBeLessThan(400_000);
+    }
+  });
+});
+
+function checkExercise(e: Exercise, where: string) {
+  expect(e.hints.nudge, where).toMatch(/\?$/);
+  expect(strings(e).join(" "), where).not.toMatch(/undefined|NaN|Infinity/);
+  if (e.answer.kind === "choice") {
+    const { options } = e.answer;
+    expect(options.filter((o) => o.correct), where).toHaveLength(1);
+    expect(new Set(options.map((o) => o.text)).size, where).toBe(options.length);
+    expect(options.length, where).toBeGreaterThan(1);
+    for (const o of options) expect(o.ask, where).toMatch(/\?$/);
+  } else {
+    const { answer } = e;
+    expect(Number.isFinite(answer.value) && Math.abs(answer.value) < 1000, where).toBe(true);
+    expect(Number.isInteger(answer.value), `${where}: ${answer.value}`).toBe(true);
+    expect(replyToNumber(answer, answer.value).correct, where).toBe(true);
+    for (const s of answer.slips) {
+      expect(replyToNumber(answer, s.value), `${where}: slip ${s.value} for ${answer.value}`).toEqual({ correct: false, ask: s.ask });
+      expect(s.ask, where).toMatch(/\?$/);
+    }
+    if (!e.figure?.summary.includes("hill")) expect(e.hints.walkthrough, where).toContain(String(answer.value));
+  }
+}
+
+describe("practice", () => {
+  test.each(generators.map((g) => [g.id, g] as const))("%s is sound for 500 seeds", (id, g) => {
+    for (let seed = 0; seed < 500; seed++) checkExercise(g.make(seeded(seed)), `${id} seed ${seed}`);
+  });
+
+  test("every skill has at least two kinds of task", () => {
+    for (const t of open)
+      for (const l of t.lessons) expect(t.practice.filter((g) => g.skill === l.id).length, l.id).toBeGreaterThanOrEqual(2);
+  });
+
+  test("sets have eight tasks, no repeats, and bring back earlier skills", () => {
+    for (const t of open)
+      for (const [n, l] of t.lessons.entries())
+        for (let seed = 0; seed < 60; seed++) {
+          const set = practiceSet(t.practice, l.id, seed);
+          expect(set).toHaveLength(8);
+          expect(new Set(set.map(identity)).size, `${l.id} seed ${seed}`).toBe(8);
+          expect(set.filter((e) => e.skill !== l.id)).toHaveLength(n ? 2 : 0);
+        }
+  });
+
+  test("a Checkpoint has 10 to 15 tasks and covers every skill twice", () => {
+    for (const t of open)
+      for (let seed = 0; seed < 60; seed++) {
+        const set = checkpointSet(t.practice, seed);
+        expect(set.length).toBeGreaterThanOrEqual(10);
+        expect(set.length).toBeLessThanOrEqual(15);
+        for (const l of t.lessons) expect(set.filter((e) => e.skill === l.id)).toHaveLength(2);
+      }
+  });
+
+  test("a pass needs 80%, and at least one right for every skill", () => {
+    const mark = (wrong: number[]) =>
+      markCheckpoint(Array.from({ length: 14 }, (_, i) => ({ skill: `S${i >> 1}`, right: !wrong.includes(i) }))).passed;
+    expect(mark([])).toBe(true);
+    expect(mark([0, 5])).toBe(true); // 12 of 14
+    expect(mark([0, 5, 9])).toBe(false); // 11 of 14
+    expect(mark([0, 1])).toBe(false); // 12 of 14, but one skill has none
+    expect(markCheckpoint([]).passed).toBe(false);
+  });
+});
+
+describe("language", () => {
+  test("avoids words that make learners feel slow", () => {
+    expect(allText.filter((s) => /\b(simply|just|obviously|clearly|trivial|oops|incorrect)\b/i.test(s))).toEqual([]);
+  });
+
+  test("keeps sentences short", () => {
+    const all = allText.flatMap(sentences);
+    expect(all.filter((s) => wordCount(s) > 28)).toEqual([]);
+    expect(all.reduce((sum, s) => sum + wordCount(s), 0) / all.length).toBeLessThan(18);
+  });
+
+  test("shows at most 120 words before the learner does something", () => {
+    for (const lesson of lessons)
+      for (const b of lesson.beats) {
+        const shown = b.kind === "explain" ? [b.ask] : b.kind === "predict" || b.kind === "transfer" ? [b.prompt, ...b.options.map((o) => o.text)] : strings({ ...b, hints: undefined });
+        expect(wordCount(shown.join(" ")), `${lesson.code}/${b.id}`).toBeLessThanOrEqual(120);
+      }
+  });
+
+  test("every technical word in the lessons is in the glossary", () => {
+    const technical = /\b(neurotransmitters?|synapses?|spikes?|neurons?|voltages?|thresholds?|circuits?|molecules?|millivolts?|milliseconds?|contrast|hypothesis|excitation|inhibition|stimulus|resolution|tuning curves?|psychometric curve|firing rate|calcium imaging|fMRI|EEG|MEG|LFP|channels?|axons?|dendrites?|cortex|electrodes?|ions?|action potentials?)\b/gi;
+    const used = new Set(allText.filter((s) => s.includes(" ")).flatMap((s) => [...s.matchAll(technical)].map((m) => m[0])));
+    expect([...used].filter((w) => !define(w) && !(w.toLowerCase() === "action potential"))).toEqual([]);
+  });
+});

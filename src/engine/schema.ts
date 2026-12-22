@@ -1,0 +1,122 @@
+import { z } from "zod";
+
+const question = z.string().refine((s) => s.trim().endsWith("?"), "must be a question");
+const plain = z.string().min(1).max(700); // about 120 words
+
+/** Help ladder. Always four rungs, always free to use. */
+export const Hints = z.object({
+  nudge: question, // a question that redirects attention
+  pointer: plain, // where to look
+  similar: plain, // a worked example with different numbers
+  walkthrough: plain, // the full reasoning, then the answer
+});
+
+const Option = z.object({
+  id: z.string(),
+  text: z.string(),
+  correct: z.boolean().default(false),
+  misconception: z.string().optional(), // id in content/misconceptions.ts
+  followUp: question, // asked whatever the learner picks
+});
+
+const Choice = z.object({ prompt: question, options: z.array(Option).min(2).max(4), hints: Hints });
+const base = { id: z.string() };
+
+/** The code beat and the equation part of "name" arrive with the tracks that need them. */
+export const Beat = z.discriminatedUnion("kind", [
+  z.object({ ...base, kind: z.literal("scene"), text: plain, visual: z.string().optional() }),
+  // Commit to a guess. Never marked right or wrong at this point.
+  z.object({ ...base, kind: z.literal("predict"), ...Choice.shape }),
+  z.object({
+    ...base,
+    kind: z.literal("lab"),
+    lab: z.string(), // id in the lab registry
+    task: plain,
+    goal: z.object({ metric: z.string(), op: z.enum([">=", "<="]), value: z.number() }),
+    hints: Hints,
+  }),
+  // Puts the learner's own prediction beside what the lab showed.
+  z.object({ ...base, kind: z.literal("confront"), predictId: z.string(), finding: plain, ask: question }),
+  // Free text. The learner compares it with key ideas; the app never grades it.
+  z.object({
+    ...base,
+    kind: z.literal("explain"),
+    ask: question,
+    keyIdeas: z.array(z.string()).min(2).max(4),
+    sample: plain,
+  }),
+  // The technical word arrives only here.
+  z.object({ ...base, kind: z.literal("name"), term: z.string(), meaning: plain }),
+  z.object({ ...base, kind: z.literal("transfer"), ...Choice.shape }),
+  z.object({ ...base, kind: z.literal("clue"), clueId: z.string(), text: plain }),
+]);
+
+export const Investigation = z
+  .object({
+    id: z.string(),
+    title: z.string(),
+    question: question,
+    minutes: z.number().max(30),
+    nmaSource: z.array(z.string().regex(/^W\dD\d_T\d{1,2}$/)).default([]), // may be empty in Prep tracks B and G only
+    needsLessons: z.array(z.string()).default([]),
+    beats: z.array(Beat).min(6),
+  })
+  .superRefine((inv, ctx) => {
+    const fail = (message: string) => ctx.addIssue({ code: "custom", message: `${inv.id}: ${message}` });
+    if (!inv.nmaSource.length && !/^prep-[bg]/.test(inv.id)) fail("needs an NMA source");
+    const at = (k: string) => inv.beats.findIndex((b) => b.kind === k);
+    for (const k of ["predict", "lab", "confront", "explain", "name", "transfer", "clue"])
+      if (at(k) < 0) fail(`missing a "${k}" beat`);
+    if (!(at("predict") < at("lab") && at("lab") < at("confront") && at("confront") < at("name")))
+      fail("order must be predict, lab, confront, then name");
+    if (inv.beats.at(-1)?.kind !== "clue") fail("must end by awarding a clue");
+    const ids = inv.beats.map((b) => b.id);
+    if (new Set(ids).size !== ids.length) fail("beat ids must be unique");
+    if (ids.some((id) => id === "intro" || id === "practice")) fail('"intro" and "practice" are page names');
+    for (const b of inv.beats) {
+      if (b.kind === "confront" && !inv.beats.some((p) => p.kind === "predict" && p.id === b.predictId))
+        fail(`${b.id} points at a prediction that does not exist`);
+      if (b.kind === "predict" || b.kind === "transfer") {
+        if (b.options.filter((o) => o.correct).length !== 1) fail(`${b.id} needs exactly one correct option`);
+        for (const o of b.options)
+          if (!o.correct && !o.misconception) fail(`${b.id}/${o.id} needs a misconception id`);
+      }
+    }
+  });
+
+const Scene = z.object({
+  kind: z.enum(["puzzle", "principle", "do", "achieve"]),
+  title: z.string().min(1).max(40),
+  lines: z.array(z.object({ who: z.enum(["guide", "assistant"]), text: z.string().min(1).max(200) })).min(1).max(4),
+});
+
+/** The cartoon before a lesson: the puzzle, the first principles, what you do, what you will achieve. */
+export const Intro = z.object({
+  lesson: z.string(),
+  scenes: z
+    .array(Scene)
+    .refine((s) => s.map((x) => x.kind).join() === "puzzle,principle,do,achieve", "needs the four scenes in order"),
+});
+
+export const Board = z
+  .object({
+    track: z.string(),
+    title: z.string(),
+    intro: plain,
+    decoys: z.array(z.object({ id: z.string(), text: plain })).min(2),
+    blanks: z.array(z.object({ id: z.string(), prompt: question, answer: z.string(), ask: question })).min(3).max(5),
+    solved: plain,
+  })
+  .refine((b) => new Set(b.blanks.map((x) => x.answer)).size === b.blanks.length, "each blank needs its own clue");
+
+export type Hints = z.infer<typeof Hints>;
+export type Option = z.infer<typeof Option>;
+export type Beat = z.infer<typeof Beat>;
+export type BeatOf<K extends Beat["kind"]> = Extract<Beat, { kind: K }>;
+export type Investigation = z.infer<typeof Investigation>;
+export type InvestigationInput = z.input<typeof Investigation>;
+export type Scene = z.infer<typeof Scene>;
+export type Intro = z.infer<typeof Intro>;
+export type IntroInput = z.input<typeof Intro>;
+export type Board = z.infer<typeof Board>;
+export type BoardInput = z.input<typeof Board>;

@@ -1,0 +1,297 @@
+{
+  "A1": {
+    "seconds": 38.42,
+    "lines": [
+      {
+        "text": "A mouse sees two pictures and turns a wheel. Why did it turn left?",
+        "start": 0.0,
+        "end": 3.82
+      },
+      {
+        "text": "Easy! Let's study every molecule in its brain!",
+        "start": 4.1,
+        "end": 6.27
+      },
+      {
+        "text": "Here is the first idea to hold on to. A brain is built in levels.",
+        "start": 6.87,
+        "end": 11.03
+      },
+      {
+        "text": "Molecules build cells. Cells join into circuits. Circuits make up a brain, and a brain produces behaviour.",
+        "start": 11.31,
+        "end": 18.33
+      },
+      {
+        "text": "Each level answers its own kind of question. So zooming in is not always the answer.",
+        "start": 18.61,
+        "end": 23.71
+      },
+      {
+        "text": "In this lesson, you will zoom from a molecule to a moving mouse, and put five questions where they belong.",
+        "start": 24.31,
+        "end": 30.31
+      },
+      {
+        "text": "By the end, you can hear a question about the brain, and say which level to look at.",
+        "start": 30.91,
+        "end": 35.32
+      },
+      {
+        "text": "Every investigation here starts that way.",
+        "start": 35.6,
+        "end": 37.82
+      }
+    ]
+  },
+  "A2": {
+    "seconds": 38.71,
+    "lines": [
+      {
+        "text": "Your brain holds about eighty-six billion nerve cells, called neurons. How does one of them send a message?",
+        "start": 0.0,
+        "end": 6.24
+      },
+      {
+        "text": "Does it shout louder when the news is bigger?",
+        "start": 6.52,
+        "end": 8.24
+      },
+      {
+        "text": "A neuron holds a small voltage, like a tiny battery.",
+        "start": 8.84,
+        "end": 12.2
+      },
+      {
+        "text": "Inputs push that voltage up, and it keeps leaking back down.",
+        "start": 12.48,
+        "end": 15.78
+      },
+      {
+        "text": "If it reaches a line, called the threshold, the neuron fires one quick pulse. That pulse is a spike.",
+        "start": 16.06,
+        "end": 21.97
+      },
+      {
+        "text": "In this lesson, you will push on a model neuron, and find out when it fires and when it stays silent.",
+        "start": 22.57,
+        "end": 28.13
+      },
+      {
+        "text": "By the end, you can describe a neuron, its resting voltage, its threshold, and a spike.",
+        "start": 28.73,
+        "end": 33.83
+      },
+      {
+        "text": "Those are the parts of the neuron you will build yourself, later in this course.",
+        "start": 34.11,
+        "end": 38.11
+      }
+    ]
+  },
+  "A3": {
+    "seconds": 36.13,
+    "lines": [
+      {
+        "text": "One neuron fires. The next one is close, but there is a tiny gap between them. How does the message get across?",
+        "start": 0.0,
+        "end": 6.53
+      },
+      {
+        "text": "Maybe the spike jumps!",
+        "start": 6.81,
+        "end": 7.96
+      },
+      {
+        "text": "At most of these meeting points, the first neuron releases a chemical, called a neurotransmitter.",
+        "start": 8.56,
+        "end": 14.04
+      },
+      {
+        "text": "Some messages push the next neuron towards firing. That is excitation.",
+        "start": 14.32,
+        "end": 18.61
+      },
+      {
+        "text": "Others hold it back. That is inhibition.",
+        "start": 18.89,
+        "end": 21.24
+      },
+      {
+        "text": "In this lesson, you will send both kinds of message to one neuron. Your challenge is to quiet it while the go messages keep coming.",
+        "start": 21.84,
+        "end": 29.52
+      },
+      {
+        "text": "By the end, you can explain how neurons talk, and why a brain needs brakes as well as a pedal.",
+        "start": 30.12,
+        "end": 35.53
+      }
+    ]
+  },
+  "A4": {
+    "seconds": 36.81,
+    "lines": [
+      {
+        "text": "How faint can a picture be before you stop seeing it?",
+        "start": 0.0,
+        "end": 2.55
+      },
+      {
+        "text": "There must be one exact line. Above it you see, and below it you don't!",
+        "start": 2.83,
+        "end": 6.44
+      },
+      {
+        "text": "We can't step inside someone else's experience. But we can count what they do.",
+        "start": 7.04,
+        "end": 11.4
+      },
+      {
+        "text": "Show the same faint picture many times, and count how often they say yes.",
+        "start": 11.68,
+        "end": 15.82
+      },
+      {
+        "text": "Repeat, count, compare. That is how behaviour becomes a number.",
+        "start": 16.1,
+        "end": 19.91
+      },
+      {
+        "text": "In this lesson, you will test a pretend viewer, with pictures from invisible to bold. Their answers will draw a curve.",
+        "start": 20.51,
+        "end": 27.48
+      },
+      {
+        "text": "By the end, you can read that curve, and say how often a faint picture is seen.",
+        "start": 28.08,
+        "end": 32.44
+      },
+      {
+        "text": "Scientists use the same idea to ask what a mouse can see.",
+        "start": 32.72,
+        "end": 36.21
+      }
+    ]
+  },
+  "A5": {
+    "seconds": 31.29,
+    "lines": [
+      {
+        "text": "I recorded a thousand neurons today! Now, what was my question?",
+        "start": 0.0,
+        "end": 3.51
+      },
+      {
+        "text": "Hmm. Let's help our assistant plan a better day.",
+        "start": 3.79,
+        "end": 6.23
+      },
+      {
+        "text": "An experiment gives the world a fair chance to tell you that you are wrong.",
+        "start": 6.83,
+        "end": 10.47
+      },
+      {
+        "text": "So the question comes first. Next comes a prediction that could fail.",
+        "start": 10.75,
+        "end": 14.5
+      },
+      {
+        "text": "Only then do you design a task, record, and compare.",
+        "start": 14.78,
+        "end": 17.84
+      },
+      {
+        "text": "In this lesson, you will take the jumbled steps of an experiment, and put them in an order that works.",
+        "start": 18.44,
+        "end": 23.88
+      },
+      {
+        "text": "By the end, you can follow an experiment from its question to its recording, and notice when a step is missing.",
+        "start": 24.48,
+        "end": 30.69
+      }
+    ]
+  },
+  "A6": {
+    "seconds": 34.47,
+    "lines": [
+      {
+        "text": "Imagine a stadium full of people talking. You could hang a microphone from the roof, or hand one to a single fan.",
+        "start": 0.0,
+        "end": 6.92
+      },
+      {
+        "text": "Which microphone is the best one?",
+        "start": 7.2,
+        "end": 8.63
+      },
+      {
+        "text": "Every tool for listening to the brain makes a trade.",
+        "start": 9.23,
+        "end": 11.78
+      },
+      {
+        "text": "Some are fast enough to catch one spike. Some cover the whole brain, but blur the details.",
+        "start": 12.06,
+        "end": 17.25
+      },
+      {
+        "text": "Some need surgery, and some do not. No tool gives you everything.",
+        "start": 17.53,
+        "end": 21.46
+      },
+      {
+        "text": "In this lesson, you will meet six tools, and choose the right one for each of five missions.",
+        "start": 22.06,
+        "end": 26.95
+      },
+      {
+        "text": "By the end, you can choose a tool by asking three things. How fast? How fine? And does it need surgery?",
+        "start": 27.55,
+        "end": 33.87
+      }
+    ]
+  },
+  "A7": {
+    "seconds": 33.29,
+    "lines": [
+      {
+        "text": "This neuron helps with sight. Show it these stripes, and it stays quiet. Tilt them, and it fires again and again. What is it telling us?",
+        "start": 0.0,
+        "end": 7.9
+      },
+      {
+        "text": "It must love all stripes!",
+        "start": 8.18,
+        "end": 9.32
+      },
+      {
+        "text": "To find out, change one thing at a time, and count the spikes.",
+        "start": 9.92,
+        "end": 13.35
+      },
+      {
+        "text": "Draw the count for every tilt, and you get a tuning curve. Its peak marks the tilt this neuron answers most.",
+        "start": 13.63,
+        "end": 19.89
+      },
+      {
+        "text": "In this lesson, you will turn the stripes yourself, and hunt for that peak.",
+        "start": 20.49,
+        "end": 24.2
+      },
+      {
+        "text": "By the end, you can read a tuning curve, and say what a neuron responds to.",
+        "start": 24.8,
+        "end": 29.1
+      },
+      {
+        "text": "You will also see why one neuron, alone, can leave you guessing.",
+        "start": 29.38,
+        "end": 32.69
+      }
+    ]
+  }
+}

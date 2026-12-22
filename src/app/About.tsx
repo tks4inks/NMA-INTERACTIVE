@@ -14,8 +14,8 @@ export function About() {
       </p>
       <h2>Your privacy</h2>
       <p>
-        There are no accounts, and this site has no cookies or tracking. Your theme choice is saved in this
-        browser, on this device. GitHub hosts the site, and it handles visits under{" "}
+        There are no accounts, and this site has no cookies or tracking. Your answers, progress and
+        theme are saved in this browser, on this device, and are never sent anywhere. GitHub hosts the site, and it handles visits under{" "}
         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
           its own privacy statement
         </a>
@@ -35,6 +35,10 @@ export function About() {
         The story follows a real experiment:{" "}
         <a href="https://doi.org/10.1038/s41586-019-1787-x">Steinmetz and colleagues, 2019</a>, published in
         Nature.
+      </p>
+      <p>
+        The voices in the cartoons are computer-made, with{" "}
+        <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an openly licensed speech model.
       </p>
       <p>This is an independent project, not affiliated with or endorsed by Neuromatch Academy.</p>
     </div>

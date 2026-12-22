@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import type { Scene } from "../engine/schema";
 import { beat, ease, mix, paint, spring, track } from "./motion";
-import { Bubble, Card, Graph, Label, Neuron, Pop, Whiteboard } from "./props";
-import { Inside, Lab } from "./sets";
-import { Achieve, Actor, Duo, type Draw } from "./stage";
+import { Card, Graph, Label, Neuron, Pop, Whiteboard } from "./props";
+import { Inside, Paper } from "./sets";
+import { Achieve, idea, note, Notes, Picture, type Draw } from "./stage";
 
 const colours = [paint.coral, paint.amber, paint.mint, "#8fc6e8", "#c3a4d6"];
 
@@ -122,15 +122,17 @@ const Sheet = ({ x = 142, y = 24, w = 356, h = 250 }) => <Whiteboard x={x} y={y}
 export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
   B1: {
     puzzle: (m) => {
-      const { t, at } = m;
+      const { at } = m;
       const wrong = at(1) > 1.6;
       return (
         <>
-          <Lab t={t} calm />
-          <Gauge x={260} y={278} value={mix(-90, -70, spring(at(0) - 1.6))} h={210} />
-          <Gauge x={422} y={278} value={mix(-90, -50, spring(at(0) - 4.4))} h={210} color={paint.teal} />
-          {wrong && <Pop t={at(1) - 1.6} x={260} y={36}><path d="M0 26 L-13 6 H-5 V-14 H5 V6 H13 Z" fill={paint.coral} /></Pop>}
-          <Duo m={m} guide={{ pose: "open", since: t, x: 70, mood: "curious" }} assistant={{ pose: wrong ? "cheer" : "think", from: "think", since: wrong ? at(1) - 1.6 : t, x: 574, mood: wrong ? "happy" : "curious" }} />
+          <Paper />
+          <Picture x={-134} y={-6}>
+            <Gauge x={260} y={278} value={mix(-90, -70, spring(at(0) - 1.6))} h={210} name="Neuron A" />
+            <Gauge x={422} y={278} value={mix(-90, -50, spring(at(0) - 4.4))} h={210} color={paint.teal} name="Neuron B" />
+            {wrong && <Pop t={at(1) - 1.6} x={260} y={36}><path d="M0 26 L-13 6 H-5 V-14 H5 V6 H13 Z" fill={paint.coral} /></Pop>}
+          </Picture>
+          <Notes items={[note(at(0) - 0.3, "Two neurons,", "two voltages"), idea(at(1) - 1.2, "70 is more than 50,", "so -70 is higher")]} />
         </>
       );
     },
@@ -140,21 +142,19 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const value = at(1) > 0 ? track(at(1), [[0, -20], [0.7, -70], [2, -70], [3.2, -50]]) : track(at(0), [[1.5, 25], [3.4, 0], [5, 0], [7, -60], [8, -20]]);
       return (
         <>
-          <Lab t={t} calm />
+          <Paper />
           {!share ? (
             <>
-              <Gauge x={330} y={280} value={value} h={226} color={value < -60 ? "#5aa6d8" : value < 0 ? paint.teal : paint.coral} />
+              <Gauge x={200} y={280} value={value} h={226} color={value < -60 ? "#5aa6d8" : value < 0 ? paint.teal : paint.coral} />
               {value < 0 && Array.from({ length: 16 }, (_, i) => <circle key={i} cx={(i * 83 + Math.sin(t + i) * 12) % 640} cy={(i * 47 + t * 34) % 300} r={2.5 + (i % 3)} fill="#fff" stroke="none" opacity={Math.min(0.9, -value / 50)} />)}
-              {at(1) > 0.8 && <Pop t={at(1) - 0.8} x={492} y={206}><Card w={150} h={42} fill="#bfe0f3"><Label x={0} y={9} bold>-70 colder</Label></Card></Pop>}
-              {at(1) > 3 && <Pop t={at(1) - 3} x={492} y={148}><Card w={150} h={42} fill={paint.amber}><Label x={0} y={9} bold>-50 higher</Label></Card></Pop>}
+              <Notes items={[note(at(0) - 3.2, "Zero is not", "the bottom"), note(at(1) - 0.8, "-70 is colder"), note(at(1) - 3, "-50 is higher")]} />
             </>
           ) : (
             <>
-              <Cake x={318} y={118} r={82} />
-              {(["1/2", "0.5", "50%"] as const).map((w, i) => <Pop key={w} t={at(2) - [2, 2.8, 4][i]!} x={226 + i * 112} y={270}><Card w={96} h={54} fill={colours[i]}><Label x={0} y={11} size={31} bold>{w}</Label></Card></Pop>)}
+              <Cake x={320} y={118} r={82} />
+              {(["1/2", "0.5", "50%"] as const).map((w, i) => <Pop key={w} t={at(2) - [2, 2.8, 4][i]!} x={208 + i * 112} y={270}><Card w={96} h={54} fill={colours[i]}><Label x={0} y={11} size={31} bold>{w}</Label></Card></Pop>)}
             </>
           )}
-          <Actor m={m} who="guide" x={78} pose="point" since={t} />
         </>
       );
     },
@@ -164,14 +164,16 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const x = (n: number) => 178 + ((n + 90) / 100) * 284;
       return (
         <>
-          <Lab t={t} calm />
-          <Sheet h={200} />
-          <rect x={x(-70)} y="146" width={x(-50) - x(-70)} height="18" fill={paint.mint} />
-          <path d={`M${x(-90)} 164 H${x(10)}`} stroke={paint.ink} strokeWidth="5" strokeLinecap="round" />
-          {[-90, -70, -50, -30, -10, 0].map((n) => <path key={n} d={`M${x(n)} 164 v11`} stroke={paint.ink} strokeWidth="4" />)}
-          {[-70, -50, 0].map((n) => <Label key={n} x={x(n)} y={202} size={22} bold>{n}</Label>)}
-          <g transform={`translate(${x(v)} 156)`}><path d="M0 0 L-15 -30 H15 Z" fill={paint.coral} /><circle cy="-46" r="25" fill={paint.coral} /><Label x={0} y={-38} size={23} bold color="#fff">{Math.round(v)}</Label></g>
-          <Duo m={m} guide={{ pose: "open", since: t, x: 74 }} assistant={{ pose: "point", from: "rest", since: t - 0.6, x: 568, mood: "curious" }} />
+          <Paper />
+          <Picture x={-124} y={60}>
+            <Sheet h={200} />
+            <rect x={x(-70)} y="146" width={x(-50) - x(-70)} height="18" fill={paint.mint} />
+            <path d={`M${x(-90)} 164 H${x(10)}`} stroke={paint.ink} strokeWidth="5" strokeLinecap="round" />
+            {[-90, -70, -50, -30, -10, 0].map((n) => <path key={n} d={`M${x(n)} 164 v11`} stroke={paint.ink} strokeWidth="4" />)}
+            {[-70, -50, 0].map((n) => <Label key={n} x={x(n)} y={202} size={22} bold>{n}</Label>)}
+            <g transform={`translate(${x(v)} 156)`}><path d="M0 0 L-15 -30 H15 Z" fill={paint.coral} /><circle cy="-46" r="25" fill={paint.coral} /><Label x={0} y={-38} size={23} bold color="#fff">{Math.round(v)}</Label></g>
+          </Picture>
+          <Notes items={[note(t - 0.6, "Slide the needle"), note(t - 3.4, "Climb part of", "the way to firing")]} />
         </>
       );
     },
@@ -184,46 +186,49 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       return (
         <>
           <Inside t={t} />
-          <Neuron x={284} y={118} size={1.15} t={t} glow={beat(t, 0.24)} pulse={(t % 0.24) / 0.24} />
-          <rect x="158" y="216" width="324" height="66" rx="10" fill={paint.ink} />
-          {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${470 - i * 13 - ((t * 60) % 13)} 268 V232`} stroke={paint.glow} strokeWidth="4" strokeLinecap="round" />)}
-          <Duo m={m} guide={{ pose: "think", since: t, x: 72, mood: "curious" }} assistant={{ pose: "hold", since: t, x: 566, mood: at(1) > 0 ? "worried" : "curious", look: [0.9, 0.5] }} />
-          <g transform={`translate(534 ${236 + (at(1) > 0 ? Math.abs(Math.sin(t * 16)) * 3 : 0)})`} stroke="none"><rect x="-5" y="-34" width="10" height="12" rx="3" fill="#8793a0" /><circle r="23" fill="#fff" stroke={paint.coral} strokeWidth="6" /><path d="M0 0 V-14" stroke={paint.ink} strokeWidth="4" strokeLinecap="round" transform={`rotate(${t * 200})`} /></g>
+          <Picture x={-124} y={16}>
+            <Neuron x={284} y={118} size={1.15} t={t} glow={beat(t, 0.24)} pulse={(t % 0.24) / 0.24} />
+            <rect x="158" y="216" width="324" height="66" rx="10" fill={paint.ink} />
+            {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${470 - i * 13 - ((t * 60) % 13)} 268 V232`} stroke={paint.glow} strokeWidth="4" strokeLinecap="round" />)}
+            <g transform={`translate(462 ${50 + (at(1) > 0 ? Math.abs(Math.sin(t * 16)) * 3 : 0)}) scale(1.2)`} stroke="none"><rect x="-5" y="-34" width="10" height="12" rx="3" fill="#8793a0" /><circle r="23" fill="#fff" stroke={paint.coral} strokeWidth="6" /><path d="M0 0 V-14" stroke={paint.ink} strokeWidth="4" strokeLinecap="round" transform={`rotate(${t * 200})`} /></g>
+          </Picture>
+          <Notes items={[note(at(0) - 0.6, "100 spikes in", "one second"), note(at(0) - 3.2, "How long is", "each gap?"), note(at(1) - 0.2, "Too fast for", "a stopwatch")]} />
         </>
       );
     },
     principle: (m) => {
-      const { t, at } = m;
+      const { at } = m;
       const unit = at(2) > -0.1;
       const place = at(1) > 0 ? Math.round(track(at(1), [[0.6, 0], [1.8, 1], [2.4, 1], [3, 2], [4, 2], [5.2, -1], [5.8, -1], [6.4, -2]])) : 0;
       const names = ["0.01 s", "0.1 s", "1 s", "10 s", "100 s"];
       return (
         <>
-          <Lab t={t} calm />
-          {!unit ? (
-            <>
-              {names.map((n, i) => {
-                const k = spring(at(0) - 1 - i * 0.6);
-                const w = 92 + i * 58;
-                const y = 298 - i * 58;
-                const here = at(1) > 0 && place === i - 2;
-                return k > 0 && (
-                  <g key={n} opacity={Math.min(1, k)}>
-                    <rect x={386 - (w * k) / 2} y={y - 23} width={w * k} height="46" rx="9" fill={here ? paint.amber : colours[i]} opacity={at(1) > 0 && !here ? 0.5 : 1} />
-                    <Label x={386} y={y + 9} size={here ? 29 : 24} bold>{n}</Label>
-                  </g>
-                );
-              })}
-              {at(0) > 4 && at(1) < 0 && [0, 1, 2, 3].map((i) => <Pop key={i} t={at(0) - 4 - i * 0.25} x={212 - i * 6} y={270 - i * 58}><Label x={0} y={8} size={24} bold color={paint.plum}>×10</Label></Pop>)}
-            </>
-          ) : (
-            <>
-              <Pop t={at(2) + 0.1} x={372} y={96}><Card w={220} h={70} fill={paint.amber}><Label x={0} y={13} size={34} bold>1 second</Label></Card></Pop>
-              {Array.from({ length: 60 }, (_, i) => { const k = spring(at(2) - 2.2 - i * 0.012); return k > 0 && <rect key={i} x={222 + (i % 20) * 15} y={158 + Math.floor(i / 20) * 17} width="11" height={13 * k} rx="2" fill={i ? paint.teal : paint.coral} stroke="none" />; })}
-              <Pop t={at(2) - 3} x={372} y={250}><Label x={0} y={0} size={28} bold>1000 milliseconds</Label></Pop>
-            </>
-          )}
-          <Actor m={m} who="guide" x={78} pose="point" since={t} />
+          <Paper />
+          <Picture x={-60}>
+            {!unit ? (
+              <>
+                {names.map((n, i) => {
+                  const k = spring(at(0) - 1 - i * 0.6);
+                  const w = 92 + i * 58;
+                  const y = 298 - i * 58;
+                  const here = at(1) > 0 && place === i - 2;
+                  return k > 0 && (
+                    <g key={n} opacity={Math.min(1, k)}>
+                      <rect x={386 - (w * k) / 2} y={y - 23} width={w * k} height="46" rx="9" fill={here ? paint.amber : colours[i]} opacity={at(1) > 0 && !here ? 0.5 : 1} />
+                      <Label x={386} y={y + 9} size={here ? 29 : 24} bold>{n}</Label>
+                    </g>
+                  );
+                })}
+                {at(0) > 4 && at(1) < 0 && [0, 1, 2, 3].map((i) => <Pop key={i} t={at(0) - 4 - i * 0.25} x={212 - i * 6} y={270 - i * 58}><Label x={0} y={8} size={24} bold color={paint.plum}>×10</Label></Pop>)}
+              </>
+            ) : (
+              <>
+                <Pop t={at(2) + 0.1} x={372} y={96}><Card w={220} h={70} fill={paint.amber}><Label x={0} y={13} size={34} bold>1 second</Label></Card></Pop>
+                {Array.from({ length: 60 }, (_, i) => { const k = spring(at(2) - 2.2 - i * 0.012); return k > 0 && <rect key={i} x={222 + (i % 20) * 15} y={158 + Math.floor(i / 20) * 17} width="11" height={13 * k} rx="2" fill={i ? paint.teal : paint.coral} stroke="none" />; })}
+                <Pop t={at(2) - 3} x={372} y={250}><Label x={0} y={0} size={28} bold>1000 milliseconds</Label></Pop>
+              </>
+            )}
+          </Picture>
         </>
       );
     },
@@ -231,25 +236,27 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const { t } = m;
       const things: [string, ReactNode][] = [
         ["spike", <path key="a" d="M-22 12 H-8 L-3 -20 L3 16 L8 12 H22" stroke={paint.coral} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />],
-        ["blink", <g key="b"><path d="M-22 0 Q0 -20 22 0 Q0 18 -22 0 Z" fill="#fff" stroke={paint.ink} strokeWidth="3.5" /><circle r="7" fill={paint.teal} /></g>],
+        ["blink", <path key="b" d="M-24 -10 H-10 Q0 34 10 -10 H24" stroke={paint.teal} strokeWidth="5" fill="none" strokeLinecap="round" />],
         ["heartbeat", <path key="c" d="M0 18 C-34 -6 -16 -26 0 -10 C16 -26 34 -6 0 18 Z" fill={paint.coral} transform={`scale(${1 + beat(t, 0.9) * 0.15})`} />],
         ["song", <g key="d" fill={paint.plum}><ellipse cx="-10" cy="13" rx="8" ry="6" /><ellipse cx="13" cy="9" rx="8" ry="6" /><path d="M-3 13 V-18 L20 -22 V9" stroke={paint.plum} strokeWidth="5" fill="none" /></g>],
       ];
       return (
         <>
-          <Lab t={t} calm />
-          <path d="M150 238 H490" stroke={paint.ink} strokeWidth="6" strokeLinecap="round" />
-          {things.map(([name, icon], i) => {
-            const k = ease(t - 1.2 - i * 1.1, 0.7);
-            return (
-              <g key={name}>
-                <circle cx={186 + i * 90} cy="238" r="9" fill={k > 0.9 ? paint.teal : "#fff"} stroke={paint.ink} strokeWidth="4" />
-                {k > 0 && <g transform={`translate(${186 + i * 90} ${mix(20, 160, k)})`}><Card w={78} h={84} fill="#fff"><g transform="translate(0 -11)">{icon}</g><Label x={0} y={34} size={16} bold>{name}</Label></Card></g>}
-              </g>
-            );
-          })}
-          <Label x={186} y={282} size={21} bold>tiny</Label><Label x={456} y={282} size={21} bold>long</Label>
-          <Duo m={m} guide={{ pose: "open", since: t, x: 74 }} assistant={{ pose: "point", from: "hold", since: t - 1, x: 570 }} />
+          <Paper />
+          <Picture x={-128} y={10}>
+            <path d="M150 238 H490" stroke={paint.ink} strokeWidth="6" strokeLinecap="round" />
+            {things.map(([name, icon], i) => {
+              const k = ease(t - 1.2 - i * 1.1, 0.7);
+              return (
+                <g key={name}>
+                  <circle cx={186 + i * 90} cy="238" r="9" fill={k > 0.9 ? paint.teal : "#fff"} stroke={paint.ink} strokeWidth="4" />
+                  {k > 0 && <g transform={`translate(${186 + i * 90} ${mix(20, 160, k)})`}><Card w={78} h={84} fill="#fff"><g transform="translate(0 -11)">{icon}</g><Label x={0} y={34} size={16} bold>{name}</Label></Card></g>}
+                </g>
+              );
+            })}
+            <Label x={186} y={282} size={21} bold>tiny</Label><Label x={456} y={282} size={21} bold>long</Label>
+          </Picture>
+          <Notes items={[note(t - 0.6, "Four things,", "one ladder"), note(t - 3.6, "Put each one", "in its place")]} />
         </>
       );
     },
@@ -259,36 +266,38 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
   B3: {
     puzzle: (m) => {
       const { t, at } = m;
-      const shock = at(1) > 0;
       return (
         <>
-          <Lab t={t} calm />
-          <Machine x={322} y={250} t={t} mark="V" color="#7d8fb3" size={0.95} />
-          <g transform={`translate(322 98) rotate(${-4 + Math.sin(t * 2) * 1.5})`}><Card w={280} h={96} fill="#fff3bf"><Label x={0} y={15} size={42} bold>V = E + R × I</Label></Card><rect x="-30" y="-58" width="60" height="22" fill={paint.rose} opacity="0.85" /></g>
-          <Duo m={m} guide={{ pose: "point", since: t, x: 72 }} assistant={{ pose: shock ? "shrug" : "rest", from: "rest", since: at(1), x: 566, mood: shock ? "worried" : "curious", look: [0.9, -0.6] }} />
+          <Paper />
+          <Picture x={-122}>
+            <Machine x={322} y={250} t={t} mark="V" color="#7d8fb3" size={0.95} />
+            <g transform={`translate(322 98) rotate(${-4 + Math.sin(t * 2) * 1.5})`}><Card w={280} h={96} fill="#fff3bf"><Label x={0} y={15} size={42} bold>V = E + R × I</Label></Card><rect x="-30" y="-58" width="60" height="22" fill={paint.rose} opacity="0.85" /></g>
+          </Picture>
+          <Notes items={[note(at(0) - 0.6, "A formula,", "made of letters"), idea(at(1) - 0.2, "Letters can’t be", "arithmetic")]} />
         </>
       );
     },
     principle: (m) => {
-      const { t, at } = m;
+      const { at } = m;
       const back = at(2) > -0.1;
       const boxes: [string, string][] = [["V", "-50"], ["E", "-70"], ["R", "2"], ["I", "10"]];
       return (
         <>
-          <Lab t={t} calm />
-          {boxes.map(([letter, value], i) => (
-            <LetterBox key={letter} x={208 + i * 112} y={196} letter={letter} color={colours[i]!}
-              value={back && i === 3 && at(2) < 5 ? "?" : value} open={i === 3 && at(1) < 0 ? at(0) - 3 : at(1) - [2.2, 0.4, 0.8, -9][i]!} />
-          ))}
-          {["=", "+", "×"].map((s, i) => <Label key={s} x={264 + i * 112} y={208} size={36} bold>{s}</Label>)}
-          {at(1) > 2.4 && !back && <Pop t={at(1) - 2.4} x={376} y={62}><Label x={0} y={0} size={31} bold>-50 = -70 + 2 × 10</Label></Pop>}
-          {back && (
-            <g strokeLinecap="round" strokeLinejoin="round">
-              <Pop t={at(2) - 1.4} x={376} y={52}><Label x={0} y={0} size={26} bold>{at(2) > 4 ? "20 ÷ 2 = 10" : "-50 is 20 above -70"}</Label></Pop>
-              <Pop t={at(2) - 1.2} x={376} y={270}><path d="M150 -10 Q0 40 -150 -10 m2 22 l-4 -22 l22 -2" stroke={paint.plum} strokeWidth="8" fill="none" /><Label x={0} y={48} size={23} bold color={paint.plum}>undo, last step first</Label></Pop>
-            </g>
-          )}
-          <Actor m={m} who="guide" x={74} pose={back ? "open" : "point"} from="point" since={back ? at(2) : t} />
+          <Paper />
+          <Picture x={-56}>
+            {boxes.map(([letter, value], i) => (
+              <LetterBox key={letter} x={208 + i * 112} y={196} letter={letter} color={colours[i]!}
+                value={back && i === 3 && at(2) < 5 ? "?" : value} open={i === 3 && at(1) < 0 ? at(0) - 3 : at(1) - [2.2, 0.4, 0.8, -9][i]!} />
+            ))}
+            {["=", "+", "×"].map((s, i) => <Label key={s} x={264 + i * 112} y={208} size={36} bold>{s}</Label>)}
+            {at(1) > 2.4 && !back && <Pop t={at(1) - 2.4} x={376} y={62}><Label x={0} y={0} size={31} bold>-50 = -70 + 2 × 10</Label></Pop>}
+            {back && (
+              <g strokeLinecap="round" strokeLinejoin="round">
+                <Pop t={at(2) - 1.4} x={376} y={52}><Label x={0} y={0} size={26} bold>{at(2) > 4 ? "20 ÷ 2 = 10" : "-50 is 20 above -70"}</Label></Pop>
+                <Pop t={at(2) - 1.2} x={376} y={270}><path d="M150 -10 Q0 40 -150 -10 m2 22 l-4 -22 l22 -2" stroke={paint.plum} strokeWidth="8" fill="none" /><Label x={0} y={48} size={23} bold color={paint.plum}>undo, last step first</Label></Pop>
+              </g>
+            )}
+          </Picture>
         </>
       );
     },
@@ -297,20 +306,22 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const at = Math.min(3, Math.max(0, Math.floor((t - 1) / 1.3)));
       return (
         <>
-          <Lab t={t} calm />
-          <Sheet h={210} />
-          {["V", "E", "R", "I"].map((l, i) => {
-            const empty = i === at;
-            return (
-              <g key={l} transform={`translate(${194 + i * 84} 120)`} stroke="none">
-                <rect x="-29" y="-36" width="58" height="58" rx="9" fill={empty ? "#fff" : colours[i]} stroke={empty ? paint.coral : "none"} strokeWidth="5" strokeDasharray="9 7" />
-                <Label x={0} y={5} size={empty ? 38 : 25} bold color={empty ? paint.coral : paint.ink}>{empty ? "?" : ["-50", "-70", "2", "10"][i]}</Label>
-                <Label x={0} y={58} size={26} bold>{l}</Label>
-                {i < 3 && <Label x={42} y={4} size={26} bold>{["=", "+", "×"][i]}</Label>}
-              </g>
-            );
-          })}
-          <Duo m={m} guide={{ pose: "open", since: t, x: 74 }} assistant={{ pose: "think", since: t - 0.5, x: 568, mood: t > 5 ? "happy" : "curious" }} />
+          <Paper />
+          <Picture x={-124} y={55}>
+            <Sheet h={210} />
+            {["V", "E", "R", "I"].map((l, i) => {
+              const empty = i === at;
+              return (
+                <g key={l} transform={`translate(${194 + i * 84} 120)`} stroke="none">
+                  <rect x="-29" y="-36" width="58" height="58" rx="9" fill={empty ? "#fff" : colours[i]} stroke={empty ? paint.coral : "none"} strokeWidth="5" strokeDasharray="9 7" />
+                  <Label x={0} y={5} size={empty ? 38 : 25} bold color={empty ? paint.coral : paint.ink}>{empty ? "?" : ["-50", "-70", "2", "10"][i]}</Label>
+                  <Label x={0} y={58} size={26} bold>{l}</Label>
+                  {i < 3 && <Label x={42} y={4} size={26} bold>{["=", "+", "×"][i]}</Label>}
+                </g>
+              );
+            })}
+          </Picture>
+          <Notes items={[note(t - 0.6, "Run a neuron’s", "formula"), note(t - 2.6, "Find the", "missing number")]} />
         </>
       );
     },
@@ -320,18 +331,18 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
   B4: {
     puzzle: (m) => {
       const { t, at } = m;
-      const doubt = at(1) > 0;
       return (
         <>
-          <Lab t={t} calm />
-          <g transform={`translate(326 ${mix(-160, 150, spring(t))}) rotate(${Math.sin(t * 1.6) * 1.5})`} stroke="none">
-            <rect x="-134" y="-130" width="272" height="264" rx="6" fill={paint.ink} opacity="0.16" transform="translate(5 7)" />
-            <rect x="-134" y="-130" width="268" height="260" rx="6" fill={paint.paper} />
-            <Label x={0} y={-92} size={30} bold color={paint.coral}>Twice as much!</Label>
-            <TwoBars x={-82} y={92} h={142} from={46} />
-          </g>
-          {doubt && <Pop t={at(1) - 0.4} x={170} y={62}><circle r="26" fill={paint.amber} /><Label x={0} y={13} size={38} bold>?</Label></Pop>}
-          <Duo m={m} guide={{ pose: "think", from: "rest", since: at(1), x: 72, mood: doubt ? "curious" : "calm" }} assistant={{ pose: "cheer", from: "rest", since: t, x: 568, mood: "happy", hop: doubt ? 0 : beat(t, 1.1) * 12 }} />
+          <Paper />
+          <Picture x={-128} y={30}>
+            <g transform={`translate(326 ${mix(-160, 150, spring(t))}) rotate(${Math.sin(t * 1.6) * 1.5})`} stroke="none">
+              <rect x="-134" y="-130" width="272" height="264" rx="6" fill={paint.ink} opacity="0.16" transform="translate(5 7)" />
+              <rect x="-134" y="-130" width="268" height="260" rx="6" fill={paint.paper} />
+              <Label x={0} y={-92} size={30} bold color={paint.coral}>Twice as much!</Label>
+              <TwoBars x={-82} y={92} h={142} from={46} />
+            </g>
+          </Picture>
+          <Notes items={[idea(at(0) - 1, "Twice as tall means", "twice as much"), note(at(1) - 2.2, "Is that the", "same thing?")]} />
         </>
       );
     },
@@ -343,23 +354,24 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const l = ease(at(1) - 2.8, 1);
       return (
         <>
-          <Lab t={t} calm />
-          <Sheet x={168} w={430} h={256} />
-          {!cut ? (
-            <Graph x={236} y={232} w={320} h={172} f={(u) => 0.15 + 0.75 * u} drawn={ease(at(0) - 0.8, 1.6)} side="Spikes" bottom="Time">
-              {at(0) > 3 && at(1) < 0 && <path d="M0 -178 V0 H326" stroke={paint.coral} strokeWidth="7" opacity={0.5 + 0.5 * Math.sin(t * 6)} />}
-              {k > 0 && <path d={`M192 0 V${-172 * 0.6 * k}`} stroke={paint.coral} strokeWidth="5" strokeDasharray="9 8" />}
-              {l > 0 && <path d={`M192 ${-172 * 0.6} H${192 - 192 * l}`} stroke={paint.coral} strokeWidth="5" strokeDasharray="9 8" />}
-              {k > 0.95 && <circle cx="192" cy={-172 * 0.6} r="9" fill={paint.coral} />}
-            </Graph>
-          ) : (
-            <>
-              <TwoBars x={250} y={226} h={162} from={from} />
-              <Label x={222} y={232} size={24} bold color={from > 1 ? paint.coral : paint.ink}>{Math.round(from)}</Label>
-              <Pop t={at(2) - 3.4} x={512} y={130}><Card w={130} h={76} fill={paint.rose}><Label x={0} y={-6} size={22} bold>looks</Label><Label x={0} y={24} size={27} bold>double</Label></Card></Pop>
-            </>
-          )}
-          <Actor m={m} who="guide" x={78} pose="point" since={t} mood={cut ? "curious" : "happy"} />
+          <Paper />
+          <Picture x={-63} y={26}>
+            <Sheet x={168} w={430} h={256} />
+            {!cut ? (
+              <Graph x={236} y={232} w={320} h={172} f={(u) => 0.15 + 0.75 * u} drawn={ease(at(0) - 0.8, 1.6)} side="Spikes" bottom="Time">
+                {at(0) > 3 && at(1) < 0 && <path d="M0 -178 V0 H326" stroke={paint.coral} strokeWidth="7" opacity={0.5 + 0.5 * Math.sin(t * 6)} />}
+                {k > 0 && <path d={`M192 0 V${-172 * 0.6 * k}`} stroke={paint.coral} strokeWidth="5" strokeDasharray="9 8" />}
+                {l > 0 && <path d={`M192 ${-172 * 0.6} H${192 - 192 * l}`} stroke={paint.coral} strokeWidth="5" strokeDasharray="9 8" />}
+                {k > 0.95 && <circle cx="192" cy={-172 * 0.6} r="9" fill={paint.coral} />}
+              </Graph>
+            ) : (
+              <>
+                <TwoBars x={250} y={226} h={162} from={from} />
+                <Label x={222} y={232} size={24} bold color={from > 1 ? paint.coral : paint.ink}>{Math.round(from)}</Label>
+                <Pop t={at(2) - 3.4} x={512} y={130}><Card w={130} h={76} fill={paint.rose}><Label x={0} y={-6} size={22} bold>looks</Label><Label x={0} y={24} size={27} bold>double</Label></Card></Pop>
+              </>
+            )}
+          </Picture>
         </>
       );
     },
@@ -368,15 +380,17 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const from = track(t, [[1, 0], [2.8, 46], [3.8, 46], [5.4, 0], [6, 0], [7, 40]]);
       return (
         <>
-          <Lab t={t} calm />
-          <Sheet x={164} w={312} h={204} y={20} />
-          <TwoBars x={240} y={186} h={140} from={from} />
-          <Label x={212} y={192} size={23} bold>{Math.round(from)}</Label>
-          <rect x="164" y="240" width="312" height="72" rx="14" fill={paint.ink} />
-          <Label x={320} y={267} size={21} bold color="#fff">Axis starts at</Label>
-          <path d="M200 290 H440" stroke="#5b6b7a" strokeWidth="9" strokeLinecap="round" />
-          <circle cx={200 + (240 * from) / 50} cy="290" r="14" fill={paint.coral} stroke="#fff" strokeWidth="4" />
-          <Duo m={m} guide={{ pose: "open", since: t, x: 74 }} assistant={{ pose: "hold", since: t - 0.5, x: 562, mood: from > 40 ? "wow" : "curious" }} />
+          <Paper />
+          <Picture x={-120} y={12}>
+            <Sheet x={164} w={312} h={204} y={20} />
+            <TwoBars x={240} y={186} h={140} from={from} />
+            <Label x={212} y={192} size={23} bold>{Math.round(from)}</Label>
+            <rect x="164" y="240" width="312" height="72" rx="14" fill={paint.ink} />
+            <Label x={320} y={267} size={21} bold color="#fff">Axis starts at</Label>
+            <path d="M200 290 H440" stroke="#5b6b7a" strokeWidth="9" strokeLinecap="round" />
+            <circle cx={200 + (240 * from) / 50} cy="290" r="14" fill={paint.coral} stroke="#fff" strokeWidth="4" />
+          </Picture>
+          <Notes items={[note(t - 0.6, "Slide the bottom", "of the graph"), note(t - 3.4, "True numbers,", "tall story")]} />
         </>
       );
     },
@@ -389,12 +403,12 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const [one, two] = [at(0) - 2.2, at(0) - 5];
       return (
         <>
-          <Lab t={t} calm />
-          <Machine x={312} y={226} t={t} busy={busyAt(one) || busyAt(two)} />
-          {two < 0 ? <Feed t={one} x={312} y={226} goesIn="2" comesOut="8" /> : <Feed t={two} x={312} y={226} goesIn="4" comesOut="16" />}
-          {two > 0 && <Pop t={two} x={330} y={36}><Card w={150} h={44}><Label x={0} y={10} bold>2 gives 8</Label></Card></Pop>}
-          {two > 0 && <Pop t={two - 2.2} x={330} y={88}><Card w={150} h={44}><Label x={0} y={10} bold>4 gives 16</Label></Card></Pop>}
-          <Duo m={m} guide={{ pose: "point", since: t, x: 74 }} assistant={{ pose: "wave", from: "rest", since: at(1), x: 574, mood: at(1) > 0 ? "happy" : "curious" }} />
+          <Paper />
+          <Picture x={-126} y={12}>
+            <Machine x={312} y={226} t={t} busy={busyAt(one) || busyAt(two)} />
+            {two < 0 ? <Feed t={one} x={312} y={226} goesIn="2" comesOut="8" /> : <Feed t={two} x={312} y={226} goesIn="4" comesOut="16" />}
+          </Picture>
+          <Notes items={[note(two, "2 gives 8"), note(two - 2.2, "4 gives 16"), idea(at(1) - 0.2, "I know the rest,", "so no need to test")]} />
         </>
       );
     },
@@ -404,25 +418,27 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const go = at(0) - 2;
       return (
         <>
-          <Lab t={t} calm />
-          {!shapes ? (
-            <>
-              <Machine x={356} y={220} t={t} busy={busyAt(go % 2.7)} mark="f" color={paint.teal} />
-              <Feed t={go < 0 ? -1 : go % 2.7} x={356} y={220} goesIn={go < 2.7 ? "3" : "5"} comesOut={go < 2.7 ? "12" : "20"} />
-            </>
-          ) : (
-            ([
-              ["line", at(1) - 2.4, (u: number) => 0.05 + 0.85 * u, paint.teal],
-              ["curve", at(1) - 5, (u: number) => (0.95 * u) / (u + 0.12), paint.plum],
-              ["threshold", at(2) - 1, (u: number) => (u < 0.55 ? 0.04 : 0.85), paint.coral],
-            ] as const).map(([name, when, f, c], i) => (
-              <Pop key={name} t={at(1) - i * 0.25 + 0.1} x={222 + i * 156} y={148}>
-                <Card w={144} h={190}><g transform="translate(-52 40)"><Graph x={0} y={0} w={106} h={106} f={f} drawn={ease(when, 1.4)} side="" bottom="" color={c} /></g><Label x={0} y={78} size={24} bold color={c}>{name}</Label></Card>
-              </Pop>
-            ))
-          )}
-          {at(2) > 4.4 && <Neuron x={350} y={296} size={0.5} t={t} glow={beat(t, 0.6)} pulse={(t % 0.6) / 0.6} />}
-          <Actor m={m} who="guide" x={74} pose="point" since={t} />
+          <Paper />
+          <Picture>
+            {!shapes ? (
+              <>
+                <Machine x={320} y={214} t={t} busy={busyAt(go % 2.7)} mark="f" color={paint.teal} />
+                <Feed t={go < 0 ? -1 : go % 2.7} x={320} y={214} goesIn={go < 2.7 ? "3" : "5"} comesOut={go < 2.7 ? "12" : "20"} />
+                <Label x={320} y={334} size={26} bold>One number in, one number out</Label>
+              </>
+            ) : (
+              ([
+                ["line", at(1) - 2.4, (u: number) => 0.05 + 0.85 * u, paint.teal],
+                ["curve", at(1) - 5, (u: number) => (0.95 * u) / (u + 0.12), paint.plum],
+                ["threshold", at(2) - 1, (u: number) => (u < 0.55 ? 0.04 : 0.85), paint.coral],
+              ] as const).map(([name, when, f, c], i) => (
+                <Pop key={name} t={at(1) - i * 0.25 + 0.1} x={164 + i * 156} y={150}>
+                  <Card w={144} h={190}><g transform="translate(-52 40)"><Graph x={0} y={0} w={106} h={106} f={f} drawn={ease(when, 1.4)} side="" bottom="" color={c} /></g><Label x={0} y={78} size={24} bold color={c}>{name}</Label></Card>
+                </Pop>
+              ))
+            )}
+            {at(2) > 4.4 && <Neuron x={300} y={296} size={0.6} t={t} glow={beat(t, 0.6)} pulse={(t % 0.6) / 0.6} />}
+          </Picture>
         </>
       );
     },
@@ -431,17 +447,19 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const names = ["line", "threshold", "curve"];
       return (
         <>
-          <Lab t={t} calm />
-          {[0, 1, 2].map((i) => {
-            const named = t - 2.4 - i * 1;
-            return (
-              <g key={i}>
-                <Machine x={208 + i * 118} y={204 - (i % 2) * 26} t={t + i} busy={t > 1 + i && t < 2.4 + i ? 1 : 0} mark={named > 0 ? "✓" : "?"} color={[paint.teal, paint.coral, paint.violet][i]} size={0.58} />
-                <Pop t={named} x={208 + i * 118} y={98 - (i % 2) * 26}><Card w={116} h={38}><Label x={0} y={8} size={22} bold>{names[i]}</Label></Card></Pop>
-              </g>
-            );
-          })}
-          <Duo m={m} guide={{ pose: "open", since: t, x: 72 }} assistant={{ pose: "hold", since: t, x: 572, mood: t > 4.4 ? "happy" : "curious" }} />
+          <Paper />
+          <Picture x={-126} y={24}>
+            {[0, 1, 2].map((i) => {
+              const named = t - 2.4 - i * 1;
+              return (
+                <g key={i}>
+                  <Machine x={208 + i * 118} y={204 - (i % 2) * 26} t={t + i} busy={t > 1 + i && t < 2.4 + i ? 1 : 0} mark={named > 0 ? "✓" : "?"} color={[paint.teal, paint.coral, paint.violet][i]} size={0.58} />
+                  <Pop t={named} x={208 + i * 118} y={98 - (i % 2) * 26}><Card w={106} h={36}><Label x={0} y={7} size={20} bold>{names[i]}</Label></Card></Pop>
+                </g>
+              );
+            })}
+          </Picture>
+          <Notes items={[note(t - 0.6, "Feed three", "mystery machines"), note(t - 2.8, "Name each one", "by its shape")]} />
         </>
       );
     },
@@ -454,16 +472,17 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const level = mix(1, 0.5, ease(at(0) - 2.2, 2.2));
       return (
         <>
-          <Lab t={t} calm />
-          <g transform="translate(320 300)" strokeLinejoin="round">
-            <path d="M-84 -210 L-62 0 H62 L84 -210 Z" fill="#fff" fillOpacity="0.8" />
-            <path d={`M${-62 - 21 * level} ${-200 * level} q${20} ${Math.sin(t * 4) * 5} ${(124 + 42 * level) / 2} 0 t${(124 + 42 * level) / 2} 0 L62 -3 H-62 Z`} fill={paint.teal} stroke="none" />
-            <path d="M-84 -210 L-62 0 H62 L84 -210" fill="none" stroke={paint.ink} strokeWidth="6" strokeLinecap="round" />
-            {[0, 1, 2, 3].map((i) => { const k = (t * 1.2 + i / 4) % 1; return <circle key={i} cx={66 + k * 34} cy={-24 + k * k * 30} r={6 - k * 3} fill={paint.teal} />; })}
-            {level < 0.99 && <path d="M-100 -200 V-100" stroke={paint.coral} strokeWidth="6" strokeDasharray="10 9" strokeLinecap="round" />}
-          </g>
-          <Bubble t={at(1) - 0.4} x={438} y={50} lines={["Next: empty!"]} />
-          <Duo m={m} guide={{ pose: "point", since: t, x: 74, mood: "curious" }} assistant={{ pose: at(1) > 0 ? "open" : "rest", from: "rest", since: at(1), x: 568, mood: at(1) > 0 ? "happy" : "calm" }} />
+          <Paper />
+          <Picture x={-120} y={8}>
+            <g transform="translate(320 300)" strokeLinejoin="round">
+              <path d="M-84 -210 L-62 0 H62 L84 -210 Z" fill="#fff" fillOpacity="0.8" />
+              <path d={`M${-62 - 21 * level} ${-200 * level} q${20} ${Math.sin(t * 4) * 5} ${(124 + 42 * level) / 2} 0 t${(124 + 42 * level) / 2} 0 L62 -3 H-62 Z`} fill={paint.teal} stroke="none" />
+              <path d="M-84 -210 L-62 0 H62 L84 -210" fill="none" stroke={paint.ink} strokeWidth="6" strokeLinecap="round" />
+              {[0, 1, 2, 3].map((i) => { const k = (t * 1.2 + i / 4) % 1; return <circle key={i} cx={66 + k * 34} cy={-24 + k * k * 30} r={6 - k * 3} fill={paint.teal} />; })}
+              {level < 0.99 && <path d="M-100 -200 V-100" stroke={paint.coral} strokeWidth="6" strokeDasharray="10 9" strokeLinecap="round" />}
+            </g>
+          </Picture>
+          <Notes items={[note(at(0) - 0.4, "A voltage", "leaks away"), note(at(0) - 3, "Half has gone"), idea(at(1) - 0.2, "Next moment:", "all gone")]} />
         </>
       );
     },
@@ -474,25 +493,26 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const doubled = Math.max(0, Math.min(3, Math.floor((at(1) - 1.6) / 1.1)));
       return (
         <>
-          <Lab t={t} calm />
-          {!grow && !count && [64, 32, 16, 8].map((v, i) => {
-            const k = spring(at(0) - [0.6, 3.4, 4.6, 5.6][i]!);
-            return k > 0 && <g key={v}><rect x={184 + i * 108} y={290 - v * 3.5 * k} width="76" height={v * 3.5 * k} rx="6" fill={colours[i]} /><Label x={222 + i * 108} y={280 - v * 3.5 * k} size={28} bold>{v}</Label></g>;
-          })}
-          {grow && Array.from({ length: 2 ** doubled }, (_, i) => {
-            const across = [1, 2, 2, 4][doubled]!;
-            const down = 2 ** doubled / across;
-            return <g key={i} transform={`translate(${374 + ((i % across) - (across - 1) / 2) * 96} ${158 + (Math.floor(i / across) - (down - 1) / 2) * 96 + Math.sin(t * 3 + i) * 3}) scale(${mix(0.6, 1, spring(at(1) - 1.6 - doubled * 1.1 + (doubled ? 0 : 3)))})`}><circle r="40" fill={paint.cell} /><circle r="15" fill={paint.cellDark} /><circle cx="-14" cy="-15" r="7" fill="#fff" opacity="0.5" /></g>;
-          })}
-          {grow && <Label x={374} y={284} size={34} bold>{2 ** doubled}</Label>}
-          {count && [1, 2, 4, 8].map((v, i) => (
-            <g key={v}>
-              <Pop t={at(2) + 0.1 - i * 0.2} x={208 + i * 112} y={128}><Card w={78} h={70} fill={colours[i]}><Label x={0} y={13} size={36} bold>{v}</Label></Card></Pop>
-              {i > 0 && <Pop t={at(2) - 1.2 - i * 0.7} x={152 + i * 112} y={196}><path d="M-46 -14 Q0 32 46 -14 m-20 4 l20 -4 l2 20" stroke={paint.plum} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /><Label x={0} y={42} size={28} bold color={paint.plum}>{i}</Label></Pop>}
-            </g>
-          ))}
-          {count && <Pop t={at(2) - 4.6} x={376} y={294}><Card w={316} h={44} fill="#fff"><Label x={0} y={10} size={26} bold>3 doublings: logarithm</Label></Card></Pop>}
-          <Actor m={m} who="guide" x={74} pose="open" since={t} />
+          <Paper />
+          <Picture x={-54}>
+            {!grow && !count && [64, 32, 16, 8].map((v, i) => {
+              const k = spring(at(0) - [0.6, 3.4, 4.6, 5.6][i]!);
+              return k > 0 && <g key={v}><rect x={184 + i * 108} y={290 - v * 3.5 * k} width="76" height={v * 3.5 * k} rx="6" fill={colours[i]} /><Label x={222 + i * 108} y={280 - v * 3.5 * k} size={28} bold>{v}</Label></g>;
+            })}
+            {grow && Array.from({ length: 2 ** doubled }, (_, i) => {
+              const across = [1, 2, 2, 4][doubled]!;
+              const down = 2 ** doubled / across;
+              return <g key={i} transform={`translate(${374 + ((i % across) - (across - 1) / 2) * 96} ${158 + (Math.floor(i / across) - (down - 1) / 2) * 96 + Math.sin(t * 3 + i) * 3}) scale(${mix(0.6, 1, spring(at(1) - 1.6 - doubled * 1.1 + (doubled ? 0 : 3)))})`}><circle r="40" fill={paint.cell} /><circle r="15" fill={paint.cellDark} /><circle cx="-14" cy="-15" r="7" fill="#fff" opacity="0.5" /></g>;
+            })}
+            {grow && <Label x={374} y={284} size={34} bold>{2 ** doubled}</Label>}
+            {count && [1, 2, 4, 8].map((v, i) => (
+              <g key={v}>
+                <Pop t={at(2) + 0.1 - i * 0.2} x={208 + i * 112} y={128}><Card w={78} h={70} fill={colours[i]}><Label x={0} y={13} size={36} bold>{v}</Label></Card></Pop>
+                {i > 0 && <Pop t={at(2) - 1.2 - i * 0.7} x={152 + i * 112} y={196}><path d="M-46 -14 Q0 32 46 -14 m-20 4 l20 -4 l2 20" stroke={paint.plum} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /><Label x={0} y={42} size={28} bold color={paint.plum}>{i}</Label></Pop>}
+              </g>
+            ))}
+            {count && <Pop t={at(2) - 4.6} x={376} y={294}><Card w={316} h={44} fill="#fff"><Label x={0} y={10} size={26} bold>3 doublings: logarithm</Label></Card></Pop>}
+          </Picture>
         </>
       );
     },
@@ -503,10 +523,12 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const f = (u: number) => (t < 2.7 ? 0.95 * 0.5 ** (u * 5) : mix(0.95 * 2 ** (u * 5 - 5), 0.05 + 0.9 * u, k));
       return (
         <>
-          <Lab t={t} calm />
-          <Sheet x={154} w={332} h={256} />
-          <Graph x={206} y={236} w={254} h={176} f={f} drawn={drawn} side={k > 0.5 ? "Doublings" : "Value"} bottom="Steps" color={t < 2.7 ? paint.plum : paint.teal} />
-          <Duo m={m} guide={{ pose: "point", since: t, x: 72 }} assistant={{ pose: k > 0.6 ? "cheer" : "think", from: "think", since: k > 0.6 ? t - 5.4 : t, x: 570, mood: k > 0.6 ? "wow" : "curious" }} />
+          <Paper />
+          <Picture x={-128} y={28}>
+            <Sheet x={154} w={332} h={256} />
+            <Graph x={206} y={236} w={254} h={176} f={f} drawn={drawn} side={k > 0.5 ? "Doublings" : "Value"} bottom="Steps" color={t < 2.7 ? paint.plum : paint.teal} />
+          </Picture>
+          <Notes items={[note(t - 0.6, "Watch it fade"), note(t - 2.8, "Watch it grow"), note(t - 4.6, "Turn the curve", "into a line")]} />
         </>
       );
     },
@@ -518,12 +540,14 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const { t, at } = m;
       return (
         <>
-          <Lab t={t} calm />
-          <g transform={`translate(320 ${mix(-120, 140, spring(t - 0.2))}) rotate(${Math.sin(t * 1.4) * 2})`}>
-            <Card w={290} h={150} fill="#fff3bf"><Label x={0} y={20} size={48} bold color={paint.plum}>x̄ = Σ xᵢ ÷ N</Label></Card>
-          </g>
-          {[4, 7, 3, 6, 5].map((c, i) => <Pop key={i} t={at(0) - 2.6 - i * 0.2} x={200 + i * 60} y={272}><Card w={48} h={48} fill={colours[i]}><Label x={0} y={11} size={30} bold>{c}</Label></Card></Pop>)}
-          <Duo m={m} guide={{ pose: "point", since: t, x: 72 }} assistant={{ pose: "think", from: "rest", since: at(1) + 0.4, x: 572, mood: at(1) > 0 ? "wow" : "curious", look: [Math.sin(t * 3) * 0.6 + 0.4, -0.5] }} />
+          <Paper />
+          <Picture x={-122} y={-10}>
+            <g transform={`translate(320 ${mix(-120, 140, spring(t - 0.2))}) rotate(${Math.sin(t * 1.4) * 2})`}>
+              <Card w={290} h={150} fill="#fff3bf"><Label x={0} y={20} size={48} bold color={paint.plum}>x̄ = Σ xᵢ ÷ N</Label></Card>
+            </g>
+            {[4, 7, 3, 6, 5].map((c, i) => <Pop key={i} t={at(0) - 2.6 - i * 0.2} x={200 + i * 60} y={272}><Card w={48} h={48} fill={colours[i]}><Label x={0} y={11} size={30} bold>{c}</Label></Card></Pop>)}
+          </Picture>
+          <Notes items={[note(at(0) - 0.4, "One line of symbols"), note(at(0) - 2.6, "Five spike counts"), idea(at(1) - 0.2, "It’s a secret code")]} />
         </>
       );
     },
@@ -533,20 +557,21 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const chosen = Math.min(4, Math.max(0, Math.floor((at(2) - 0.6) / 0.9)));
       return (
         <>
-          <Lab t={t} calm />
-          {!doors ? (
-            <>
-              <Pop t={t} x={250} y={150}><Card w={150} h={170} fill={paint.plum}><Label x={0} y={42} size={118} bold color="#fff">Σ</Label></Card></Pop>
-              <Pop t={at(1) - 0.9} x={250} y={266}><Label x={0} y={0} size={28} bold>sigma</Label></Pop>
-              {at(1) > 1.8 ? <Bubble t={at(1) - 1.8} x={462} y={126} lines={["Add these up!"]} tail="left" /> : <Pop t={at(0) - 1.4} x={452} y={150}><Card w={190} h={100}><path d="M-70 -20 H70 M-70 4 H50 M-70 28 H60" stroke="#93a4b5" strokeWidth="9" strokeLinecap="round" /></Card></Pop>}
-            </>
-          ) : (
-            <>
-              <Lockers x={226} y={200} counts={[4, 7, 3, 6, 5]} lit={(i) => i === chosen} />
-              <Label x={354} y={104} size={62} bold color={paint.plum}>x</Label><Label x={384} y={118} size={38} bold color={paint.coral}>{chosen + 1}</Label>
-            </>
-          )}
-          <Actor m={m} who="guide" x={74} pose="point" since={t} />
+          <Paper />
+          <Picture y={18}>
+            {!doors ? (
+              <>
+                <Pop t={t} x={204} y={150}><Card w={150} h={170} fill={paint.plum}><Label x={0} y={42} size={118} bold color="#fff">Σ</Label></Card></Pop>
+                <Pop t={at(1) - 0.9} x={204} y={266}><Label x={0} y={0} size={28} bold>sigma</Label></Pop>
+                {at(1) > 1.8 ? <Pop t={at(1) - 1.8} x={430} y={150}><Card w={200} h={84} fill={paint.amber}><Label x={0} y={10} size={27} bold>Add these up</Label></Card></Pop> : <Pop t={at(0) - 1.4} x={430} y={150}><Card w={190} h={100}><path d="M-70 -20 H70 M-70 4 H50 M-70 28 H60" stroke="#93a4b5" strokeWidth="9" strokeLinecap="round" /></Card></Pop>}
+              </>
+            ) : (
+              <>
+                <Lockers x={192} y={216} counts={[4, 7, 3, 6, 5]} lit={(i) => i === chosen} />
+                <Label x={312} y={120} size={62} bold color={paint.plum}>x</Label><Label x={342} y={134} size={38} bold color={paint.coral}>{chosen + 1}</Label>
+              </>
+            )}
+          </Picture>
         </>
       );
     },
@@ -557,10 +582,12 @@ export const drawingsB: Record<string, Record<Scene["kind"], Draw>> = {
       const shown = counts.slice(from, to + 1);
       return (
         <>
-          <Lab t={t} calm />
-          <Lockers x={192} y={92} counts={counts} lit={(i) => t > 1 && i >= from && i <= to} />
-          {t > 1.4 && <g transform="translate(320 212)"><Card w={350} h={62}><Label x={0} y={11} size={31} bold>{shown.join(" + ")} = {shown.reduce((a, b) => a + b, 0)}</Label></Card></g>}
-          <Duo m={m} guide={{ pose: "open", since: t, x: 72 }} assistant={{ pose: "point", from: "rest", since: t - 1, x: 574, mood: t > 4.8 ? "happy" : "curious" }} />
+          <Paper />
+          <Picture x={-124} y={30}>
+            <Lockers x={192} y={92} counts={counts} lit={(i) => t > 1 && i >= from && i <= to} />
+            {t > 1.4 && <g transform="translate(320 212)"><Card w={350} h={62}><Label x={0} y={11} size={31} bold>{shown.join(" + ")} = {shown.reduce((a, b) => a + b, 0)}</Label></Card></g>}
+          </Picture>
+          <Notes items={[note(t - 0.6, "Choose which", "boxes to add"), note(t - 3, "Read it as", "plain arithmetic")]} />
         </>
       );
     },

@@ -1,43 +1,52 @@
 import type { ReactNode } from "react";
-import { Person, type PersonProps } from "./cast";
 import { ease, paint, spring } from "./motion";
-import { Confetti } from "./props";
-import { Lab } from "./sets";
+import { Label, Pop } from "./props";
+import { Paper } from "./sets";
 
-/**
- * `t` is seconds since the scene began. `at(n)` is seconds since its line n began, and is negative before.
- * `voice` is how open the speaker's mouth is, from 0 to 1.
- */
-export type Moment = { t: number; at: (line: number) => number; who?: "guide" | "assistant"; voice: number };
+/** `t` is seconds since the scene began. `at(n)` is seconds since its line n began, and is negative before. */
+export type Moment = { t: number; at: (line: number) => number };
 export type Draw = (m: Moment) => ReactNode;
 
-type Extra = Partial<PersonProps>;
-/** One character, already talking, listening and looking at the right moments. */
-export function Actor({ m, who, ...rest }: { m: Moment; who: "guide" | "assistant" } & Extra) {
-  const home = who === "guide" ? { x: 78 } : { x: 562, flip: true };
-  const talking = m.who === who;
-  return <Person {...home} who={who} t={m.t} voice={talking ? m.voice : 0} mood={talking ? "happy" : "calm"} look={[0.8, -0.1]} {...rest} />;
-}
-export function Duo({ m, guide, assistant }: { m: Moment; guide?: Extra; assistant?: Extra }) {
-  return (
-    <>
-      <Actor m={m} who="guide" {...guide} />
-      <Actor m={m} who="assistant" {...assistant} />
-    </>
-  );
+/** Moves a whole picture. Beside notes, its middle should sit near x = 200. On its own, near x = 320. */
+export const Picture = ({ x = 0, y = 0, children }: { x?: number; y?: number; children: ReactNode }) => <g transform={`translate(${x} ${y})`}>{children}</g>;
+
+/** A short description. It appears once `t` passes zero. Each line holds about 18 letters. */
+type Note = { t: number; lines: string[]; idea?: boolean };
+export const note = (t: number, ...lines: string[]): Note => ({ t, lines });
+/** The tempting wrong idea, in the Assistant's voice. */
+export const idea = (t: number, ...lines: string[]): Note => ({ t, lines, idea: true });
+
+/** Description cards: down the right-hand side, or in a row along the bottom. */
+export function Notes({ items, row = false }: { items: Note[]; row?: boolean }) {
+  const w = row ? 200 : 226;
+  const tall = (n: Note) => n.lines.length * 25 + (n.idea ? 48 : 26);
+  const all = items.map(tall);
+  const total = all.reduce((a, b) => a + b, 0) + (items.length - 1) * 16;
+  return items.map((n, i) => {
+    const h = all[i]!;
+    const x = row ? 320 + (i - (items.length - 1) / 2) * (w + 8) : 508;
+    const y = row ? 346 - h / 2 : 180 - total / 2 + all.slice(0, i).reduce((a, b) => a + b + 16, 0) + h / 2;
+    const top = -h / 2 + (n.idea ? 56 : 32);
+    return (
+      <Pop key={n.lines.join()} t={n.t} x={x} y={y}>
+        <rect x={-w / 2 + 2} y={-h / 2 + 4} width={w} height={h} rx="8" fill={paint.ink} opacity="0.16" stroke="none" />
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="8" fill={n.idea ? "#fff0cf" : "#fff"} stroke={n.idea ? paint.coral : "none"} strokeWidth="3" strokeDasharray="8 6" />
+        {!n.idea && <rect x={-w / 2} y={-h / 2} width="8" height={h} rx="4" fill={paint.teal} stroke="none" />}
+        {n.idea && <Label x={0} y={-h / 2 + 27} size={18} bold color="#b03c22">Tempting idea</Label>}
+        {n.lines.map((l, j) => <Label key={l} x={n.idea ? 0 : 4} y={top + j * 25} size={21} bold>{l}</Label>)}
+      </Pop>
+    );
+  });
 }
 
 /** The closing scene: what the learner will be able to do, ticked off one by one. */
 export function Achieve({ m, items }: { m: Moment; items: string[] }) {
   const { t } = m;
   const h = items.length * 50 + 44;
-  const done = 0.7 + items.length * 0.75;
-  const jump = (o: number) => (t > done ? Math.abs(Math.sin((t - done) * 5 + o)) * 16 * Math.exp(-(t - done) * 0.7) : 0);
   return (
     <>
-      <Lab t={t} calm />
-      <Confetti t={t - done} />
-      <g transform={`translate(150 ${172 - h / 2 + (1 - spring(t + 0.1)) * -60})`} stroke="none">
+      <Paper />
+      <g transform={`translate(320 ${188 + (1 - spring(t + 0.1)) * -60}) scale(1.25) translate(-170 ${-h / 2})`} stroke="none">
         <rect x="4" y="7" width="340" height={h} rx="12" fill={paint.ink} opacity="0.18" />
         <rect width="340" height={h} rx="12" fill="#c08a55" />
         <rect x="11" y="11" width="318" height={h - 22} rx="6" fill={paint.paper} />
@@ -54,8 +63,6 @@ export function Achieve({ m, items }: { m: Moment; items: string[] }) {
           );
         })}
       </g>
-      <Actor m={m} who="guide" x={70} pose="cheer" from="open" since={t - done} mood="happy" hop={jump(0)} />
-      <Actor m={m} who="assistant" x={570} pose="cheer" from="rest" since={t - done} mood="happy" hop={jump(1.2)} />
     </>
   );
 }

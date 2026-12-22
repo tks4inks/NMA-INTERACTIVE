@@ -22,7 +22,7 @@ export type Lesson = (typeof lessonList)[number];
 export const lessons: Lesson[] = lessonList;
 export const findLesson = (code: string) => lessons.find((l) => l.code === code.toUpperCase());
 
-export type Timing = { seconds: number; lines: { text: string; start: number; end: number; mouth: string }[] };
+export type Timing = { seconds: number; lines: { text: string; start: number; end: number }[] };
 export const intros = introContent.map((i) => {
   const timing = (timings as Record<string, Timing>)[i.lesson];
   if (!timing) throw new Error(`Record the voices for intro ${i.lesson}`);
@@ -77,7 +77,7 @@ export function furthestStep(lesson: Lesson, p: Progress): string {
   return lesson.beats.find((b) => !p.finished[stepKey(lesson, b.id)])?.id ?? "practice";
 }
 
-/** Where a plain lesson link leads. New lessons start with the cartoon. */
+/** Where a plain lesson link leads. New lessons start with the intro. */
 export function resumeStep(lesson: Lesson, p: Progress): string {
   if (isDone(lesson, p)) return "intro";
   return lesson.beats.some((b) => p.finished[stepKey(lesson, b.id)]) ? furthestStep(lesson, p) : "intro";

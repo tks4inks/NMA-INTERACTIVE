@@ -203,7 +203,7 @@ for (const lesson of lessons) {
   });
 }
 
-test("the cartoon plays with sound, can be moved, and ends", async ({ page }) => {
+test("the intro plays with sound, can be moved, and ends", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("./");
@@ -219,7 +219,7 @@ test("the cartoon plays with sound, can be moved, and ends", async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test("without its sound file, the cartoon still plays", async ({ page }) => {
+test("without its sound file, the intro still plays", async ({ page }) => {
   await page.route("**/*.mp3", (r) => r.abort());
   await page.goto("./#/lesson/a1");
   await page.getByRole("button", { name: /^Play the intro/ }).click();

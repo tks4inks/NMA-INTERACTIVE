@@ -26,7 +26,7 @@ export function LessonPage({ code, step }: { code: string; step?: string }) {
   const link = (i: number) => `#/lesson/${code.toLowerCase()}/${steps[i]}`;
   const nameOf = (id: string) => {
     const b = lesson.beats.find((x) => x.id === id);
-    return b ? stepNames[b.kind] : id === "intro" ? "Cartoon" : "Practice";
+    return b ? stepNames[b.kind] : id === "intro" ? "Intro" : "Practice";
   };
 
   function goOn() {

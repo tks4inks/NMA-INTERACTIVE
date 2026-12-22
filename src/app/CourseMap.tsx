@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { acts, nmaOrder, tracks, tutorial } from "../engine/course";
+import { isDone, nextUp, openTrack, passed } from "../engine/lessons";
 import type { Case, Track } from "../engine/map-schema";
+import { useProgress } from "../progress/store";
 import { TwoPictures } from "./TwoPictures";
 
 function Sources({ ids, label }: { ids: string[]; label: string }) {
@@ -19,7 +21,7 @@ function Sources({ ids, label }: { ids: string[]; label: string }) {
   );
 }
 
-function Row(props: { tab: string; title: string; note: string; open: boolean; children: ReactNode }) {
+function Row(props: { tab: string; title: string; note: string; open: boolean; status?: string; children: ReactNode }) {
   return (
     <li>
       <details className="row">
@@ -31,7 +33,7 @@ function Row(props: { tab: string; title: string; note: string; open: boolean; c
             <h3>{props.title}</h3>
             <span className="note">{props.note}</span>
           </span>
-          <span className="status">{props.open ? "Open" : "Not open yet"}</span>
+          <span className="status">{props.status ?? (props.open ? "Open" : "Not open yet")}</span>
         </summary>
         <div className="row-body">{props.children}</div>
       </details>
@@ -40,22 +42,40 @@ function Row(props: { tab: string; title: string; note: string; open: boolean; c
 }
 
 function TrackRow({ track }: { track: Track }) {
+  const { progress } = useProgress();
+  const open = openTrack(track.letter);
+  const at = `#/track/${track.letter.toLowerCase()}`;
+  const done = open?.investigations.filter((l) => isDone(l, progress)).map((l) => l.code) ?? [];
   return (
     <Row
       tab={track.letter}
       title={track.title}
       note={`Track ${track.letter}, ${track.lessons.length} lessons`}
-      open={track.status === "open"}
+      open={Boolean(open)}
+      status={passed(track.letter, progress) ? "Complete" : done.length ? `${done.length} of ${track.lessons.length} done` : undefined}
     >
       <h4>By the end, you can</h4>
       <ol className="lessons">
         {track.lessons.map((lesson) => (
           <li key={lesson.id}>
-            <strong>{lesson.title}</strong>
-            <span>{lesson.canDo}</span>
+            {open ? (
+              <a href={`#/lesson/${lesson.id.toLowerCase()}`}>{lesson.title}</a>
+            ) : (
+              <strong>{lesson.title}</strong>
+            )}
+            <span>
+              {lesson.canDo}
+              {done.includes(lesson.id) && " (done)"}
+            </span>
           </li>
         ))}
       </ol>
+      {open && (
+        <div className="button-row">
+          <a className="action" href={`${at}/board`}>Clue board</a>
+          <a className="action" href={`${at}/checkpoint`}>Checkpoint {track.letter}</a>
+        </div>
+      )}
       <Sources
         label="Adapted from these NMA lessons"
         ids={[...new Set(track.lessons.flatMap((l) => l.nmaSource))]}
@@ -172,6 +192,8 @@ function NmaOrder() {
 
 export function CourseMap() {
   const [inNmaOrder, setInNmaOrder] = useState(false);
+  const { progress } = useProgress();
+  const next = nextUp(progress);
   return (
     <>
       <div className="opening">
@@ -181,7 +203,18 @@ export function CourseMap() {
             Learn how scientists read the brain by solving that question yourself, one clue at a time. You need
             no maths or coding to begin.
           </p>
-          <p>The course is still being built, so nothing is open yet. This map shows the whole route.</p>
+          <div className="begin">
+            {next ? (
+              <a className="primary" href={next.href}>
+                {next.started ? "Continue" : "Start here"}: {next.label}
+              </a>
+            ) : (
+              <p>
+                <strong>You have finished everything that is open.</strong>
+              </p>
+            )}
+          </div>
+          <p>Track A is open. The rest is still being built, and this map shows the whole route.</p>
         </div>
         <TwoPictures />
       </div>

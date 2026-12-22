@@ -1,4 +1,5 @@
-/* Ledger paper and ink. --accent is kept for things the learner can move or press. */
+/* Ledger paper and ink. --accent is kept for things the learner can move or press.
+   --teal and --plum are for drawings and data. */
 :root {
   color-scheme: light;
   --paper: #edf1ee;
@@ -8,6 +9,8 @@
   --rule: #c3cec9;
   --accent: #a8430f;
   --tab: #d5dfda;
+  --teal: #1f6f72;
+  --plum: #8a3b6b;
   --display: "Zilla Slab", Georgia, serif;
   --body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
 }
@@ -21,6 +24,8 @@
   --rule: #3a4852;
   --accent: #f0a35c;
   --tab: #2b3943;
+  --teal: #6fc2c0;
+  --plum: #e39bc4;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,6 +38,8 @@
     --rule: #3a4852;
     --accent: #f0a35c;
     --tab: #2b3943;
+    --teal: #6fc2c0;
+    --plum: #e39bc4;
   }
 }
 
@@ -132,7 +139,8 @@ main:focus {
 
 .site-header nav {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
 }
 
 .site-header [aria-current] {
@@ -329,6 +337,13 @@ main:focus {
   color: var(--ink-soft);
 }
 
+@media (max-width: 34rem) {
+  .site-header nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
 @media (min-width: 52rem) {
   .opening {
     grid-template-columns: 1.7fr 1fr;
@@ -350,5 +365,750 @@ main:focus {
 
   .status {
     grid-column: auto;
+  }
+}
+
+/* Lessons */
+.primary,
+.plain-button,
+a.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+
+a.action {
+  text-decoration: none;
+}
+
+.primary {
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.primary[aria-disabled="true"] {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--rule);
+  cursor: default;
+}
+
+.plain-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.begin {
+  margin-top: 1.5rem;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+}
+
+.sr-only,
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.file {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.file:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiet,
+.kicker {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+h2.kicker {
+  font-family: var(--body);
+  font-weight: 400;
+}
+
+.kicker a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
+.lesson,
+.board-page {
+  padding-block: 0.5rem 3rem;
+}
+
+.lesson-head h1 {
+  max-width: 44rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+}
+
+.steps {
+  display: flex;
+  gap: 4px;
+  max-width: 44rem;
+  margin-block: 0.25rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  flex: 1;
+}
+
+/* A thin bar inside a target tall enough to press. */
+.steps a,
+.steps span {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+}
+
+.steps a::before,
+.steps span::before {
+  content: "";
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+
+.steps a::before {
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.steps a[aria-current]::before {
+  height: 12px;
+  opacity: 1;
+}
+
+.step,
+.stack {
+  max-width: 44rem;
+}
+
+.step:has(.with-lab) {
+  max-width: none;
+}
+
+.step > * + *,
+.stack > * + *,
+.exercise > * + *,
+.lab > * + *,
+.lab-side > * + *,
+.key-ideas > * + *,
+.ticket > * + * {
+  margin-top: 1rem;
+}
+
+.story {
+  max-width: 40rem;
+  font-size: 1.2rem;
+}
+
+.question {
+  display: block;
+  max-width: 40rem;
+  font: 600 1.35rem/1.3 var(--display);
+}
+
+.options,
+.tool-buttons,
+.cards,
+.clue-list,
+.skills,
+.solved {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.options button,
+.tool-buttons button,
+.cards button,
+.blanks button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.options button[aria-pressed="true"],
+.blanks button[aria-pressed="true"] {
+  box-shadow: inset 6px 0 0 var(--accent);
+  padding-left: 1.4rem;
+}
+
+.options button:disabled {
+  border-color: var(--rule);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.reply {
+  min-height: 1.5rem;
+}
+
+.hints ol {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hints li {
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--tab);
+  background: var(--sheet);
+}
+
+.lesson-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.lesson-foot .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lab {
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.with-lab,
+.compare,
+.board {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+}
+
+.with-lab > * {
+  min-width: 0;
+}
+
+.tag {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.lab .tag + * {
+  margin-top: 0.25rem;
+}
+
+.lab-reply {
+  min-height: 1.6rem;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.slider output {
+  font-weight: 650;
+}
+
+.slider input,
+.intro-controls input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.slider input {
+  grid-column: 1 / -1;
+}
+
+.readouts {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.readouts dd {
+  margin: 0;
+  font: 600 1.8rem/1.1 var(--display);
+}
+
+.plot,
+.drawing {
+  position: relative;
+}
+
+.plot svg,
+.drawing svg {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.plot text {
+  fill: var(--ink-soft);
+  font-size: 14px;
+}
+
+.plot .axis-name,
+.plot .strong,
+.plot .mark-name {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.plot .mark-name {
+  paint-order: stroke;
+  stroke: var(--sheet);
+  stroke-width: 6px;
+}
+
+.plot path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.plot .grid {
+  stroke: var(--rule);
+  opacity: 0.6;
+}
+
+.plot .axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.plot .series {
+  stroke: var(--teal);
+  stroke-width: 2.5;
+}
+
+.plot .mark-line {
+  stroke: var(--plum);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+.plot .dot {
+  fill: var(--teal);
+  stroke: var(--sheet);
+  stroke-width: 2;
+}
+
+.plot .dot.open {
+  fill: var(--sheet);
+  stroke: var(--teal);
+  stroke-width: 3;
+}
+
+.plot figcaption:not(.sr-only),
+.drawing figcaption {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+/* Drawings share one hand: round, even ink lines. */
+.drawing svg,
+.intro-stage > svg,
+.raster,
+.disc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.side-by-side {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.disc {
+  width: 6rem;
+}
+
+.disc-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.raster {
+  width: 100%;
+}
+
+.tries {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+
+.tries span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-height: 1.9rem;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.tries .yes {
+  background: var(--teal);
+  color: var(--sheet);
+}
+
+.ticket {
+  padding: 1rem;
+  background: var(--paper);
+}
+
+.day-cards {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  counter-reset: day;
+  list-style: none;
+}
+
+.day-cards li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  counter-increment: day;
+}
+
+.day-cards li::before {
+  content: counter(day);
+  font: 600 1.25rem var(--display);
+}
+
+.movers {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.movers button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--accent);
+  font: 650 1.2rem var(--body);
+  cursor: pointer;
+}
+
+.movers button[aria-disabled="true"] {
+  border-color: var(--rule);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.tool-buttons {
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+
+.tool-buttons button > * {
+  display: block;
+}
+
+.tool-buttons button {
+  height: 100%;
+}
+
+.compare > div {
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+textarea,
+.number-answer input,
+.search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+
+.number-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.number-answer input {
+  width: 7rem;
+}
+
+.search {
+  display: block;
+}
+
+.key-ideas fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.key-ideas label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 44px;
+}
+
+.key-ideas input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--accent);
+}
+
+.term-name {
+  font-size: 2rem;
+}
+
+.term {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted var(--accent);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+}
+
+.term-card {
+  position: fixed;
+  inset: auto 0 1rem;
+  width: min(34rem, calc(100vw - 2rem));
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.term-card strong::first-letter,
+.glossary dt::first-letter {
+  text-transform: uppercase;
+}
+
+.glossary dt {
+  font-weight: 650;
+}
+
+.glossary dd {
+  margin: 0 0 1rem;
+}
+
+/* Clues are index cards. */
+.clue {
+  max-width: 26rem;
+  padding: 0.75rem 1.25rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-top: 10px solid var(--teal);
+  background: var(--sheet);
+  font: 600 1.25rem/1.35 var(--display);
+}
+
+.clue .kicker {
+  font-family: var(--body);
+  font-weight: 400;
+}
+
+.clue.fresh {
+  margin-block: 1rem;
+  animation: pin 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(-6deg);
+  }
+}
+
+.prose .clue-list {
+  padding: 0;
+}
+
+.board,
+.board-page > .story {
+  margin-top: 1rem;
+}
+
+.blanks {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 0;
+  list-style: none;
+}
+
+.blanks button > * {
+  display: block;
+}
+
+.blanks span {
+  color: var(--ink-soft);
+}
+
+.cards button.used {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.skills li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+}
+
+.score {
+  font-weight: 650;
+}
+
+/* The cartoon */
+.intro {
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.intro-head {
+  padding: 0.75rem 1.25rem 0;
+}
+
+.intro-stage > svg {
+  display: block;
+  width: 100%;
+  font-family: var(--body);
+}
+
+.intro-caption {
+  min-height: 5.2rem;
+  padding: 0.25rem 1.25rem 0;
+  font-size: 1.15rem;
+}
+
+.intro-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-height: 64px;
+  padding: 0.5rem 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.intro-controls button {
+  flex: none;
+}
+
+.intro-time {
+  flex: none;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro > .quiet {
+  padding-inline: 1.25rem;
+}
+
+.transcript {
+  padding: 0 1.25rem 0.75rem;
+}
+
+.transcript summary {
+  min-height: 44px;
+  color: var(--accent);
+  line-height: 44px;
+  cursor: pointer;
+}
+
+.transcript h3 {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+@media (min-width: 52rem) {
+  .with-lab {
+    grid-template: auto 1fr / 1.5fr 1fr;
+  }
+
+  .lab {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .compare,
+  .board {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro-caption {
+    min-height: 4.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clue.fresh {
+    animation: none;
   }
 }

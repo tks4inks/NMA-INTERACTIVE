@@ -3,7 +3,7 @@
 | Phase | Status |
 |---|---|
 | 0. Foundations | Done. Live at https://tks4inks.github.io/NMA-INTERACTIVE/ since 22 December 2026 |
-| 1. Engine and first tracks | Next |
+| 1. Engine and first tracks | Track A and the engine are built. **Next: Track B, Numbers and pictures** |
 | 2 to 11 | Not started |
 
 ## Decisions
@@ -19,7 +19,19 @@
 - **Publishing has separate build and deploy jobs.** In one job, the first publish failed because GitHub had not
   registered the upload yet, and re-running it failed because there were then two uploads.
 
+- **Phase 1 is split.** The first pull request has every beat type except code, hints, practice, the clue board, the
+  Checkpoint, progress, glossary, cartoons and Track A. Track B needs the `Equation` component (section 6.1) and the
+  equation part of the "name" beat, which are not built yet.
+- **Cartoons are drawn live, not filmed.** The drawings follow the sound file's clock, so they stay sharp, match the
+  theme and add about 220 kB per lesson. The voices are Kokoro's `af_heart` and `am_puck`.
+- **A Checkpoint counts first answers.** Hints one to three are free, and opening the walkthrough first counts as a miss.
+- **The second-look questions** stay in Phase 3, as planned.
+
 ## Open problems
+
+- **NMA's videos were not watched.** Track A's NMA tutorials are videos, and the cloud environment blocks YouTube. The
+  lessons follow the video topics and general neuroscience knowledge. Someone should compare them with the videos.
+- **Nobody has playtested Track A yet.** Section 12 asks for a playtest after Phase 1.
 
 - The pre-course's README says CC BY 4.0 but its `LICENSE.md` holds the MIT text. See `ATTRIBUTION.md`.
 - On 22 December 2026 the cloud environment blocked `cdn.jsdelivr.net` (needed in Phase 2 to test Python), and

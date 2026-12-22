@@ -77,6 +77,20 @@ Every question, lab and code task has the same four hints, opened one at a time:
 3. **Similar example**: solved in full with different numbers
 4. **Walkthrough**: the reasoning, then the answer
 
+### 3.4 The cartoon before every lesson
+
+Added on 22 December 2026 at the owner's request. Every Prep lesson and every case opens with a narrated stick-figure cartoon, before the first beat. It lasts under a minute and always has four scenes:
+
+1. **The puzzle**: the question the lesson answers
+2. **The first principle**: the few basic ideas the lesson rests on
+3. **What you will do**
+4. **What you will achieve**: what the learner can do by the end
+
+The Guide explains and the Assistant voices the tempting wrong idea. The cartoon frames the puzzle but never gives away the lab's result. It has play, pause and a slider, captions, a written version, and still pictures when reduced motion is set. It can always be skipped.
+
+- Words: `content/intros.ts`. Drawings: `src/intro/drawings.tsx`, built from the figures in `src/intro/figures.tsx`.
+- Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`. The build fails if the words change without a new recording, if a cartoon is missing, or if one reaches 60 seconds.
+
 ## 4. The game
 
 | Element | How it works |
@@ -916,7 +930,7 @@ Check what each file contains before designing around it. If the choices file ha
 
 ## 9. Look and feel
 
-- It should feel like a well-kept field notebook crossed with an evidence board: calm, tactile and grown-up. Not a cartoon, and not a dashboard.
+- It should feel like a well-kept field notebook crossed with an evidence board: calm, tactile and grown-up. Not a cartoon, and not a dashboard. The one exception is the short intro before each lesson (3.4), drawn in the same ink.
 - One investigation step at a time, in a single reading column, with the lab beside it on wide screens and above it on phones.
 - One accent colour for things the learner can move. Use the same colour for the matching symbol and line of code.
 - Earning a clue is the one celebratory moment: a card is pinned to the board. Keep it under a second, and skip the motion when reduced motion is set.
@@ -960,6 +974,8 @@ Work on a branch named `phase-N-short-name`. At the end of each phase, update `d
 | **9. Deep learning** | Cases 10 and 11 only | A playtester can explain a neural network without jargon |
 | **10. Act 4** | Cases 12 to 15 | All section 11 checks pass |
 | **11. Finale and launch** | Finale, printable report, certificate, cold cases, About page | A newcomer can go from the first page to a finished report |
+
+Every phase that adds lessons or cases also adds their cartoons (3.4).
 
 To start a phase, the owner pastes: **"Do Phase N from docs/BUILD_PROMPT.md, then stop and tell me what to try."**
 

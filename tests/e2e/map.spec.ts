@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 for (const colorScheme of ["light", "dark"] as const) {
-  for (const path of ["#/", "#/about", "#/nowhere"]) {
+  for (const path of ["#/", "#/about", "#/glossary", "#/notebook", "#/nowhere"]) {
     test(`${path} has no accessibility faults in the ${colorScheme} theme`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.goto(`./${path}`);
@@ -16,11 +16,11 @@ for (const colorScheme of ["light", "dark"] as const) {
   }
 }
 
-test("lists every track and case, all marked as not open", async ({ page }) => {
+test("lists every track and case, and only Track A is open", async ({ page }) => {
   await page.goto("./");
   // 7 tracks, the Qualifying Case, 15 cases and the finale.
   await expect(page.locator("summary")).toHaveCount(24);
-  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(24);
+  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(23);
 });
 
 test("works by keyboard alone", async ({ page }) => {
@@ -30,12 +30,14 @@ test("works by keyboard alone", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: /^Start here/ })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByLabel("Show in NMA order")).toBeFocused();
   await page.keyboard.press("Space");
   await expect(page.getByRole("heading", { name: "NMA week 1" })).toBeVisible();
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
-  await expect(page.getByText("From cells to a mind")).toBeVisible();
+  await expect(page.getByRole("link", { name: "From cells to a mind", exact: true })).toBeVisible();
 });
 
 test("fits a 360 px phone with every row open", async ({ page }) => {

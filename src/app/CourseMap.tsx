@@ -214,7 +214,7 @@ export function CourseMap() {
               </p>
             )}
           </div>
-          <p>Track A is open. The rest is still being built, and this map shows the whole route.</p>
+          <p>Tracks A and B are open. The rest is still being built, and this map shows the whole route.</p>
         </div>
         <TwoPictures />
       </div>

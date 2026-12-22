@@ -58,6 +58,7 @@ export const tracks: TrackInput[] = [
     letter: "B",
     title: "Numbers and pictures",
     startsFrom: "counting and basic arithmetic",
+    status: "open",
     lessons: [
       {
         id: "B1",

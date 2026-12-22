@@ -16,11 +16,11 @@ for (const colorScheme of ["light", "dark"] as const) {
   }
 }
 
-test("lists every track and case, and only Track A is open", async ({ page }) => {
+test("lists every track and case, and only Tracks A and B are open", async ({ page }) => {
   await page.goto("./");
   // 7 tracks, the Qualifying Case, 15 cases and the finale.
   await expect(page.locator("summary")).toHaveCount(24);
-  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(23);
+  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(22);
 });
 
 test("works by keyboard alone", async ({ page }) => {

@@ -27,6 +27,8 @@ import sherpa_onnx
 VOICES = {"guide": (4, 1.0), "assistant": (5, 1.06)}
 STEPS = 24  # more steps give a smoother voice
 TAKES = 6  # readings of a line before settling for the closest one
+# The listener writes some numbers as digits. These bring them back to the words of the script.
+SPOKEN = {"50%": "fifty percent", "50": "fifty", "70": "seventy", "86": "eighty-six", "100": "a hundred"}
 LINE_GAP = 0.35  # seconds of quiet between lines
 SCENE_GAP = 0.8  # and between scenes
 LIMIT = 59.0  # every intro must stay under a minute
@@ -60,7 +62,10 @@ def closeness(listener, audio, rate, text):
     stream = listener.create_stream()
     stream.accept_waveform(rate, audio)
     listener.decode_stream(stream)
-    script, heard = (re.sub(r"[^a-z0-9]", "", t.lower()) for t in (text, stream.result.text))
+    words = stream.result.text
+    for digits, spoken in SPOKEN.items():
+        words = re.sub(rf"(?<!\d){digits}(?!\d)", spoken, words)
+    script, heard = (re.sub(r"[^a-z0-9]", "", t.lower()) for t in (text, words))
     return difflib.SequenceMatcher(None, script, heard, autojunk=False).ratio(), stream.result.text
 
 

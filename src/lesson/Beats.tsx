@@ -1,5 +1,7 @@
 import { useId, type ReactNode } from "react";
+import { Bars } from "../components/Bars";
 import { Disc } from "../components/Disc";
+import { EquationView } from "../components/Equation";
 import { Reply } from "../components/ExerciseCard";
 import { HintPanel } from "../components/Hints";
 import { Options } from "../components/Options";
@@ -25,6 +27,7 @@ const visuals: Record<string, ReactNode> = {
       <Disc tilt={60} label="Tilted stripes" />
     </div>
   ),
+  "cut-bars": <Bars bars={[{ name: "Before", value: 50 }, { name: "After", value: 54 }]} from={46} to={56} showScale={false} />,
 };
 export const visualIds = Object.keys(visuals);
 
@@ -144,7 +147,8 @@ function ExplainBeat({ beat, id, progress }: Props<"explain">) {
   );
 }
 
-function NameBeat({ beat }: Props<"name">) {
+function NameBeat({ beat, lesson }: Props<"name">) {
+  const lab = lesson.beats.find((b) => b.kind === "lab");
   return (
     <>
       <p className="quiet">Scientists have a name for what you found.</p>
@@ -152,6 +156,7 @@ function NameBeat({ beat }: Props<"name">) {
       <p className="story">
         <Rich text={beat.meaning} />
       </p>
+      {beat.equation && lab?.kind === "lab" && <EquationView equation={beat.equation} Lab={labs[lab.lab]!.Lab} />}
     </>
   );
 }

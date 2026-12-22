@@ -1,4 +1,4 @@
-/** Every technical word in the open lessons, in plain English. Keys are lower case unless the word never is. */
+/** Every technical word in the open lessons, in plain English. Keys are lower case unless the word never is. Symbols come last. */
 export const glossary: Record<string, string> = {
   behaviour: "What an animal or person does, such as turning a wheel or pressing a button.",
   "calcium imaging": "A way to watch many neurons at once. The cells are made to glow brighter when they are active, and a microscope films them.",
@@ -34,6 +34,34 @@ export const glossary: Record<string, string> = {
   threshold: "The voltage at which a neuron fires a spike.",
   "tuning curve": "A graph of how much a neuron fires for each version of what you show it.",
   voltage: "The electrical push between two places, such as the two ends of a battery or the inside and outside of a cell.",
+  average: "The total shared out equally between all the values. Add them up, then divide by how many there are.",
+  axis: "One of the two measuring lines at the edges of a graph.",
+  decimal: "A number with a point, such as 0.75. The places after the point are tenths, hundredths and so on.",
+  "exponential change": "Growth or fading that multiplies by the same number at every step.",
+  formula: "A recipe written with letters, where each letter holds a number.",
+  fraction: "A part of a whole written as one number over another, such as 3/4.",
+  function: "A rule that turns each input into exactly one output.",
+  hertz: "How many times something happens in one second, written Hz. 60 spikes a second is 60 hertz.",
+  logarithm: "The number of times you must multiply to reach a value. Counted in twos, the logarithm of 8 is 3.",
+  percentage: "A share counted out of every hundred, written %.",
+  "power of ten": "10 multiplied by itself a number of times. A small raised number says how many.",
+  "scientific notation": "A short way to write very big or small numbers, such as 8.6 × 10¹⁰.",
+  summation: "Adding up a list of numbers. Its symbol is Σ.",
+  V: "In formulas, a voltage.",
+  E: "In formulas, often the resting voltage of a neuron.",
+  R: "In formulas, resistance: how strongly a cell's voltage answers a push.",
+  I: "In formulas, the input to a cell: how hard it is pushed.",
+  f: "In formulas, often the name of a rule, or function.",
+  x: "In formulas, often the input, or a list of values.",
+  "x̄": "Said \"x bar\". The average of the values called x.",
+  y: "In formulas, often the output.",
+  n: "In formulas, often a number of steps.",
+  N: "In formulas, often how many values there are.",
+  "Σ": "The Greek letter sigma. It says: add these up.",
+  "Δ": "The Greek letter delta. It means a change.",
+  "τ": "The Greek letter tau. Often a time that says how slowly something fades.",
+  "θ": "The Greek letter theta. It often marks a threshold.",
+  "μ": "The Greek letter mu. It often means an average.",
 };
 
 /** Finds an entry however the word is written: "Spikes", "spike" or "Tuning curve". */

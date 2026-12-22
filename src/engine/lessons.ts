@@ -1,6 +1,9 @@
 import { board as boardA } from "../../content/prep/a/board";
 import { lessons as lessonsA } from "../../content/prep/a/lessons";
 import { practice as practiceA } from "../../content/prep/a/practice";
+import { board as boardB } from "../../content/prep/b/board";
+import { lessons as lessonsB } from "../../content/prep/b/lessons";
+import { practice as practiceB } from "../../content/prep/b/practice";
 import { intros as introContent } from "../../content/intros";
 import timings from "../../content/intro-timings.json";
 import type { Progress } from "../progress/store";
@@ -11,7 +14,7 @@ import { Board, Intro, Investigation, type Beat } from "./schema";
 /** A lesson's id on the map, such as "A1", comes from its content id, such as "prep-a1". */
 const mapId = (id: string) => id.replace("prep-", "").toUpperCase();
 
-const lessonList = lessonsA.map((l) => {
+const lessonList = [...lessonsA, ...lessonsB].map((l) => {
   const lesson = Investigation.parse(l);
   return { ...lesson, code: mapId(lesson.id), track: mapId(lesson.id).charAt(0) };
 });
@@ -30,6 +33,7 @@ export const findIntro = (code: string) => intros.find((i) => i.lesson === code)
 
 const parts: Record<string, { board: Board; practice: Generator[] }> = {
   A: { board: Board.parse(boardA), practice: practiceA },
+  B: { board: Board.parse(boardB), practice: practiceB },
 };
 
 /** An open track with everything needed to teach it, or undefined. */

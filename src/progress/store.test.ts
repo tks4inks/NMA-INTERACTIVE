@@ -46,5 +46,6 @@ test("the next thing to do runs from lessons to board to Checkpoint", () => {
   expect(nextUp(all)?.href).toBe("#/track/a/board");
   expect(nextUp({ ...all, boards: ["A"] })?.href).toBe("#/track/a/checkpoint");
   const pass = { track: "A", at: "", right: 14, total: 14, passed: true, skills: {} };
-  expect(nextUp({ ...empty, attempts: [pass] })).toBeUndefined();
+  expect(nextUp({ ...empty, attempts: [pass] })?.href).toBe("#/lesson/b1");
+  expect(nextUp({ ...empty, attempts: [pass, { ...pass, track: "B" }] })).toBeUndefined();
 });

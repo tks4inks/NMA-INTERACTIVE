@@ -13,6 +13,6 @@ test("lessons, with or without a step", () => {
 });
 
 test("pages that do not exist, or are not open", () => {
-  for (const hash of ["#/case/c99", "#/lesson/c1", "#/track/b/board", "#/track/a", "#/about/x", "#/lesson/a1/p1/x"])
+  for (const hash of ["#/case/c99", "#/lesson/c1", "#/track/c/board", "#/track/a", "#/about/x", "#/lesson/a1/p1/x"])
     expect(parseRoute(hash), hash).toEqual({ page: "not-found" });
 });

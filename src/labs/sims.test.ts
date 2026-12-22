@@ -3,6 +3,13 @@ import { missions, tools } from "./choose-a-tool/sim";
 import { seenAt, showIt, STRENGTHS, TRIES } from "./faint-pictures/sim";
 import { balance, MAX_MESSAGES } from "./go-and-stop/sim";
 import { LINE, simulate, TOP } from "./neuron";
+import { looks, MAX_START, TRUE_RATIO } from "./stretched-axis/sim";
+import { limits, requests, voltageOf, type Letters } from "./letter-machine/sim";
+import { enough, machines, MAX_INPUT, shapes } from "./mystery-machines/sim";
+import { events, HIGH, LOW, raised, sizeOf } from "./powers-of-ten/sim";
+import { rung, STEPS, valueAt } from "./halve-and-double/sim";
+import { counts, orders, resultOf } from "./sum-boxes/sim";
+import { LINE as FIRES_AT, moves, REST as RESTS_AT } from "./voltage-meter/sim";
 import { countInPlace, jumbled, move, plan } from "./plan-the-day/sim";
 import { MAX_PUSH, pushNeuron } from "./spike-threshold/sim";
 import { FAVOURITE, listen, rateAt } from "./tilted-stripes/sim";
@@ -96,4 +103,53 @@ test("choose a tool: every tool has a use, and every poor fit gets a question", 
     for (const t of tools)
       if (m.fits.includes(t.id)) expect(m.ask[t.id]).toBe("");
       else expect(m.ask[t.id]).toMatch(/\?$/);
+});
+
+test("voltage meter: every move lands where its words say", () => {
+  const climb = FIRES_AT - RESTS_AT;
+  expect(moves.map((m) => m.to)).toEqual([RESTS_AT + 15, -55 - 20, RESTS_AT + climb / 2, RESTS_AT + climb * 0.75, RESTS_AT + climb / 10]);
+});
+
+test("powers of ten: each step is ten times the last, and every request is on the ladder", () => {
+  expect(raised(-3)).toBe("10⁻³");
+  expect(sizeOf(-3)).toEqual({ seconds: "0.001", milliseconds: "1" });
+  expect(sizeOf(-2)).toEqual({ seconds: "0.01", milliseconds: "10" });
+  expect(sizeOf(3)).toEqual({ seconds: "1,000", milliseconds: "1,000,000" });
+  for (const e of events) expect(e.power >= LOW && e.power <= HIGH).toBe(true);
+});
+
+test("letter machine: each request has exactly one answer on its slider, and not at the start", () => {
+  for (const { target, free, start } of requests) {
+    const { min, max } = limits[free];
+    const fits = range(max - min).map((i) => min + i).filter((v) => voltageOf({ ...start, [free]: v } as Letters) === target);
+    expect(fits).toHaveLength(1);
+    expect(voltageOf(start)).not.toBe(target);
+  }
+});
+
+test("stretched axis: a start of 46 doubles the look, and 0 tells the truth", () => {
+  expect(looks(46)).toBe(2);
+  expect(looks(0)).toBe(TRUE_RATIO);
+  expect(Number.isFinite(looks(MAX_START))).toBe(true);
+});
+
+test("mystery machines: one of each shape, and the tests asked for tell them apart", () => {
+  expect(machines.map((m) => m.shape).sort()).toEqual([...shapes].sort());
+  const step = (rule: (x: number) => number) => range(MAX_INPUT - 1).map((x) => rule(x + 1) - rule(x));
+  const [line, threshold, curve] = machines.map((m) => step(m.rule)) as [number[], number[], number[]];
+  expect(new Set(line).size).toBe(1);
+  expect(threshold.filter(Boolean)).toHaveLength(1);
+  expect(curve[0]).toBeGreaterThan(5 * curve.at(-1)!);
+  expect(enough([0, 1, 2, 3])).toBe(false);
+  expect(enough([0, 3, 6, 10])).toBe(true);
+});
+
+test("halve and double: fading mirrors growing, and the ladder makes both straight", () => {
+  expect(range(STEPS).map((s) => valueAt("Fading", s))).toEqual([64, 32, 16, 8, 4, 2, 1]);
+  expect(range(STEPS).map((s) => rung(valueAt("Growing", s)))).toEqual(range(STEPS));
+});
+
+test("sum boxes: the orders give the sums their words describe", () => {
+  expect(orders.map((o) => resultOf(o.want))).toEqual([14, 16, 25, 5]);
+  expect(counts).toEqual([4, 7, 3, 6, 5]); // the lesson names these
 });

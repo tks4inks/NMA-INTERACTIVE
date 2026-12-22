@@ -90,7 +90,7 @@ The Guide explains and the Assistant voices the tempting wrong idea. The cartoon
 
 The look, set by the owner's feedback the same day: illustrated characters with faces, clothes and hands, not stick figures. Their lips follow the voice, they react to each other, and each scene has a real place. Every picture must move to explain something. Voices must sound human, not metallic.
 
-- Words: `content/intros.ts`. Scenes: `src/intro/drawings.tsx`, built from `cast.tsx` (characters), `props.tsx` (objects) and `sets.tsx` (places) in the same folder.
+- Words: `content/intros.ts`. Scenes: one file per track, such as `src/intro/drawings-b.tsx`, built from `stage.tsx` (shared layouts), `cast.tsx` (characters), `props.tsx` (objects) and `sets.tsx` (places) in the same folder.
 - Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`, which also holds the mouth shapes. The build fails if the words change without a new recording, if a cartoon is missing, or if one reaches 60 seconds.
 
 ## 4. The game
@@ -618,6 +618,8 @@ NMA-INTERACTIVE/
 ```
 
 ### 7.3 Content schema
+
+The live schema is `src/engine/schema.ts`. Where it differs from this first version, follow the live one. The main difference: an equation is a list of `parts` (plain text or a symbol the learner can tap), not TeX, and it carries its line of `code`.
 
 Content that breaks the teaching rules must fail the build. This schema has been run and rejects an investigation that names a concept too early or has a wrong option with no misconception.
 

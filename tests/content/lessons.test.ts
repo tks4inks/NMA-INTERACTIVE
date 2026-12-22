@@ -1,6 +1,5 @@
 import { existsSync, statSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import * as boardFile from "../../content/prep/a/board";
 import { define, glossary } from "../../content/glossary";
 import { intros as introContent } from "../../content/intros";
 import { misconceptions } from "../../content/misconceptions";
@@ -10,6 +9,11 @@ import { checkpointSet, identity, markCheckpoint, practiceSet, replyToNumber, ty
 import { seeded } from "../../src/engine/random";
 import { drawings } from "../../src/intro/drawings";
 import { labs } from "../../src/labs/registry";
+import { moves } from "../../src/labs/voltage-meter/sim";
+import { events } from "../../src/labs/powers-of-ten/sim";
+import { requests } from "../../src/labs/letter-machine/sim";
+import { askAbout } from "../../src/labs/mystery-machines/sim";
+import { orders } from "../../src/labs/sum-boxes/sim";
 import { missions } from "../../src/labs/choose-a-tool/sim";
 import { plan } from "../../src/labs/plan-the-day/sim";
 import { questions } from "../../src/labs/zoom-levels/sim";
@@ -29,7 +33,7 @@ const wordCount = (s: string) => s.split(/\s+/).filter((w) => /\w/.test(w)).leng
 const sentences = (s: string) => plainWords(s).split(/(?<=[.?!]["”]?)\s+(?=["“]?[A-Z0-9])/).filter((x) => /\s/.test(x.trim()));
 
 const samples = generators.flatMap((g) => Array.from({ length: 40 }, (_, i) => g.make(seeded(i))));
-const taught = [lessons, introContent, boardFile.board, glossary, misconceptions, missions, plan, questions, samples];
+const taught = [lessons, introContent, open.map((t) => t.board), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
 const allText = [...new Set(taught.flatMap(strings))];
 
 describe("lessons", () => {
@@ -53,6 +57,8 @@ describe("lessons", () => {
         }
         if (b.kind === "scene" && b.visual) expect(visualIds).toContain(b.visual);
         if (b.kind === "name") for (const word of b.term.split(" and ")) expect(define(word), word).toBeDefined();
+        if (b.kind === "name")
+          for (const s of b.equation?.parts ?? []) if (typeof s !== "string") expect(define(s.show), s.show).toBeDefined();
         if (b.kind === "predict" || b.kind === "transfer")
           for (const o of b.options) if (o.misconception) expect(misconceptions, o.misconception).toHaveProperty(o.misconception);
       }
@@ -184,7 +190,7 @@ describe("language", () => {
   });
 
   test("every technical word in the lessons is in the glossary", () => {
-    const technical = /\b(neurotransmitters?|synapses?|spikes?|neurons?|voltages?|thresholds?|circuits?|molecules?|millivolts?|milliseconds?|contrast|hypothesis|excitation|inhibition|stimulus|resolution|tuning curves?|psychometric curve|firing rate|calcium imaging|fMRI|EEG|MEG|LFP|channels?|axons?|dendrites?|cortex|electrodes?|ions?|action potentials?)\b/gi;
+    const technical = /\b(neurotransmitters?|synapses?|spikes?|neurons?|voltages?|thresholds?|circuits?|molecules?|millivolts?|milliseconds?|contrast|hypothesis|excitation|inhibition|stimulus|resolution|tuning curves?|psychometric curve|firing rate|calcium imaging|fMRI|EEG|MEG|LFP|channels?|axons?|dendrites?|cortex|electrodes?|ions?|action potentials?|hertz|percentages?|decimals?|fractions?|formulas?|logarithms?|axis|average|scientific notation)\b/gi;
     const used = new Set(allText.filter((s) => s.includes(" ")).flatMap((s) => [...s.matchAll(technical)].map((m) => m[0])));
     expect([...used].filter((w) => !define(w) && !(w.toLowerCase() === "action potential"))).toEqual([]);
   });

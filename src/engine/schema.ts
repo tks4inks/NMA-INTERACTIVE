@@ -22,7 +22,25 @@ const Option = z.object({
 const Choice = z.object({ prompt: question, options: z.array(Option).min(2).max(4), hints: Hints });
 const base = { id: z.string() };
 
-/** The code beat and the equation part of "name" arrive with the tracks that need them. */
+/** One symbol in an equation. `lab` names the slider that changes it in the lesson's lab. */
+const Symbol = z.object({
+  show: z.string(),
+  low: z.string().optional(), // small text below the line, as in x₁
+  high: z.string().optional(), // small text above it
+  raised: z.boolean().optional(), // a power, written small and high
+  means: plain,
+  lab: z.string().optional(),
+});
+
+/** An equation is always taught five ways: picture, words, numbers, symbols and code. The picture is the lab. */
+const Equation = z.object({
+  spoken: plain,
+  numbers: z.string(),
+  parts: z.array(z.union([z.string(), Symbol])).refine((p) => p.some((x) => typeof x !== "string"), "needs a symbol"),
+  code: z.string(),
+});
+
+/** The code beat arrives with the track that needs it. */
 export const Beat = z.discriminatedUnion("kind", [
   z.object({ ...base, kind: z.literal("scene"), text: plain, visual: z.string().optional() }),
   // Commit to a guess. Never marked right or wrong at this point.
@@ -46,7 +64,7 @@ export const Beat = z.discriminatedUnion("kind", [
     sample: plain,
   }),
   // The technical word arrives only here.
-  z.object({ ...base, kind: z.literal("name"), term: z.string(), meaning: plain }),
+  z.object({ ...base, kind: z.literal("name"), term: z.string(), meaning: plain, equation: Equation.optional() }),
   z.object({ ...base, kind: z.literal("transfer"), ...Choice.shape }),
   z.object({ ...base, kind: z.literal("clue"), clueId: z.string(), text: plain }),
 ]);
@@ -113,6 +131,7 @@ export type Hints = z.infer<typeof Hints>;
 export type Option = z.infer<typeof Option>;
 export type Beat = z.infer<typeof Beat>;
 export type BeatOf<K extends Beat["kind"]> = Extract<Beat, { kind: K }>;
+export type Equation = z.infer<typeof Equation>;
 export type Investigation = z.infer<typeof Investigation>;
 export type InvestigationInput = z.input<typeof Investigation>;
 export type Scene = z.infer<typeof Scene>;

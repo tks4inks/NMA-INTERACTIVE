@@ -665,6 +665,142 @@ h2.kicker {
   grid-column: 1 / -1;
 }
 
+.slider.lit {
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+  outline: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.switch {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 44px;
+}
+
+.switch input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--accent);
+}
+
+.action[aria-pressed="true"] {
+  box-shadow: inset 0 -4px 0 var(--accent);
+}
+
+.action[aria-disabled="true"] {
+  border-color: var(--rule);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  min-height: 3.5rem;
+  font: 600 1.4rem/1.2 var(--display);
+}
+
+.formula small {
+  display: block;
+  color: var(--ink-soft);
+  font: 400 0.95rem var(--body);
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.boxes li {
+  display: grid;
+  justify-items: center;
+  padding: 0.5rem 0;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+}
+
+.boxes strong {
+  font: 600 1.6rem/1.2 var(--display);
+}
+
+.boxes .lit {
+  border-color: var(--teal);
+  box-shadow: inset 0 6px 0 var(--teal);
+}
+
+.equation {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.equation > * {
+  min-width: 0;
+}
+
+.equation h3 {
+  margin: 1.25rem 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.equation-side > h3:first-child,
+.equation > div:first-child > h3 {
+  margin-top: 0;
+}
+
+.symbols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block: 0.75rem;
+  font: 600 1.6rem/1 var(--display);
+}
+
+.symbols button {
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.symbols .raised {
+  margin: -1.4rem 0 0 -0.2rem;
+  font-size: 0.75em;
+}
+
+.symbols button[aria-pressed="true"] {
+  box-shadow: inset 0 -5px 0 var(--accent);
+}
+
+.symbols sub,
+.symbols sup {
+  font-size: 0.6em;
+}
+
+.symbol-reply {
+  min-height: 3.4rem;
+}
+
+.equation pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  font-size: 1rem;
+}
+
 .readouts {
   display: flex;
   gap: 2.5rem;
@@ -723,6 +859,11 @@ h2.kicker {
 .plot .series {
   stroke: var(--teal);
   stroke-width: 2.5;
+}
+
+.plot .bar,
+.plot .needle {
+  fill: var(--teal);
 }
 
 .plot .mark-line {
@@ -1093,8 +1234,12 @@ textarea,
     grid-template: auto 1fr / 1.5fr 1fr;
   }
 
-  .lab {
+  .with-lab > .lab {
     grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .equation {
+    grid-template-columns: 1.2fr 1fr;
   }
 
   .compare,

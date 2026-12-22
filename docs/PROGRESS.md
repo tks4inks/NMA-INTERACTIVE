@@ -3,8 +3,9 @@
 | Phase | Status |
 |---|---|
 | 0. Foundations | Done. Live at https://tks4inks.github.io/NMA-INTERACTIVE/ since 22 December 2026 |
-| 1. Engine and first tracks | Track A and the engine are live, with redrawn cartoons and new voices. **Next: Track B, Numbers and pictures** |
-| 2 to 11 | Not started |
+| 1. Engine and first tracks | Track A is live. Track B, Numbers and pictures, is in a pull request. Once it is merged, Phase 1 is done |
+| 2. Python in the browser and Track C | **Next**, when the owner says go |
+| 3 to 11 | Not started |
 
 ## Decisions
 
@@ -19,9 +20,11 @@
 - **Publishing has separate build and deploy jobs.** In one job, the first publish failed because GitHub had not
   registered the upload yet, and re-running it failed because there were then two uploads.
 
-- **Phase 1 is split.** The first pull request has every beat type except code, hints, practice, the clue board, the
-  Checkpoint, progress, glossary, cartoons and Track A. Track B needs the `Equation` component (section 6.1) and the
-  equation part of the "name" beat, which are not built yet.
+- **Phase 1 was split.** Track A came with the lesson engine. Track B came with the `Equation` component (section 6.1)
+  and seven more labs. Every beat type except code is built.
+- **Equations are plain pieces of text, not TeX.** Each symbol is a button that says what it means and lights up its
+  slider in the lab. No Track A or B formula needs more. Add a maths typesetter when a fraction or matrix does.
+- **Only B3, B5, B6 and B7 show an equation.** The other Track B ideas have no formula worth naming.
 - **Cartoons are drawn live, not filmed.** The drawings follow the sound file's clock, so they stay sharp and add
   at most 400 kB per lesson. They keep one set of picture-book colours in both themes.
 - **The voices changed from Kokoro to Supertonic**, after the owner found the first ones metallic. It records at
@@ -34,7 +37,7 @@
 
 - **NMA's videos were not watched.** Track A's NMA tutorials are videos, and the cloud environment blocks YouTube. The
   lessons follow the video topics and general neuroscience knowledge. Someone should compare them with the videos.
-- **Nobody has playtested Track A yet.** Section 12 asks for a playtest after Phase 1.
+- **Nobody has playtested Tracks A and B yet.** Section 12 asks for a playtest after Phase 1.
 
 - The pre-course's README says CC BY 4.0 but its `LICENSE.md` holds the MIT text. See `ATTRIBUTION.md`.
 - On 22 December 2026 the cloud environment blocked `cdn.jsdelivr.net` (needed in Phase 2 to test Python), and

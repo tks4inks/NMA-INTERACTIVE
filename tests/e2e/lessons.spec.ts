@@ -1,15 +1,21 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { lessons } from "../../content/prep/a/lessons";
+import { lessons as trackA } from "../../content/prep/a/lessons";
+import { lessons as trackB } from "../../content/prep/b/lessons";
 import { board } from "../../content/prep/a/board";
 import { questions } from "../../src/labs/zoom-levels/sim";
+import { shapes, machines } from "../../src/labs/mystery-machines/sim";
+import { events } from "../../src/labs/powers-of-ten/sim";
+import { orders } from "../../src/labs/sum-boxes/sim";
+import { moves } from "../../src/labs/voltage-meter/sim";
 import { missions, tools } from "../../src/labs/choose-a-tool/sim";
 
+const lessons = [...trackA, ...trackB];
 const code = (id: string) => id.replace("prep-", "");
 const main = (page: Page) => page.locator("main");
 const goOn = (page: Page) => page.getByRole("button", { name: /^(Continue|Pin it to your board)$/ }).click();
 
-/** Saved progress in which every lesson of Track A is finished. */
+/** Saved progress in which every open lesson is finished. */
 function finishedTrack() {
   const beats = lessons.flatMap((l) => l.beats.map((b) => [`${code(l.id).toUpperCase()}/${b.id}`, true]));
   const clues = lessons.flatMap((l) => l.beats.flatMap((b) => (b.kind === "clue" ? [b.clueId] : [])));
@@ -53,6 +59,13 @@ for (const lesson of lessons)
         await page.getByLabel(beat.ask).fill("I am not sure yet.");
         await page.getByRole("button", { name: "Compare with the key ideas" }).click();
       }
+      if (beat.kind === "name" && beat.equation)
+        for (const part of beat.equation.parts) {
+          if (typeof part === "string") continue;
+          await page.getByRole("button", { name: part.show + (part.low ?? "") + (part.high ?? ""), exact: true }).first().click();
+          await expect(main(page)).toContainText(part.means);
+          await expect(page.locator(".slider.lit")).toHaveCount(part.lab ? 1 : 0);
+        }
       await noFaults(page, `${lesson.id}/${beat.id}`);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${beat.id} fits a phone`).toBe(360);
       await goOn(page);
@@ -111,6 +124,69 @@ const solve: Record<string, (page: Page) => Promise<void>> = {
     for (const tilt of [0, 30, 60, 90, 120]) {
       await slide(page, "Tilt", tilt);
       await page.getByRole("button", { name: "Count spikes" }).click();
+    }
+  },
+  "voltage-meter": async (page) => {
+    await page.getByRole("button", { name: "Check this spot" }).click(); // no move ends where the first one starts
+    await expect(page.getByText(moves[0].ask)).toBeVisible();
+    for (const m of moves) {
+      await slide(page, "Voltage", m.to);
+      await page.getByRole("button", { name: "Check this spot" }).click();
+    }
+  },
+  "powers-of-ten": async (page) => {
+    for (const e of events) {
+      await slide(page, "Power of ten", 3); // nothing on the list lasts this long
+      await page.getByRole("button", { name: "Place it here" }).click();
+      await expect(page.getByText(e.ask)).toBeVisible();
+      await slide(page, "Power of ten", e.power);
+      await page.getByRole("button", { name: "Place it here" }).click();
+    }
+  },
+  "letter-machine": async (page) => {
+    const answers = [["Push", 10], ["Push", 8], ["Grip", 5], ["Rest", -65]] as const;
+    for (const [name, value] of answers) {
+      await page.getByRole("button", { name: "Try it" }).click();
+      await expect(page.getByText(/^It reaches/)).toBeVisible();
+      await slide(page, name, value);
+      await page.getByRole("button", { name: "Try it" }).click();
+      await page.getByRole("button", { name: /^(Next request|Free all the sliders)$/ }).click();
+    }
+    await slide(page, "Push", 3); // every slider is free at the end
+  },
+  "stretched-axis": async (page) => {
+    await slide(page, "Axis starts at", 0);
+    await expect(page.getByText("You did it.")).toHaveCount(0); // the axis must fool the eye first
+    await slide(page, "Axis starts at", 46);
+    await slide(page, "Axis starts at", 0);
+  },
+  "mystery-machines": async (page) => {
+    for (const m of machines) {
+      await page.getByRole("button", { name: m.shape }).click();
+      await expect(page.getByText("Can you be sure yet?")).toBeVisible();
+      for (const x of [0, 3, 6, 10]) {
+        await slide(page, "Input", x);
+        await page.getByRole("button", { name: "Run the machine" }).click();
+      }
+      await page.getByRole("button", { name: shapes.find((s) => s !== m.shape)! }).click();
+      await page.getByRole("button", { name: m.shape }).click();
+    }
+  },
+  "halve-and-double": async (page) => {
+    await slide(page, "Steps", 6);
+    await page.getByRole("button", { name: "Growing" }).click();
+    await slide(page, "Steps", 6);
+    await page.getByLabel("Count doublings instead").check();
+  },
+  "sum-boxes": async (page) => {
+    for (const { want, ask } of orders) {
+      await slide(page, "Start at i", 5);
+      await page.getByRole("button", { name: "Send it" }).click();
+      await expect(page.getByText(ask)).toBeVisible();
+      await slide(page, "Start at i", want.from);
+      await slide(page, "Stop at", want.to);
+      await page.getByLabel("Share the total out equally").setChecked(want.shared);
+      await page.getByRole("button", { name: "Send it" }).click();
     }
   },
 };
@@ -248,7 +324,7 @@ test("progress can be saved to a file, erased and brought back", async ({ page }
   await page.getByLabel("Load a backup file").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
   await expect(page.getByText("nothing was changed")).toBeVisible();
   await page.getByLabel("Load a backup file").setInputFiles(file);
-  await expect(page.getByText("7 of 7 open lessons finished.")).toBeVisible();
+  await expect(page.getByText("14 of 14 open lessons finished.")).toBeVisible();
 });
 
 test("a browser that blocks saving gets a warning, and lessons still work", async ({ page }) => {

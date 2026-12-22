@@ -2,7 +2,7 @@
 
 | Phase | Status |
 |---|---|
-| 0. Foundations | Built. Goes live when the owner sets the Pages source and merges the pull request |
+| 0. Foundations | Done. Live at https://tks4inks.github.io/NMA-INTERACTIVE/ since 22 December 2026 |
 | 1. Engine and first tracks | Next |
 | 2 to 11 | Not started |
 
@@ -16,6 +16,8 @@
   "just". The build prompt still has the old wording.
 - **Source links go to NMA's notebooks on GitHub**, whose paths were checked against a clone.
 - **No "Continue" button yet.** Section 9 asks for one, but there is nothing to continue to until Phase 1.
+- **Publishing has separate build and deploy jobs.** In one job, the first publish failed because GitHub had not
+  registered the upload yet, and re-running it failed because there were then two uploads.
 
 ## Open problems
 

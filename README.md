@@ -7,8 +7,8 @@ mystery, clue by clue: **how does a mouse's brain decide between left and right?
 
 Your progress is saved separately at each address, so pick one and stay with it.
 
-The course is being built in stages. The site shows the full map, and marks each part "Not open yet" until it
-is finished. [docs/PROGRESS.md](docs/PROGRESS.md) says what is done.
+Everything on the map is open: a Prep Course from zero, 15 cases and a finale. [docs/PROGRESS.md](docs/PROGRESS.md)
+says what was decided along the way, and what is still open.
 
 ## Run it on your computer
 

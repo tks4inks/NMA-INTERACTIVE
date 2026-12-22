@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Learn computational neuroscience from zero, by solving one real mystery: how does a mouse's brain decide between left and right?"
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>NMA Interactive</title>
+    <script>
+      // Apply a saved theme before the first paint, so the page never flashes.
+      try {
+        const saved = localStorage.getItem("nma-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch {
+        // Storage is blocked: follow the device's own setting.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This course needs JavaScript, because every lesson is something you do.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

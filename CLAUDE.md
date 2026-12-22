@@ -1,0 +1,41 @@
+# NMA Interactive
+
+A free website that teaches Neuromatch Academy's Computational Neuroscience course to people with no
+technical background, as a clue-based investigation.
+
+At the start of a session, read `docs/BUILD_PROMPT.md` (the design) and `docs/PROGRESS.md` (where we are).
+Do one phase per session, open a pull request, and stop. Never merge it yourself.
+
+## Commands
+
+- `npm run dev`: run the site locally
+- `npm run check`: types, lint, unit and content tests
+- `npm run e2e`: build the site, then test it in a browser
+- `npm run build`: build the site into `dist/`
+
+## Where things are
+
+- `content/`: teaching content as typed data. No teaching text in components, apart from page introductions.
+- `src/engine/`: schemas that enforce the teaching rules, and course logic
+- `src/app/`: pages, layout and theme
+- To open a track or case on the map, set `status: "open"` in `content/course-map.ts`.
+
+## Writing rules
+
+- Plain English that a 14-year-old could follow. Sentences average under 18 words.
+- At most 120 words on screen before the learner does something.
+- Define every technical word at first use, in the same sentence, and add it to the glossary.
+- Use one everyday comparison per idea. Then say where the comparison breaks down.
+- Never write "simply", "just", "obviously", "clearly" or "trivial".
+- Say "we don't know" where the science is unsettled. A model that fits is not proof that the brain works
+  that way.
+- Write original explanations. Adapt NMA's ideas and exercises with credit, rather than pasting its text.
+
+## Working rules
+
+- Read the NMA notebook before writing its case.
+- Never weaken a schema rule or a test to make content pass. Fix the content.
+- Label simulated data "Simulated data" on the lab itself.
+- `--accent` in `src/app/theme.css` is only for things the learner can move or press.
+- The owner is not technical. Tell them what to try in plain English, and don't ask them to read code.
+- Update `docs/PROGRESS.md` before ending a session.

@@ -27,7 +27,7 @@ It comes from a real experiment. Steinmetz et al. (2019) recorded hundreds of ne
 
 The learner trains in the Prep Course, then joins a small research team as an investigator. Each case answers one part of the question and adds one page to their **Case Report**. In the finale they predict the mouse's choices from its neurons and defend the result. The finished report is their portfolio project.
 
-Keep the story light. It supplies a reason to care and a reason to continue. It must never make an explanation longer. Two characters are enough:
+Keep the story light. It supplies a reason to care and a reason to continue. It must never make an explanation longer. Two voices are enough, and neither is ever drawn (3.4):
 
 - **The Guide** asks questions and never lectures.
 - **The Assistant** is eager and often wrong. The Assistant voices common misconceptions, so the learner corrects someone else instead of being corrected.
@@ -77,21 +77,25 @@ Every question, lab and code task has the same four hints, opened one at a time:
 3. **Similar example**: solved in full with different numbers
 4. **Walkthrough**: the reasoning, then the answer
 
-### 3.4 The cartoon before every lesson
+### 3.4 The animated intro before every lesson
 
-Added on 22 December 2026 at the owner's request. Every Prep lesson and every case opens with a narrated, full-colour cartoon, before the first beat. It lasts under a minute and always has four scenes:
+Added on 22 December 2026 at the owner's request. Every Prep lesson and every case opens with a narrated, full-colour animation, before the first beat. It lasts under a minute and always has four scenes:
 
 1. **The puzzle**: the question the lesson answers
 2. **The first principle**: the few basic ideas the lesson rests on
 3. **What you will do**
 4. **What you will achieve**: what the learner can do by the end
 
-The Guide explains and the Assistant voices the tempting wrong idea. The cartoon frames the puzzle but never gives away the lab's result. It has play, pause and a slider, captions, a written version, and still pictures when reduced motion is set. It can always be skipped.
+**No people.** The owner's decision of 22 December 2026, which replaces the earlier illustrated characters. Never draw a human, whole or in part: no bodies, faces, heads, hands or crowds. Show the idea itself with charts, diagrams, objects and short written descriptions. Animals that are part of an experiment, such as the mouse, are fine.
 
-The look, set by the owner's feedback the same day: illustrated characters with faces, clothes and hands, not stick figures. Their lips follow the voice, they react to each other, and each scene has a real place. Every picture must move to explain something. Voices must sound human, not metallic.
+- **One picture explains, and a few words describe it.** Put the picture on the left and up to three short description cards on the right, or centre a picture that carries its own labels. A card holds at most about eight words and appears as the voice reaches that idea.
+- **Every movement explains something.** A curve draws itself, a level falls, a number moves. Nothing moves for decoration.
+- **Two voices, never shown.** The Guide explains, and the Assistant voices the tempting wrong idea, which appears as a card marked "Tempting idea". Voices must sound human, not metallic.
+- **It never gives away the lab's result.**
+- **It can always be skipped.** It has play, pause and a slider, captions, a written version, and still pictures when reduced motion is set.
 
-- Words: `content/intros.ts`. Scenes: one file per track, such as `src/intro/drawings-b.tsx`, built from `stage.tsx` (shared layouts), `cast.tsx` (characters), `props.tsx` (objects) and `sets.tsx` (places) in the same folder.
-- Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`, which also holds the mouth shapes. The build fails if the words change without a new recording, if a cartoon is missing, or if one reaches 60 seconds.
+- Words: `content/intros.ts`. Scenes: one file per track, such as `src/intro/drawings-b.tsx`, built from `stage.tsx` (shared layouts and description cards), `props.tsx` (objects) and `sets.tsx` (backgrounds) in the same folder.
+- Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`. The build fails if the words change without a new recording, if an intro is missing, or if one reaches 60 seconds.
 
 ## 4. The game
 
@@ -979,7 +983,7 @@ Work on a branch named `phase-N-short-name`. At the end of each phase, update `d
 | **10. Act 4** | Cases 12 to 15 | All section 11 checks pass |
 | **11. Finale and launch** | Finale, printable report, certificate, cold cases, About page | A newcomer can go from the first page to a finished report |
 
-Every phase that adds lessons or cases also adds their cartoons (3.4).
+Every phase that adds lessons or cases also adds their animated intros (3.4).
 
 To start a phase, the owner pastes: **"Do Phase N from docs/BUILD_PROMPT.md, then stop and tell me what to try."**
 

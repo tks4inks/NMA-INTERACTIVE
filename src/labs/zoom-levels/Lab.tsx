@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Slider } from "../../components/Slider";
-import { Mouse } from "../../intro/cast";
-import { Neuron, Stripes, Wheel } from "../../intro/props";
+import { Mouse, Neuron, Stripes, Wheel } from "../../intro/props";
 import type { LabProps } from "../registry";
 import { questions, zooms } from "./sim";
 

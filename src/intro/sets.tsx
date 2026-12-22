@@ -1,38 +1,15 @@
 import type { ReactNode } from "react";
 import { paint } from "./motion";
 
-/** The places where the cartoons happen. Each fills the 640 by 360 stage. */
+/** Backgrounds. Each fills the 640 by 360 stage. */
 
-export function Lab({ t, calm = false }: { t: number; calm?: boolean }) {
-  return (
-    <g stroke="none">
-      <rect width="640" height="360" fill={paint.wall} />
-      <path d="M0 0 H640 V26 H0 Z" fill={paint.wallDark} opacity="0.5" />
-      <rect y="292" width="640" height="68" fill={paint.floor} />
-      <rect y="286" width="640" height="9" fill="#f7efe0" />
-      <path d="M0 326 H640 M90 295 L40 360 M240 295 L215 360 M400 295 L425 360 M550 295 L600 360" stroke={paint.floorDark} strokeWidth="2" opacity="0.6" />
-      <g opacity={calm ? 0.45 : 1}>
-        <g transform="translate(24 44)">
-          <rect width="112" height="92" rx="6" fill="#f7efe0" />
-          <rect x="7" y="7" width="98" height="78" fill={paint.sky} />
-          <circle cx="82" cy="28" r="11" fill={paint.glow} />
-          <path d={`M${10 + ((t * 3) % 60)} 40 q6 -13 17 -8 q8 -9 17 0 q12 -1 11 8 Z`} fill="#fff" />
-          <path d="M7 85 V66 Q28 52 50 64 Q78 50 105 68 V85 Z" fill="#7fbf95" />
-          <path d="M56 7 V85 M7 46 H105" stroke="#f7efe0" strokeWidth="4" />
-        </g>
-        <g transform="translate(500 62)">
-          <rect y="50" width="118" height="8" rx="2" fill="#b98a5b" />
-          <rect x="6" y="14" width="11" height="36" fill={paint.coral} /><rect x="19" y="8" width="9" height="42" fill={paint.teal} />
-          <rect x="30" y="18" width="13" height="32" fill={paint.amber} />
-          <path d="M60 50 L68 26 V14 H78 V26 L88 50 Z" fill="#eaf7fa" />
-          <path d="M63 43 L67 34 H79 L85 45 L88 50 H60 Z" fill={paint.plum} opacity="0.75" />
-          <circle cx={72 + Math.sin(t * 2) * 2} cy={40 - ((t * 9) % 14)} r="2" fill="#fff" opacity="0.8" />
-          <path d="M100 50 V32 M100 38 q-10 -2 -10 -12 q10 0 10 12 M100 34 q10 -3 9 -13 q-10 1 -9 13" stroke="#5d9c6d" strokeWidth="3" fill="#7fbf95" />
-        </g>
-      </g>
-    </g>
-  );
-}
+/** Plain squared paper, so that nothing competes with the picture. */
+export const Paper = () => (
+  <g stroke="none">
+    <rect width="640" height="360" fill={paint.wall} />
+    <path d={Array.from({ length: 15 }, (_, i) => `M${(i + 1) * 40} 0 V360`).join("") + Array.from({ length: 8 }, (_, i) => `M0 ${(i + 1) * 40} H640`).join("")} stroke={paint.wallDark} strokeWidth="1.5" opacity="0.55" />
+  </g>
+);
 
 /** Inside the brain: deep colour, drifting specks and far-off cells. */
 export function Inside({ t }: { t: number }) {

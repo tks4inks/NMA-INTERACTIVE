@@ -1168,7 +1168,7 @@ textarea,
   font-weight: 650;
 }
 
-/* The cartoon */
+/* The animated intro */
 .intro {
   border: 1px solid var(--rule);
   background: var(--sheet);
@@ -1180,6 +1180,7 @@ textarea,
 
 .intro-stage > svg {
   display: block;
+  stroke: none;
   width: 100%;
   font-family: var(--body);
 }

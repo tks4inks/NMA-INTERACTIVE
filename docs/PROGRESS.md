@@ -25,7 +25,9 @@
 - **Equations are plain pieces of text, not TeX.** Each symbol is a button that says what it means and lights up its
   slider in the lab. No Track A or B formula needs more. Add a maths typesetter when a fraction or matrix does.
 - **Only B3, B5, B6 and B7 show an equation.** The other Track B ideas have no formula worth naming.
-- **Cartoons are drawn live, not filmed.** The drawings follow the sound file's clock, so they stay sharp and add
+- **Intros show no people.** The owner asked for charts, objects and short descriptions instead of characters on
+  22 December 2026. The two voices stay, but neither is drawn. See section 3.4 of the build prompt.
+- **Intros are drawn live, not filmed.** The drawings follow the sound file's clock, so they stay sharp and add
   at most 400 kB per lesson. They keep one set of picture-book colours in both themes.
 - **The voices changed from Kokoro to Supertonic**, after the owner found the first ones metallic. It records at
   44 kHz rather than 24. Each line is read up to six times, and a speech recogniser picks the clearest reading. Claude

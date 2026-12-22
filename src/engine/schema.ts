@@ -120,7 +120,7 @@ const Scene = z.object({
   lines: z.array(z.object({ who: z.enum(["guide", "assistant"]), text: z.string().min(1).max(200) })).min(1).max(4),
 });
 
-/** The cartoon before a lesson: the puzzle, the first principles, what you do, what you will achieve. */
+/** The animated intro before a lesson: the puzzle, the first principles, what you do, what you will achieve. */
 export const Intro = z.object({
   lesson: z.string(),
   scenes: z

@@ -1,0 +1,195 @@
+import { useState, type ReactNode } from "react";
+import { acts, nmaOrder, tracks, tutorial } from "../engine/course";
+import type { Case, Track } from "../engine/map-schema";
+import { TwoPictures } from "./TwoPictures";
+
+function Sources({ ids, label }: { ids: string[]; label: string }) {
+  if (!ids.length) return null;
+  return (
+    <div className="sources">
+      <h4>{label}</h4>
+      <ul>
+        {ids.map((id) => (
+          <li key={id}>
+            <a href={tutorial(id).url}>{tutorial(id).title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Row(props: { tab: string; title: string; note: string; open: boolean; children: ReactNode }) {
+  return (
+    <li>
+      <details className="row">
+        <summary>
+          <span className="tab" aria-hidden="true">
+            {props.tab}
+          </span>
+          <span className="row-text">
+            <h3>{props.title}</h3>
+            <span className="note">{props.note}</span>
+          </span>
+          <span className="status">{props.open ? "Open" : "Not open yet"}</span>
+        </summary>
+        <div className="row-body">{props.children}</div>
+      </details>
+    </li>
+  );
+}
+
+function TrackRow({ track }: { track: Track }) {
+  return (
+    <Row
+      tab={track.letter}
+      title={track.title}
+      note={`Track ${track.letter}, ${track.lessons.length} lessons`}
+      open={track.status === "open"}
+    >
+      <h4>By the end, you can</h4>
+      <ol className="lessons">
+        {track.lessons.map((lesson) => (
+          <li key={lesson.id}>
+            <strong>{lesson.title}</strong>
+            <span>{lesson.canDo}</span>
+          </li>
+        ))}
+      </ol>
+      <Sources
+        label="Adapted from these NMA lessons"
+        ids={[...new Set(track.lessons.flatMap((l) => l.nmaSource))]}
+      />
+    </Row>
+  );
+}
+
+function CaseRow({ item }: { item: Case }) {
+  return (
+    <Row
+      tab={String(item.number)}
+      title={item.title}
+      note={`Case ${item.number}, NMA ${item.nmaDay} ${item.nmaTopic}`}
+      open={item.status === "open"}
+    >
+      <h4>Questions you will investigate</h4>
+      <ul className="questions">
+        {item.investigations.map((q) => (
+          <li key={q}>{q}</li>
+        ))}
+      </ul>
+      <Sources label="Adapted from these NMA tutorials" ids={item.nmaSource} />
+      <Sources label="Optional extra cases" ids={item.coldCases} />
+    </Row>
+  );
+}
+
+function Section(props: { title: string; intro: string; children: ReactNode }) {
+  return (
+    <section className="stage">
+      <div className="stage-head">
+        <h2>{props.title}</h2>
+        <p>{props.intro}</p>
+      </div>
+      <ol className="rows">{props.children}</ol>
+    </section>
+  );
+}
+
+function QualifyingCase() {
+  return (
+    <Row tab="Q" title="Build a neuron from an empty page" note="The Qualifying Case" open={false}>
+      <p>
+        You write a working model of a brain cell yourself, starting from a blank page. It uses every track
+        above, and it opens the door to Case 1.
+      </p>
+    </Row>
+  );
+}
+
+function Finale() {
+  return (
+    <Section title="Finale" intro="Finish with a certificate and your own Case Report.">
+      <Row tab="?" title="Left or right?" note="Your final project" open={false}>
+        <p>
+          You use what you built to predict the mouse’s choices from its brain activity. Then you test your
+          answer, try to break it, and say what it does not show.
+        </p>
+      </Row>
+    </Section>
+  );
+}
+
+function LearningOrder() {
+  return (
+    <>
+      <Section
+        title="Prep Course"
+        intro="Start here from zero. You learn the brain basics, maths and Python by building one brain cell."
+      >
+        {tracks.map((t) => (
+          <TrackRow key={t.id} track={t} />
+        ))}
+        <QualifyingCase />
+      </Section>
+      {acts.map((act) => (
+        <Section key={act.number} title={`Act ${act.number}: ${act.title}`} intro={`Earns the rank of ${act.rank}.`}>
+          {act.cases.map((c) => (
+            <CaseRow key={c.id} item={c} />
+          ))}
+        </Section>
+      ))}
+      <Finale />
+    </>
+  );
+}
+
+function NmaOrder() {
+  return (
+    <>
+      <Section title="NMA pre-course" intro="The preparation Neuromatch Academy asks for.">
+        {nmaOrder.precourse.map((t) => (
+          <TrackRow key={t.id} track={t} />
+        ))}
+      </Section>
+      <Section title="Added here" intro="Extra help that is not part of NMA, for people starting from zero.">
+        {nmaOrder.added.map((t) => (
+          <TrackRow key={t.id} track={t} />
+        ))}
+        <QualifyingCase />
+      </Section>
+      {nmaOrder.weeks.map(({ week, cases }) => (
+        <Section key={week} title={`NMA week ${week}`} intro="In the order NMA teaches it.">
+          {cases.map((c) => (
+            <CaseRow key={c.id} item={c} />
+          ))}
+        </Section>
+      ))}
+      <Finale />
+    </>
+  );
+}
+
+export function CourseMap() {
+  const [inNmaOrder, setInNmaOrder] = useState(false);
+  return (
+    <>
+      <div className="opening">
+        <div>
+          <h1>How does a mouse’s brain decide between left and right?</h1>
+          <p className="lead">
+            Learn how scientists read the brain by solving that question yourself, one clue at a time. You need
+            no maths or coding to begin.
+          </p>
+          <p>The course is still being built, so nothing is open yet. This map shows the whole route.</p>
+        </div>
+        <TwoPictures />
+      </div>
+      <label className="order-switch">
+        <input type="checkbox" checked={inNmaOrder} onChange={(e) => setInNmaOrder(e.target.checked)} />
+        Show in NMA order
+      </label>
+      {inNmaOrder ? <NmaOrder /> : <LearningOrder />}
+    </>
+  );
+}

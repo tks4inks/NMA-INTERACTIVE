@@ -4,9 +4,10 @@
 |---|---|
 | 0. Foundations | Done. Live at https://tks4inks.github.io/NMA-INTERACTIVE/ since 22 December 2026 |
 | 1. Engine and first tracks | Done. Tracks A and B are live |
-| 2 to 11 | Tracks C to G, the Qualifying Case and Cases 1 to 13 are live. Cases 14 and 15, the finale, the printable report and the certificate are in a pull request |
+| 2 to 11 | Tracks C to G, the Qualifying Case and Cases 1 to 15, the finale, the printable report and the certificate are live |
 
-**Next:** the owner tries the course and merges. Then playtest it with real learners (section 12 of the build prompt).
+**Next:** the research level (Level 2), which the owner approved on 22 December 2026. The plan, the stages and where to
+resume are in `docs/RESEARCH_LEVEL.md`. The course still needs a playtest with real learners (section 12 of the build prompt).
 
 ## Decisions
 
@@ -51,7 +52,7 @@
 - **A Checkpoint in a long track asks one task per skill**, so it stays under 15. A learner with 80% who missed a
   skill gets one more task for each, straight away.
 
-- **No real recordings yet.** The hosts of the Steinmetz data are blocked in the cloud environment, so every lab uses
+- **No real recordings in Level 1.** Real data can be reached through DANDI's storage (see `docs/RESEARCH_LEVEL.md`), but so far every lab uses
   simulated data and says so. Cases 8, 9, 10 and the finale share one made-up recording: `src/labs/cases/recording.ts`.
 - **Most labs from Track D on are written with `makeLab`** in `src/labs/make.tsx`: controls, a picture and three requests.
   A test uses each request's `solve` to prove that it can be met, and that it isn't met beforehand.

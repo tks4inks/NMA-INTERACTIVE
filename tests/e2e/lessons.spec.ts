@@ -1,13 +1,17 @@
 import { expect, test, type Page } from "@playwright/test";
 import { board } from "../../content/prep/a/board";
-import { code, finishedTrack, goOn, lessons, main, noFaults, slide, startWith } from "./helpers";
+import { intros } from "../../content/intros";
+import { codeOf } from "../../src/engine/codes";
+import { code, finishedTrack, goOn, lessons, main, noFaults, projects, slide, startWith } from "./helpers";
+
+const withIntro = new Set(intros.map((i) => i.lesson));
 
 /** Gets everything wrong and opens every hint. Every lesson must still give its clue. */
-for (const lesson of lessons)
+for (const lesson of [...lessons, ...projects])
   test(`${lesson.id}: a learner who gets everything wrong still earns the clue`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(`./#/lesson/${code(lesson.id)}`);
-    await page.getByRole("button", { name: "Start the lesson" }).click();
+    if (withIntro.has(codeOf(lesson.id))) await page.getByRole("button", { name: "Start the lesson" }).click();
     for (const beat of lesson.beats) {
       const theme = beat.kind === "lab" || beat.kind === "transfer" ? "dark" : "light";
       await page.emulateMedia({ colorScheme: theme });
@@ -36,8 +40,14 @@ for (const lesson of lessons)
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${beat.id} fits a phone`).toBe(360);
       await goOn(page);
     }
-    await expect(page.getByText("Exercise 1 of 8")).toBeVisible();
-    await noFaults(page, `${lesson.id}/practice`);
+    await expect(page.getByText(lesson.id.startsWith("prep-") ? "Exercise 1 of 8" : /^(Your clue is on the board|This page is now in your Case Report)\.$/)).toBeVisible();
+    await noFaults(page, `${lesson.id}, last page`);
+    if (projects.some((p) => p === lesson)) {
+      await page.goto("./#/report");
+      await expect(page.getByRole("heading", { name: lesson.title })).toBeVisible();
+      await expect(main(page)).toContainText("I am not sure yet.");
+      await noFaults(page, "report");
+    }
     await page.goto("./#/notebook");
     const clue = lesson.beats.find((b) => b.kind === "clue")!;
     await expect(main(page)).toContainText("text" in clue ? clue.text : "");

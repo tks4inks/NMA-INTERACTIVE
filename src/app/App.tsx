@@ -9,6 +9,7 @@ import { CourseMap } from "./CourseMap";
 import { NotFound } from "./NotFound";
 import { Glossary } from "./Glossary";
 import { Notebook } from "./Notebook";
+import { Report } from "./Report";
 import { parseRoute, useHash, type Route } from "./route";
 import { ThemeButton } from "./ThemeButton";
 
@@ -26,15 +27,17 @@ function show(route: Route): { title: string; page: React.JSX.Element } {
       return { title: `Your notebook | ${site}`, page: <Notebook /> };
     case "second-look":
       return { title: `Second look | ${site}`, page: <SecondLookPage /> };
+    case "report":
+      return { title: `Your Case Report | ${site}`, page: <Report /> };
     case "lesson":
       return {
-        title: `Lesson ${route.lesson} | ${site}`,
+        title: `${route.lesson} | ${site}`,
         page: <LessonPage key={route.lesson} code={route.lesson} step={route.step} />,
       };
     case "board":
-      return { title: `Clue board ${route.track} | ${site}`, page: <BoardPage letter={route.track} /> };
+      return { title: `Clue board ${route.group} | ${site}`, page: <BoardPage key={route.group} group={route.group} /> };
     case "checkpoint":
-      return { title: `Checkpoint ${route.track} | ${site}`, page: <CheckpointPage letter={route.track} /> };
+      return { title: `Checkpoint ${route.group} | ${site}`, page: <CheckpointPage letter={route.group} /> };
     case "not-found":
       return { title: `Page not found | ${site}`, page: <NotFound /> };
   }
@@ -76,7 +79,7 @@ export function App() {
           NMA Interactive
         </a>
         <nav aria-label="Main">
-          {(["map", "notebook", "glossary", "about"] as const).map((name) => (
+          {(["map", "notebook", "report", "glossary", "about"] as const).map((name) => (
             <a key={name} href={name === "map" ? "#/" : `#/${name}`} aria-current={route.page === name ? "page" : undefined}>
               {name.charAt(0).toUpperCase() + name.slice(1)}
             </a>

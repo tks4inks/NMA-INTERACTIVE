@@ -2,6 +2,8 @@ import type { IntroInput } from "../src/engine/schema";
 import { introsC } from "./intros/c.ts";
 import { introsD } from "./intros/d.ts";
 import { introsE } from "./intros/e.ts";
+import { introsF } from "./intros/f.ts";
+import { introsG } from "./intros/g.ts";
 
 /**
  * The cartoon shown before each lesson: under a minute, always four scenes in this order.
@@ -515,5 +517,5 @@ export const intros: IntroInput[] = [
       },
     ],
   },
-  ...introsC, ...introsD, ...introsE,
+  ...introsC, ...introsD, ...introsE, ...introsF, ...introsG,
 ];

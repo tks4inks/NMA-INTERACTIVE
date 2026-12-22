@@ -10,7 +10,8 @@ test("the empty address and #/ both open the map", () => {
 test("lessons, with or without a step", () => {
   expect(parseRoute("#/lesson/a1")).toEqual({ page: "lesson", lesson: "A1", step: undefined });
   expect(parseRoute("#/lesson/a1/p1")).toEqual({ page: "lesson", lesson: "A1", step: "p1" });
-  expect(parseRoute("#/track/a/checkpoint")).toEqual({ page: "checkpoint", track: "A" });
+  expect(parseRoute("#/track/a/checkpoint")).toEqual({ page: "checkpoint", group: "A" });
+  expect(parseRoute("#/lesson/q")).toEqual({ page: "lesson", lesson: "Q", step: undefined });
 });
 
 test("pages that do not exist, or are not open", () => {

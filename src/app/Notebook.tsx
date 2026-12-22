@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from "react";
-import { allClues, isDone, lessons } from "../engine/lessons";
+import { allClues, isDone, lessons, ranksOf } from "../engine/lessons";
 import { ClueCard } from "../lesson/Beats";
 import { empty, parseProgress, save, useProgress } from "../progress/store";
 
@@ -45,6 +45,7 @@ export function Notebook() {
         {lessons.filter((l) => isDone(l, progress)).length} of {lessons.length} open lessons finished. {progress.stars.length} insight{" "}
         {progress.stars.length === 1 ? "star" : "stars"}.
       </p>
+      {ranksOf(progress).length > 0 && <p>Your rank: <strong>{ranksOf(progress).at(-1)}</strong>.</p>}
       <h2>Your clues</h2>
       {found.length ? (
         <ul className="clue-list">

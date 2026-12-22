@@ -1552,3 +1552,101 @@ textarea,
   border-color: var(--teal);
   box-shadow: inset 0 5px 0 var(--teal);
 }
+
+/* The machine learning diagram: inputs, weights, total, output rule, prediction, error. */
+.machine {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin-block: 1.25rem;
+  padding: 0 1.35rem 0 0;
+  list-style: none;
+}
+
+.machine li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-top: 6px solid var(--teal);
+  border-radius: 4px;
+  background: var(--sheet);
+}
+
+.machine li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -1.35rem;
+  translate: 0 -50%;
+  color: var(--ink-soft);
+}
+
+.machine .weights,
+.machine .rule {
+  border-top-color: var(--plum);
+}
+
+.machine .error {
+  border-top-color: var(--ink);
+}
+
+.machine .unused {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.machine em {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0 0.5rem;
+  border-radius: 99px;
+  background: var(--tab);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.three-ways details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.three-ways summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.three-ways dt {
+  font-weight: 600;
+}
+
+.three-ways dd {
+  margin: 0 0 0.6rem;
+}
+
+.report-page {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.report-page figure {
+  margin: 1rem 0;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print,
+  .notice {
+    display: none !important;
+  }
+
+  .report-page {
+    break-inside: avoid;
+  }
+}

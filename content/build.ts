@@ -1,4 +1,4 @@
-import type { Hints, InvestigationInput } from "../src/engine/schema";
+import type { Hints, InvestigationInput, ProjectInput } from "../src/engine/schema";
 
 /**
  * Short ways to write lesson content. The schema in src/engine/schema.ts still checks everything they produce.
@@ -24,13 +24,14 @@ export type LessonInput = Omit<InvestigationInput, "beats"> & {
   confront: Omit<Input<"confront">, "predictId">;
   explain: Input<"explain">;
   name: Input<"name">;
+  machine?: Input<"machine">;
   transfer: Question;
   code?: Input<"code">[];
   clue: [id: string, text: string];
 };
 
 /** Puts the parts of a lesson in the order of the investigation loop. */
-export function lesson({ scene, predict, lab, confront, explain, name, transfer, code = [], clue, ...about }: LessonInput): InvestigationInput {
+export function lesson({ scene, predict, lab, confront, explain, name, machine, transfer, code = [], clue, ...about }: LessonInput): InvestigationInput {
   return {
     ...about,
     beats: [
@@ -40,9 +41,22 @@ export function lesson({ scene, predict, lab, confront, explain, name, transfer,
       { id: "k1", kind: "confront", predictId: "p1", ...confront },
       { id: "e1", kind: "explain", ...explain },
       { id: "n1", kind: "name", ...name },
+      ...(machine ? [{ id: "m1", kind: "machine" as const, ...machine }] : []),
       { id: "t1", kind: "transfer", ...asked(transfer) },
       ...code.map((c, i): BeatInput => ({ id: `c${i + 1}`, kind: "code", ...c })),
       { id: "z1", kind: "clue", clueId: clue[0], text: clue[1] },
     ],
   };
+}
+
+type ProjectBeat = { [K in BeatInput["kind"]]: { kind: K } & Omit<Extract<BeatInput, { kind: K }>, "id" | "kind"> }[BeatInput["kind"]];
+type ProjectText = Omit<ProjectInput, "beats"> & { beats: ProjectBeat[] };
+
+/** A question with its answers numbered, for use in a project. */
+export const ask = (q: Question): ProjectBeat => ({ kind: "transfer", ...asked(q) });
+
+/** A guided project. It numbers the steps of each kind, such as c1 and c2 for code. */
+export function project({ beats, ...about }: ProjectText): ProjectInput {
+  const seen: Record<string, number> = {};
+  return { ...about, beats: beats.map((b) => ({ id: `${b.kind === "clue" ? "z" : b.kind === "confront" ? "k" : b.kind.charAt(0)}${(seen[b.kind] = (seen[b.kind] ?? 0) + 1)}`, ...b }) as BeatInput) };
 }

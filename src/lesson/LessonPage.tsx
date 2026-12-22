@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ExerciseCard } from "../components/ExerciseCard";
-import { findIntro, findLesson, furthestStep, isDone, isReady, nextUp, openTrack, resumeStep, stepsOf, type Lesson } from "../engine/lessons";
+import { beforeTheDoor, findIntro, findLesson, furthestStep, isDone, isLocked, isReady, nextAfter, nextUp, openTrack, ranksOf, resumeStep, stepsOf, type Lesson } from "../engine/lessons";
 import { practiceSet } from "../engine/practice";
 import { newSeed } from "../engine/random";
 import type { Beat } from "../engine/schema";
@@ -10,8 +10,9 @@ import { BeatView } from "./Beats";
 
 const stepNames: Record<Beat["kind"], string> = {
   scene: "The scene", predict: "Make a guess", lab: "Test it", confront: "Compare",
-  explain: "Say it your way", name: "Give it a name", transfer: "Try it somewhere new", code: "Teach the computer", clue: "Your clue",
+  explain: "Say it your way", name: "Give it a name", machine: "See the whole machine", transfer: "Try it somewhere new", code: "Teach the computer", clue: "Your clue",
 };
+const pageNames: Record<string, string> = { intro: "Intro", practice: "Practice", done: "What next" };
 
 export function LessonPage({ code, step }: { code: string; step?: string }) {
   const { progress } = useProgress();
@@ -26,7 +27,7 @@ export function LessonPage({ code, step }: { code: string; step?: string }) {
   const link = (i: number) => `#/lesson/${code.toLowerCase()}/${steps[i]}`;
   const nameOf = (id: string) => {
     const b = lesson.beats.find((x) => x.id === id);
-    return b ? stepNames[b.kind] : id === "intro" ? "Intro" : "Practice";
+    return b ? stepNames[b.kind] : pageNames[id]!;
   };
 
   function goOn() {
@@ -36,13 +37,14 @@ export function LessonPage({ code, step }: { code: string; step?: string }) {
     }
     window.location.assign(link(at + 1));
   }
+  if (isLocked(lesson, progress)) return <Door />;
   const ready = !beat || isReady(lesson, beat, progress);
 
   return (
     <div className="lesson">
       <header className="lesson-head">
         <p className="kicker">
-          <a href="#/">Track {lesson.track}</a> · Lesson {lesson.code} · {nameOf(now)}
+          <a href="#/">{placeOf(lesson)}</a> · {nameOf(now)}
         </p>
         <h1>{now === "practice" ? `Practise: ${lesson.title}` : lesson.question}</h1>
         <nav aria-label="Steps in this lesson">
@@ -62,11 +64,13 @@ export function LessonPage({ code, step }: { code: string; step?: string }) {
 
       <div key={now} className="step">
         {now === "intro" && <IntroPlayer intro={findIntro(lesson.code)!} />}
+        {beat?.kind === "scene" && lesson.needsLessons.length > 0 && <Refreshers codes={lesson.needsLessons} />}
         {beat && <BeatView beat={beat} lesson={lesson} progress={progress} />}
         {now === "practice" && <PracticeSet lesson={lesson} />}
+        {now === "done" && <Done lesson={lesson} />}
       </div>
 
-      {now !== "practice" && (
+      {now !== "practice" && now !== "done" && (
         <div className="lesson-foot">
           {at > 0 && <a className="back" href={link(at - 1)}>Back</a>}
           <button type="button" className="primary" aria-disabled={!ready} aria-describedby={ready ? undefined : "why-wait"} onClick={() => ready && goOn()}>
@@ -75,6 +79,57 @@ export function LessonPage({ code, step }: { code: string; step?: string }) {
           {!ready && beat && <p id="why-wait" className="quiet">{waitingFor(beat)}</p>}
         </div>
       )}
+    </div>
+  );
+}
+
+const placeOf = ({ code, track }: Lesson) =>
+  code === "Q" ? "The Qualifying Case" : code === "Finale" ? "The finale" : /^\d/.test(code) ? `Case ${track}${code.endsWith("R") ? ", report page" : code.includes("C") ? ", cold case" : `, investigation ${code}`}` : `Track ${track}, lesson ${code}`;
+
+/** Lessons worth a second look before this one. They open in a new tab, so the learner keeps their place. */
+function Refreshers({ codes }: { codes: string[] }) {
+  return (
+    <details className="detail">
+      <summary>What this builds on</summary>
+      <ul>
+        {codes.map((c) => <li key={c}><a href={`#/lesson/${c.toLowerCase()}/n1`} target="_blank" rel="noreferrer">{c}. {findLesson(c)?.title}</a></li>)}
+      </ul>
+    </details>
+  );
+}
+
+/** The locked door to the main course. It shows only when LOCKED_DOOR is on in content/settings.ts. */
+function Door() {
+  const { progress } = useProgress();
+  return (
+    <div className="prose">
+      <h1>This door is still locked</h1>
+      <p>The main course uses everything from the Prep Course, so it opens when you have shown those skills. This is what is left:</p>
+      <ul>{beforeTheDoor(progress).map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}</ul>
+    </div>
+  );
+}
+
+/** The page after an investigation or a project. */
+function Done({ lesson }: { lesson: Lesson }) {
+  const { progress } = useProgress();
+  if (!isDone(lesson, progress)) return null;
+  const next = nextAfter(lesson, progress);
+  const ranks = ranksOf(progress);
+  const page = lesson.figure || /R$|^Q$|^Finale$/.test(lesson.code);
+  return (
+    <div className="stack">
+      <p className="story">{page ? "This page is now in your Case Report." : "Your clue is on the board."}</p>
+      {page && ranks.length > 0 && (
+        <>
+          <p>Your rank: <strong>{ranks.at(-1)}</strong>.</p>
+          <p className="notice">Everything is kept in this browser only. This is a good moment to <a href="#/notebook">save a backup file</a>.</p>
+        </>
+      )}
+      <div className="button-row">
+        {next && <a className="primary" href={next.href}>Next: {next.label}</a>}
+        {page && <a className="action" href="#/report">See your Case Report</a>}
+      </div>
     </div>
   );
 }

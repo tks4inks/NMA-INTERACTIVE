@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { tracks } from "../../src/engine/course";
+import { caseContents } from "../../content/cases";
 import { finishedTrack, noFaults, startWith } from "./helpers";
 
-const openTracks = tracks.filter((t) => t.status === "open").length;
+const open = tracks.filter((t) => t.status === "open").length + 1 + caseContents.length; // the Qualifying Case is always open
 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const path of ["#/", "#/about", "#/glossary", "#/notebook", "#/nowhere"]) {
@@ -20,11 +21,11 @@ for (const colorScheme of ["light", "dark"] as const) {
   }
 }
 
-test("lists every track and case, and only finished tracks are open", async ({ page }) => {
+test("lists every track and case, and only finished ones are open", async ({ page }) => {
   await page.goto("./");
   // 7 tracks, the Qualifying Case, 15 cases and the finale.
   await expect(page.locator("summary")).toHaveCount(24);
-  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(24 - openTracks);
+  await expect(page.getByText("Not open yet", { exact: true })).toHaveCount(24 - open);
 });
 
 test("works by keyboard alone", async ({ page }) => {

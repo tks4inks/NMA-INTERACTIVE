@@ -1,5 +1,7 @@
 import { misconceptionsD } from "./prep/d/misconceptions";
 import { misconceptionsE } from "./prep/e/misconceptions";
+import { misconceptionsG } from "./prep/g/misconceptions";
+import { misconceptionsF } from "./prep/f/misconceptions";
 
 export type Misconception = { belief: string; tempting: string; counterexample: string };
 
@@ -88,5 +90,5 @@ export const misconceptions: Record<string, Misconception> = {
   "blueprint-is-shared": { belief: "Everything made from one class shares the same values.", tempting: "They do share the same rules.", counterexample: "Pushing a left b at -70." },
   "using-changes-plan": { belief: "Using a blueprint alters it.", tempting: "Some patterns do wear out with use.", counterexample: "After a and b were pushed, a new neuron still started at -70." },
   "self-is-me": { belief: "self means the person who writes the code.", tempting: "In English, self points at a person.", counterexample: "In b.push(5), self is b." },
-  ...misconceptionsD, ...misconceptionsE,
+  ...misconceptionsD, ...misconceptionsE, ...misconceptionsF, ...misconceptionsG,
 };

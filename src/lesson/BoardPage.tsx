@@ -1,26 +1,26 @@
 import { useState } from "react";
-import { allClues, openTrack } from "../engine/lessons";
+import { allClues, boardOf } from "../engine/lessons";
 import { seeded, shuffle } from "../engine/random";
 import { save, useProgress } from "../progress/store";
 
-export function BoardPage({ letter }: { letter: string }) {
+export function BoardPage({ group }: { group: string }) {
   const { progress } = useProgress();
-  const { board, investigations } = openTrack(letter)!;
+  const { id, label, board, investigations, next } = boardOf(group)!;
   const [filled, setFilled] = useState<Record<string, string>>({});
   const [active, setActive] = useState(board.blanks[0]!.id);
   const [reply, setReply] = useState("");
 
-  const own = allClues.filter((c) => c.lesson.track === board.track).map(({ clue }) => ({ id: "clueId" in clue ? clue.clueId : "", text: "text" in clue ? clue.text : "" }));
+  const own = allClues.filter((c) => investigations.includes(c.lesson)).map(({ clue }) => ({ id: "clueId" in clue ? clue.clueId : "", text: "text" in clue ? clue.text : "" }));
   const missing = investigations.filter((l) => !l.beats.some((b) => b.kind === "clue" && progress.clues.includes(b.clueId)));
   const [cards] = useState(() => shuffle(seeded(11), [...own, ...board.decoys]));
   const textOf = (id?: string) => cards.find((c) => c.id === id)?.text;
-  const solved = progress.boards.includes(board.track);
+  const solved = progress.boards.includes(id);
 
   if (missing.length)
     return (
       <div className="prose">
         <h1>The board is not full yet</h1>
-        <p>You need every clue from this track. These lessons still have one for you:</p>
+        <p>You need every clue from {label}. These still have one for you:</p>
         <ul>
           {missing.map((l) => (
             <li key={l.id}>
@@ -32,12 +32,12 @@ export function BoardPage({ letter }: { letter: string }) {
     );
 
   function place(card: string) {
-    const next = { ...filled, [active]: card };
+    const now = { ...filled, [active]: card };
     // A card can answer only one question, so take it back from anywhere else.
-    for (const b of board.blanks) if (b.id !== active && next[b.id] === card) delete next[b.id];
-    setFilled(next);
+    for (const b of board.blanks) if (b.id !== active && now[b.id] === card) delete now[b.id];
+    setFilled(now);
     setReply("");
-    const empty = board.blanks.find((b) => !next[b.id]);
+    const empty = board.blanks.find((b) => !now[b.id]);
     if (empty) setActive(empty.id);
   }
 
@@ -45,7 +45,7 @@ export function BoardPage({ letter }: { letter: string }) {
     const off = board.blanks.filter((b) => filled[b.id] !== b.answer);
     if (!off.length) {
       setReply("");
-      save.board(board.track);
+      save.board(id);
       return;
     }
     setActive(off[0]!.id);
@@ -56,7 +56,7 @@ export function BoardPage({ letter }: { letter: string }) {
   return (
     <div className="board-page">
       <header className="lesson-head">
-        <p className="kicker"><a href="#/">Track {board.track}</a> · Clue board</p>
+        <p className="kicker"><a href="#/">{label}</a> · Clue board</p>
         <h1>{board.title}</h1>
       </header>
       {solved ? (
@@ -67,7 +67,7 @@ export function BoardPage({ letter }: { letter: string }) {
             ))}
           </ul>
           <p className="story" role="status">{board.solved}</p>
-          <a className="primary" href={`#/track/${letter.toLowerCase()}/checkpoint`}>Go to Checkpoint {letter}</a>
+          <a className="primary" href={next.href}>{next.label}</a>
         </div>
       ) : (
         <>

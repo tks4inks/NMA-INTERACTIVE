@@ -3,6 +3,8 @@ import { drawingsB } from "./drawings-b";
 import { drawingsC } from "./drawings-c";
 import { drawingsD } from "./drawings-d";
 import { drawingsE } from "./drawings-e";
+import { drawingsF } from "./drawings-f";
+import { drawingsG } from "./drawings-g";
 
 /** Four scenes for every lesson, by map code. */
-export const drawings = { ...drawingsA, ...drawingsB, ...drawingsC, ...drawingsD, ...drawingsE };
+export const drawings = { ...drawingsA, ...drawingsB, ...drawingsC, ...drawingsD, ...drawingsE, ...drawingsF, ...drawingsG };

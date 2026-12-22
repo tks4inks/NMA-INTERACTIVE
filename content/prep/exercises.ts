@@ -25,7 +25,7 @@ type Coding = Pick<CodeInput, "solution" | "packages" | "tests"> & { starter?: s
 export const write = (prompt: string, { starter = "", level = "write", ...rest }: Coding, hints: Hints): Exercise => {
   const code = Beat.parse({ id: "x", kind: "code", task: prompt, level, starter, hints, ...rest });
   if (code.kind !== "code") throw new Error("unreachable");
-  return { prompt, hints, answer: { kind: "code", level: code.level, starter: code.starter, solution: code.solution, packages: code.packages, tests: code.tests, notes: {} } };
+  return { prompt, hints, answer: { kind: "code", level: code.level, starter: code.starter, solution: code.solution, packages: code.packages, tests: code.tests, notes: {}, carry: false } };
 };
 
 /** Names a generator after its lesson. `code` marks the ones that ask for Python. */

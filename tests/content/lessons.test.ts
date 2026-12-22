@@ -3,11 +3,12 @@ import { describe, expect, test } from "vitest";
 import { define, glossary } from "../../content/glossary";
 import { intros as introContent } from "../../content/intros";
 import { misconceptions } from "../../content/misconceptions";
-import { tracks } from "../../src/engine/course";
-import { allClues, intros, lessons, openTrack } from "../../src/engine/lessons";
+import { cases, tracks } from "../../src/engine/course";
+import { allClues, findCase, intros, lessons, openCases, openTrack, prep, qualifyingCase } from "../../src/engine/lessons";
 import { checkpointSet, identity, markCheckpoint, practiceSet, replyToNumber, type Exercise } from "../../src/engine/practice";
 import { seeded } from "../../src/engine/random";
 import { drawings } from "../../src/intro/drawings";
+import { figures } from "../../src/report/figures";
 import { labs } from "../../src/labs/registry";
 import { moves } from "../../src/labs/voltage-meter/sim";
 import { events } from "../../src/labs/powers-of-ten/sim";
@@ -49,7 +50,7 @@ const sentences = (s: string) => plainWords(s).split(/(?<=[.?!]["â€]?)\s+(?=["â
 const samples = generators.flatMap((g) => Array.from({ length: 40 }, (_, i) => g.make(seeded(i))));
 const newLabs = [errorClinic.faults, bugHunt.hunts, programs, ...[pickFromList, whichBranch, barCount, stepTheVoltage, cutASlice, rowsAndColumns, noisyRaster, restPeriod, blueprint].map((l) => l.requests)];
 const madeLabs = Object.values(labs).flatMap((l) => (l.spec ? [l.spec.missions, l.spec.after, Object.values(l.spec.controls).map((c) => [c.label, ...(c.kind === "pick" ? c.options : [])])] : []));
-const taught = [newLabs, madeLabs, lessons, introContent, open.map((t) => t.board), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
+const taught = [newLabs, madeLabs, lessons, introContent, open.map((t) => t.board), openCases.map((c) => c.board), Object.values(figures).map((f) => f.caption), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
 const allText = [...new Set(taught.flatMap(strings))];
 
 describe("lessons", () => {
@@ -72,6 +73,7 @@ describe("lessons", () => {
           expect(b.goal.op === ">=" ? best! >= b.goal.value : best! <= b.goal.value).toBe(true);
         }
         if (b.kind === "scene" && b.visual) expect(visualIds).toContain(b.visual);
+        if (b.kind === "machine") for (const { word } of b.words) expect(define(word), word).toBeDefined();
         if (b.kind === "name") for (const word of b.term.split(" and ")) expect(define(word), word).toBeDefined();
         if (b.kind === "name")
           for (const s of b.equation?.parts ?? []) if (typeof s !== "string") expect(define(s.show), s.show).toBeDefined();
@@ -94,8 +96,24 @@ describe("lessons", () => {
     expect(Object.keys(misconceptions).filter((m) => !used.has(m))).toEqual([]);
   });
 
+  test("every open case follows its map, and draws on every tutorial it promises", () => {
+    for (const c of cases) {
+      const found = findCase(c.number);
+      if (!found) continue;
+      expect(found.investigations.map((l) => l.title)).toEqual(c.investigations);
+      const used = (list: typeof lessons) => [...new Set(list.flatMap((l) => l.nmaSource))].sort();
+      expect(used([...found.investigations, found.report]), c.id).toEqual([...c.nmaSource].sort());
+      expect(used(found.cold), `${c.id}, cold cases`).toEqual([...c.coldCases].sort());
+    }
+    for (const l of lessons) for (const code of l.needsLessons) expect(prep.map((x) => x.code), l.code).toContain(code);
+  });
+
+  test("every report page has a picture and something to write", () => {
+    for (const l of [qualifyingCase, ...openCases.map((c) => c.report)]) expect(figures, l.code).toHaveProperty(l.figure ?? "missing");
+  });
+
   test("each clue board can be solved from its own track's clues", () => {
-    for (const t of open) {
+    for (const t of [...open, ...openCases]) {
       const own = t.investigations.flatMap((l) => l.beats.flatMap((b) => (b.kind === "clue" ? [b.clueId] : [])));
       for (const b of t.board.blanks) expect(own).toContain(b.answer);
       for (const d of t.board.decoys) expect(own).not.toContain(d.id);
@@ -105,7 +123,7 @@ describe("lessons", () => {
 
 describe("animated intros", () => {
   test("every open lesson has one, with a drawing for each scene", () => {
-    expect(intros.map((i) => i.lesson)).toEqual(lessons.map((l) => l.code));
+    expect(intros.map((i) => i.lesson)).toEqual(lessons.filter((l) => openTrack(l.track) || l === qualifyingCase || openCases.some((c) => c.investigations[0] === l)).map((l) => l.code));
     for (const i of intros) for (const s of i.scenes) expect(drawings[i.lesson]?.[s.kind], `${i.lesson} ${s.kind}`).toBeTypeOf("function");
   });
 
@@ -210,7 +228,7 @@ describe("language", () => {
     const long: string[] = [];
     for (const lesson of lessons)
       for (const b of lesson.beats) {
-        const shown = b.kind === "explain" ? [b.ask] : b.kind === "predict" || b.kind === "transfer" ? [b.prompt, ...b.options.map((o) => o.text)] : b.kind === "code" ? [b.task] : strings({ ...b, hints: undefined }); // notes on code show one at a time, when a line is tapped
+        const shown = b.kind === "explain" ? [b.ask] : b.kind === "predict" || b.kind === "transfer" ? [b.prompt, ...b.options.map((o) => o.text)] : b.kind === "machine" ? [b.lead, ...Object.values(b.parts)] : b.kind === "code" ? [b.task] : strings({ ...b, hints: undefined }); // notes on code and the words of a machine show one at a time, when tapped
         const words = wordCount(shown.join(" "));
         if (words > 120) long.push(`${lesson.code}/${b.id}: ${words}`);
       }

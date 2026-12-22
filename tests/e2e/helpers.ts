@@ -6,16 +6,24 @@ import { lessons as trackB } from "../../content/prep/b/lessons";
 import { lessons as trackC } from "../../content/prep/c/lessons";
 import { lessons as trackD } from "../../content/prep/d/lessons";
 import { lessons as trackE } from "../../content/prep/e/lessons";
+import { lessons as trackF } from "../../content/prep/f/lessons";
+import { lessons as trackG } from "../../content/prep/g/lessons";
+import { caseContents } from "../../content/cases";
+import { qualifying } from "../../content/prep/qualifying";
+import { codeOf } from "../../src/engine/codes";
 
-export const lessons = [...trackA, ...trackB, ...trackC, ...trackD, ...trackE];
-export const code = (id: string) => id.replace("prep-", "");
+export const lessons = [...trackA, ...trackB, ...trackC, ...trackD, ...trackE, ...trackF, ...trackG, ...caseContents.flatMap((c) => [...c.lessons, ...(c.cold ?? [])])];
+/** Projects have steps of any kind, and no intro or practice of their own. */
+export const projects = [qualifying, ...caseContents.map((c) => c.report)];
+export const code = (id: string) => codeOf(id).toLowerCase();
 export const main = (page: Page) => page.locator("main");
 export const goOn = (page: Page) => page.getByRole("button", { name: /^(Continue|Pin it to your board)$/ }).click();
 
 /** Saved progress in which every open lesson is finished. */
 export function finishedTrack() {
-  const beats = lessons.flatMap((l) => l.beats.map((b) => [`${code(l.id).toUpperCase()}/${b.id}`, true]));
-  const clues = lessons.flatMap((l) => l.beats.flatMap((b) => (b.kind === "clue" ? [b.clueId] : [])));
+  const all = [...lessons, ...projects];
+  const beats = all.flatMap((l) => l.beats.map((b) => [`${codeOf(l.id)}/${b.id}`, true]));
+  const clues = all.flatMap((l) => l.beats.flatMap((b) => (b.kind === "clue" ? [b.clueId] : [])));
   return { version: 1, finished: Object.fromEntries(beats), picks: {}, answers: {}, hints: {}, goals: {}, clues, stars: [], practised: [], boards: [], attempts: [] };
 }
 export const startWith = (page: Page, progress: object) =>

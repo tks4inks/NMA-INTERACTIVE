@@ -1,3 +1,4 @@
+import { Machine } from "../components/Machine";
 import { useId, useState, type ReactNode } from "react";
 import { Bars } from "../components/Bars";
 import { Disc } from "../components/Disc";
@@ -188,14 +189,16 @@ const codeAsk = {
   write: "Write it yourself. Then run it.",
 };
 
-function CodeBeat({ beat, id, progress }: Props<"code">) {
+function CodeBeat({ beat, id, lesson, progress }: Props<"code">) {
+  const before = lesson.beats.slice(0, lesson.beats.indexOf(beat)).findLast((b) => b.kind === "code");
+  const carried = beat.carry && before && progress.goals[`${lesson.code}/${before.id}`] ? progress.code[`${lesson.code}/${before.id}`] : undefined;
   const [tries, setTries] = useState(0);
   const done = progress.goals[id];
   return (
     <>
       <p className="story"><Rich text={beat.task} /></p>
       <p className="quiet">{codeAsk[beat.level]}</p>
-      <CodeTask code={beat} saved={progress.code[id]} onSave={(t) => save.code(id, t)}
+      <CodeTask code={beat} saved={progress.code[id] ?? carried} onSave={(t) => save.code(id, t)}
         onResult={(passed) => {
           setTries(tries + 1);
           if (passed) save.goal(id);
@@ -223,6 +226,7 @@ export function BeatView({ beat, lesson, progress }: { beat: Beat; lesson: Lesso
     case "confront": return <ConfrontBeat beat={beat} {...shared} />;
     case "explain": return <ExplainBeat beat={beat} {...shared} />;
     case "name": return <NameBeat beat={beat} {...shared} />;
+    case "machine": return <Machine beat={beat} />;
     case "transfer": return <TransferBeat beat={beat} {...shared} />;
     case "code": return <CodeBeat key={beat.id} beat={beat} {...shared} />;
     case "clue": return <ClueCard text={beat.text} code={lesson.code} fresh />;

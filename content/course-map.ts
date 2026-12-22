@@ -326,6 +326,7 @@ export const tracks: TrackInput[] = [
   {
     id: "prep-f",
     letter: "F",
+    status: "open",
     title: "Arrows and tables (linear algebra)",
     startsFrom: "Tracks B and C",
     lessons: [
@@ -396,6 +397,7 @@ export const tracks: TrackInput[] = [
     letter: "G",
     title: "How a machine learns",
     startsFrom: "Tracks D, E and F",
+    status: "open",
     lessons: [
       {
         id: "G1",

@@ -1,10 +1,14 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { acts, nmaOrder, tracks, tutorial } from "../engine/course";
 import { finale, findCase, isDone, lessonHref, nextUp, openTrack, passed, qualifyingCase, type Lesson } from "../engine/lessons";
 import type { Case, Track } from "../engine/map-schema";
+import { caseProjects, finaleProject } from "../engine/research";
 import { isDue } from "../engine/second-look";
 import { useProgress } from "../progress/store";
+import { Row, Section } from "./Row";
 import { TwoPictures } from "./TwoPictures";
+
+const notOpen = "Not open yet";
 
 function Sources({ ids, label }: { ids: string[]; label: string }) {
   if (!ids.length) return null;
@@ -22,26 +26,6 @@ function Sources({ ids, label }: { ids: string[]; label: string }) {
   );
 }
 
-function Row(props: { tab: string; title: string; note: string; open: boolean; status?: string; children: ReactNode }) {
-  return (
-    <li>
-      <details className="row">
-        <summary>
-          <span className="tab" aria-hidden="true">
-            {props.tab}
-          </span>
-          <span className="row-text">
-            <h3>{props.title}</h3>
-            <span className="note">{props.note}</span>
-          </span>
-          <span className="status">{props.status ?? (props.open ? "Open" : "Not open yet")}</span>
-        </summary>
-        <div className="row-body">{props.children}</div>
-      </details>
-    </li>
-  );
-}
-
 function TrackRow({ track }: { track: Track }) {
   const { progress } = useProgress();
   const open = openTrack(track.letter);
@@ -52,8 +36,7 @@ function TrackRow({ track }: { track: Track }) {
       tab={track.letter}
       title={track.title}
       note={`Track ${track.letter}, ${track.lessons.length} lessons`}
-      open={Boolean(open)}
-      status={passed(track.letter, progress) ? "Complete" : done.length ? `${done.length} of ${track.lessons.length} done` : undefined}
+      status={passed(track.letter, progress) ? "Complete" : done.length ? `${done.length} of ${track.lessons.length} done` : open ? "Open" : notOpen}
     >
       <h4>By the end, you can</h4>
       <ol className="lessons">
@@ -104,8 +87,7 @@ function CaseRow({ item }: { item: Case }) {
       tab={String(item.number)}
       title={item.title}
       note={`Case ${item.number}, NMA ${item.nmaDay} ${item.nmaTopic}`}
-      open={Boolean(open)}
-      status={open && isDone(open.report, progress) ? "Complete" : done ? `${done} of ${item.investigations.length} done` : undefined}
+      status={open && isDone(open.report, progress) ? "Complete" : done ? `${done} of ${item.investigations.length} done` : open ? "Open" : notOpen}
     >
       <h4>Questions you will investigate</h4>
       {open ? (
@@ -114,6 +96,7 @@ function CaseRow({ item }: { item: Case }) {
           <div className="button-row">
             <a className="action" href={`#/case/${item.number}/board`}>Clue board</a>
             <a className="action" href={lessonHref(open.report)}>Report page</a>
+            <a className="action" href={`#/research/${caseProjects[item.number - 1]!.id}`}>Research level</a>
           </div>
           {open.cold.length > 0 && <><h4>Cold cases, if you want more</h4><Links items={open.cold} /></>}
         </>
@@ -130,22 +113,10 @@ function CaseRow({ item }: { item: Case }) {
   );
 }
 
-function Section(props: { title: string; intro: string; children: ReactNode }) {
-  return (
-    <section className="stage">
-      <div className="stage-head">
-        <h2>{props.title}</h2>
-        <p>{props.intro}</p>
-      </div>
-      <ol className="rows">{props.children}</ol>
-    </section>
-  );
-}
-
 function QualifyingCase() {
   const { progress } = useProgress();
   return (
-    <Row tab="Q" title="Build a neuron from an empty page" note="The Qualifying Case" open status={isDone(qualifyingCase, progress) ? "Complete" : undefined}>
+    <Row tab="Q" title="Build a neuron from an empty page" note="The Qualifying Case" status={isDone(qualifyingCase, progress) ? "Complete" : "Open"}>
       <p>
         You write a working model of a brain cell yourself, starting from a blank page. It uses every track
         above, and it is the best way to get ready for Case 1.
@@ -159,7 +130,7 @@ function Finale() {
   const { progress } = useProgress();
   return (
     <Section title="Finale" intro="Finish with a certificate and your own Case Report.">
-      <Row tab="?" title={finale.title} note="Your final project" open status={isDone(finale, progress) ? "Complete" : undefined}>
+      <Row tab="?" title={finale.title} note="Your final project" status={isDone(finale, progress) ? "Complete" : "Open"}>
         <p>
           You use what you built to predict the mouse’s choices from its brain activity. Then you test your
           answer, try to break it, and say what it does not show.
@@ -167,6 +138,7 @@ function Finale() {
         <div className="button-row">
           <a className="action" href={lessonHref(finale)}>Open the finale</a>
           <a className="action" href="#/report">Your Case Report</a>
+          <a className="action" href={`#/research/${finaleProject.id}`}>Research level</a>
         </div>
       </Row>
     </Section>
@@ -252,7 +224,10 @@ export function CourseMap() {
               Welcome back. <a href="#/second-look">Take a second look</a>: three quick questions from earlier lessons. You can skip it.
             </p>
           )}
-          <p>Everything on this map is open. Going in order is the easiest way.</p>
+          <p>
+            Everything on this map is open. Going in order is the easiest way. If you know the basics and want to do research, see
+            the <a href="#/research">research level</a>.
+          </p>
         </div>
         <TwoPictures />
       </div>

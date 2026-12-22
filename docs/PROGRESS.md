@@ -5,9 +5,10 @@
 | 0. Foundations | Done. Live at https://tks4inks.github.io/NMA-INTERACTIVE/ since 22 December 2026 |
 | 1. Engine and first tracks | Done. Tracks A and B are live |
 | 2 to 11 | Tracks C to G, the Qualifying Case and Cases 1 to 15, the finale, the printable report and the certificate are live |
+| Research level | Built on 22 December 2026: 19 Python notebooks and a Research page. Waits for the owner to merge it. See `docs/RESEARCH_LEVEL.md` |
 
-**Next:** the research level (Level 2), which the owner approved on 22 December 2026. The plan, the stages and where to
-resume are in `docs/RESEARCH_LEVEL.md`. The course still needs a playtest with real learners (section 12 of the build prompt).
+**Next:** after the merge, open one research project in Colab from the live site. The course still needs a playtest with real learners
+(section 12 of the build prompt), and the research level needs one with a graduate student.
 
 ## Decisions
 
@@ -52,6 +53,8 @@ resume are in `docs/RESEARCH_LEVEL.md`. The course still needs a playtest with r
 - **A Checkpoint in a long track asks one task per skill**, so it stays under 15. A learner with 80% who missed a
   skill gets one more task for each, straight away.
 
+- **The research level runs in Google Colab, not on the site.** PyTorch doesn't run in the browser, and learners should practise with the
+  tools of real research. The notebooks and recordings load from GitHub, so they use no Netlify traffic.
 - **No real recordings in Level 1.** Real data can be reached through DANDI's storage (see `docs/RESEARCH_LEVEL.md`), but so far every lab uses
   simulated data and says so. Cases 8, 9, 10 and the finale share one made-up recording: `src/labs/cases/recording.ts`.
 - **Most labs from Track D on are written with `makeLab`** in `src/labs/make.tsx`: controls, a picture and three requests.

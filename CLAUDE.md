@@ -26,6 +26,8 @@ All phases are built. Open a pull request for each change, and never merge it yo
 - `content/settings.ts`: the switch that locks the main course until the Prep Course is done.
 - `src/labs/`: labs and their simulations. Most use `makeLab` in `make.tsx`, with `Chart` and `Heat` from `src/components/`. Register new labs in `registry.ts`.
 - `src/report/figures.tsx`: the picture on each page of the Case Report.
+- `research/`: the research level. Sources in `research/src/`, recordings in `research/data/`. After changing a source, run
+  `python tools/research/build.py c08 --run`. Its texts for the site are in `content/research.ts`. See `docs/RESEARCH_LEVEL.md`.
 - To open a track or case on the map, set `status: "open"` in `content/course-map.ts`.
 
 ## Writing rules

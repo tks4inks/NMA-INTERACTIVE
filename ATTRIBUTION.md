@@ -22,7 +22,13 @@ NMA's own, with their "Tutorial 1:" labels removed.
   action and engagement across the mouse brain. *Nature*, 576, 266-273.
   https://doi.org/10.1038/s41586-019-1787-x
 
-No research data is included yet. Labs in Track A use simulated data and say so. Each dataset will have a note beside it with its source, licence and changes.
+- Siegle, J. H. and colleagues (2021). Survey of spiking in the mouse visual system reveals functional hierarchy.
+  *Nature*, 592, 86-92. https://doi.org/10.1038/s41586-020-03171-x
+
+The labs on the site use simulated data and say so. The research level uses parts of two real datasets, both under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [DANDI 000017](https://dandiarchive.org/dandiset/000017) (Steinmetz and
+colleagues) and [DANDI 000021](https://dandiarchive.org/dandiset/000021) (Allen Institute). What was changed is in
+[research/data/README.md](research/data/README.md).
 
 ## Voices
 

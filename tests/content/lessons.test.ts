@@ -1,5 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import * as research from "../../content/research";
 import { define, glossary } from "../../content/glossary";
 import { intros as introContent } from "../../content/intros";
 import { misconceptions } from "../../content/misconceptions";
@@ -50,7 +51,7 @@ const sentences = (s: string) => plainWords(s).split(/(?<=[.?!]["â€]?)\s+(?=["â
 const samples = generators.flatMap((g) => Array.from({ length: 40 }, (_, i) => g.make(seeded(i))));
 const newLabs = [errorClinic.faults, bugHunt.hunts, programs, ...[pickFromList, whichBranch, barCount, stepTheVoltage, cutASlice, rowsAndColumns, noisyRaster, restPeriod, blueprint].map((l) => l.requests)];
 const madeLabs = Object.values(labs).flatMap((l) => (l.spec ? [l.spec.missions, l.spec.after, Object.values(l.spec.controls).map((c) => [c.label, ...(c.kind === "pick" ? c.options : [])])] : []));
-const taught = [newLabs, madeLabs, lessons, introContent, open.map((t) => t.board), openCases.map((c) => c.board), Object.values(figures).map((f) => f.caption), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
+const taught = [newLabs, madeLabs, lessons, introContent, open.map((t) => t.board), openCases.map((c) => c.board), Object.values(figures).map((f) => f.caption), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples, research];
 const allText = [...new Set(taught.flatMap(strings))];
 
 describe("lessons", () => {

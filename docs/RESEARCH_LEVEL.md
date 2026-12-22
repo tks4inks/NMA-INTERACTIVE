@@ -4,7 +4,7 @@ The owner approved building the whole research level on 22 December 2026. The co
 unchanged. Level 2 adds a harder project to each case, for graduate students who want to do research.
 The reasons are in the assessment: https://claude.ai/artifact/VAZB91xHsV8mHGLDgQ2QRT
 
-**To resume:** find the first stage below that isn't done, continue from its notes, and push after every finished notebook.
+All stages are built. What is left is at the end of this file.
 
 ## Design
 
@@ -23,13 +23,11 @@ The reasons are in the assessment: https://claude.ai/artifact/VAZB91xHsV8mHGLDgQ
 
 | Stage | Content | Status |
 |---|---|---|
-| 1 | Real data prepared, notebook builder | Done for the Steinmetz data: `research/data/`, `tools/data/steinmetz.py`, `tools/research/build.py`. Allen data (000021) for Cases 10 and 11 not prepared yet |
-| 2 | Support units: S1 statistics for grouped data, S2 research programming, S3 papers | S1 done (`research/src/s1_statistics.py`) |
-| 3 | Cases 1 to 5: describe real neurons; fit choices across mice; analysis plan and recovery; decision model against theory; Hodgkin-Huxley and a balanced network | Not started |
-| 4 | Cases 6 to 10: stability and bifurcation; real local field potentials; spikes and choices with GLMs; hidden dimensions; PyTorch networks | Case 8 done (`research/src/c08_decoding.py`). Use it as the pattern for the others |
-| 5 | Cases 11 to 15: recurrent networks and comparison with brains; Bayesian observers; Kalman and hidden Markov models; learning models with recovery; causal design | Not started |
-| 6 | Finale: reproduce a published figure, then a new question | Not started |
-| 7 | Research page on the site, tests, one pull request | Not started |
+| 1 | Real data and the notebook builder: `tools/data/`, `tools/research/build.py` | Done |
+| 2 | Support units: statistics, research programming, papers (`s1` to `s3`) | Done |
+| 3 to 5 | A project for each of the 15 cases (`c01` to `c15`) | Done |
+| 6 | Finale (`finale_project`) | Done |
+| 7 | Research page: `src/app/Research.tsx`, texts in `content/research.ts`, tests in `tests/content/research.test.ts` | Done |
 
 ## Data that can be reached from the cloud container
 
@@ -48,5 +46,22 @@ PyTorch comes from PyPI (`pip install torch`), because download.pytorch.org is b
 - `python tools/research/build.py c08 --run` builds a notebook in both versions and runs the solution. Read the printed results, and make the
   text agree with them. Keep each run under a minute or so.
 - Each notebook starts with the same `fetch` function, which uses `research/data/` when it is there and downloads otherwise.
-- Case 8's finding: early activity (0.05 to 0.25 s) predicts the choice at about 70%, but no better than same-picture shuffles.
-  Later activity (0.3 to 0.5 s) does beat them. The finale can build on it across all mice.
+- Gaps must be whole statements. The builder stops if the learner's version doesn't compile.
+
+## What the runs found
+
+These are results of our own analyses, not published findings. The texts of the notebooks depend on them.
+
+- **Case 8:** early activity (0.05 to 0.25 s) predicts the choice at about 70%, but no better than same-picture shuffles. Later activity
+  (0.3 to 0.5 s) does beat them.
+- **Case 10:** networks beat a linear regression on the direction by far, but not a linear classifier.
+- **Case 11:** the untrained network resembles visual cortex more than the trained one.
+- **Case 13:** a hidden Markov model prefers many states even for smooth data without states.
+- **Finale:** the published behaviour numbers come out exactly with the `included` trials. Activity before the pictures predicts misses
+  (mean AUC 0.60, shifted misses 0.47), about as well as whether the last trial was a miss (0.61).
+
+## Still open
+
+- Nobody has worked through the notebooks yet. A graduate student should try some, and say where they get stuck.
+- The Colab links were not tried from the cloud container, and work only after the merge to main.
+- No expert has reviewed the mathematics or the analyses.

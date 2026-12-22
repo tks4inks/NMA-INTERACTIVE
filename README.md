@@ -10,6 +10,9 @@ Your progress is saved separately at each address, so pick one and stay with it.
 Everything on the map is open: a Prep Course from zero, 15 cases and a finale. [docs/PROGRESS.md](docs/PROGRESS.md)
 says what was decided along the way, and what is still open.
 
+**Research level:** a harder Python project for every case, three support units and a finale, for people who want to do
+research. They are notebooks in [research/notebooks](research/notebooks), and open in Google Colab from the site's Research page.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22.12 or newer.

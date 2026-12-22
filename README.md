@@ -3,7 +3,9 @@
 A free, project-based course that teaches computational neuroscience from zero. Learners solve one real
 mystery, clue by clue: **how does a mouse's brain decide between left and right?**
 
-**Course site:** https://tks4inks.github.io/NMA-INTERACTIVE/
+**Course site:** https://nma-interactive.netlify.app (also at https://tks4inks.github.io/NMA-INTERACTIVE/)
+
+Your progress is saved separately at each address, so pick one and stay with it.
 
 The course is being built in stages. The site shows the full map, and marks each part "Not open yet" until it
 is finished. [docs/PROGRESS.md](docs/PROGRESS.md) says what is done.

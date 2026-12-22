@@ -17,8 +17,8 @@
 - **Case 8's first question** now reads "What did this cell see a moment ago?", because the writing rules ban
   "just". The build prompt still has the old wording.
 - **Source links go to NMA's notebooks on GitHub**, whose paths were checked against a clone.
-- **Netlify is the second host.** `netlify.toml` holds its settings. The owner connects the repository on Netlify's
-  website. GitHub Pages stays on until the owner retires it. Netlify's free plan has 300 credits a month, a live
+- **Netlify is the second host.** The course is live at https://nma-interactive.netlify.app since 22 December 2026, with
+  its settings in `netlify.toml`. GitHub Pages stays on until the owner retires it. Netlify's free plan has 300 credits a month, a live
   update uses 15, and the site pauses at zero. Progress is saved per address, so it does not follow a learner who
   switches.
 - **No "Continue" button yet.** Section 9 asks for one, but there is nothing to continue to until Phase 1.

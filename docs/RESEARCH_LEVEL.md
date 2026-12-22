@@ -23,10 +23,10 @@ The reasons are in the assessment: https://claude.ai/artifact/VAZB91xHsV8mHGLDgQ
 
 | Stage | Content | Status |
 |---|---|---|
-| 1 | Real data prepared, notebook builder | In progress. Sources found, nothing prepared yet |
-| 2 | Support units: S1 statistics for grouped data, S2 research programming, S3 papers | Not started |
+| 1 | Real data prepared, notebook builder | Done for the Steinmetz data: `research/data/`, `tools/data/steinmetz.py`, `tools/research/build.py`. Allen data (000021) for Cases 10 and 11 not prepared yet |
+| 2 | Support units: S1 statistics for grouped data, S2 research programming, S3 papers | S1 done (`research/src/s1_statistics.py`) |
 | 3 | Cases 1 to 5: describe real neurons; fit choices across mice; analysis plan and recovery; decision model against theory; Hodgkin-Huxley and a balanced network | Not started |
-| 4 | Cases 6 to 10: stability and bifurcation; real local field potentials; spikes and choices with GLMs; hidden dimensions; PyTorch networks | Not started |
+| 4 | Cases 6 to 10: stability and bifurcation; real local field potentials; spikes and choices with GLMs; hidden dimensions; PyTorch networks | Case 8 done (`research/src/c08_decoding.py`). Use it as the pattern for the others |
 | 5 | Cases 11 to 15: recurrent networks and comparison with brains; Bayesian observers; Kalman and hidden Markov models; learning models with recovery; causal design | Not started |
 | 6 | Finale: reproduce a published figure, then a new question | Not started |
 | 7 | Research page on the site, tests, one pull request | Not started |
@@ -41,3 +41,12 @@ The reasons are in the assessment: https://claude.ai/artifact/VAZB91xHsV8mHGLDgQ
 - Large files can be read in part with `remfile` and `h5py`, without downloading them whole.
 
 PyTorch comes from PyPI (`pip install torch`), because download.pytorch.org is blocked.
+
+## Working on notebooks
+
+- Set up: `pip install numpy scipy scikit-learn matplotlib h5py remfile statsmodels pandas nbformat nbclient ipykernel torch`.
+- `python tools/research/build.py c08 --run` builds a notebook in both versions and runs the solution. Read the printed results, and make the
+  text agree with them. Keep each run under a minute or so.
+- Each notebook starts with the same `fetch` function, which uses `research/data/` when it is there and downloads otherwise.
+- Case 8's finding: early activity (0.05 to 0.25 s) predicts the choice at about 70%, but no better than same-picture shuffles.
+  Later activity (0.3 to 0.5 s) does beat them. The finale can build on it across all mice.

@@ -30,6 +30,8 @@ import { labsE } from "./e/labs";
 import { labsF } from "./f/labs";
 import { labsG } from "./g/labs";
 import { labsC01 } from "./cases/c01";
+import { labsC03 } from "./cases/c03";
+import { labsC02 } from "./cases/c02";
 import { tracerFor } from "./tracer/Lab";
 
 /** A lab calls `report` with its numbers whenever the learner changes something. */
@@ -70,4 +72,6 @@ export const labs: Record<string, { Lab: ComponentType<LabProps>; best: Record<s
   ...labsF,
   ...labsG,
   ...labsC01,
+  ...labsC02,
+  ...labsC03,
 };

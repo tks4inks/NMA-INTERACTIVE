@@ -474,6 +474,7 @@ export const cases: CaseInput[] = [
     investigations: [
       "Is this a question or a topic?",
       "What must the model include?",
+      "When is the model good enough?",
     ],
   },
   {

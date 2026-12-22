@@ -308,12 +308,13 @@ NMA: W1D2_T1, W1D2_T2, W1D2_T3, W1D2_T4, W1D2_T5, W1D2_T6. This is the foundatio
 
 #### Case 3. What exactly are we asking? (W2D1 Modeling Practice)
 
-NMA: W2D1_T1. This case has two investigations and no code. NMA's example is the train illusion, when the train beside you moves and you feel that you are moving.
+NMA: W2D1_T1. This case has three investigations and no code. (The third was added while building: the notebook's last steps ask how a model will be judged, and a clue board needs three clues.) NMA's example is the train illusion, when the train beside you moves and you feel that you are moving.
 
 | Investigation | Lab | Clue |
 |---|---|---|
 | Is this a question or a topic? | Sort vague and testable questions, then repair the vague ones | A good question says what would prove it wrong |
 | What must the model include? | Build a model of the train illusion from ingredient cards | A model leaves things out on purpose |
+| When is the model good enough? | Compare one score with a coin, a lazy rival and a noise ceiling | Set the bar before you see the score |
 
 - **Mix-ups:** a bigger question is a better one; a more realistic model is always more useful; a hypothesis is a guess about the topic, not a testable prediction.
 - **Report page:** the learner's own question about the mouse, their hypothesis, and what would change their mind. The finale returns to it.

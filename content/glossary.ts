@@ -1,3 +1,5 @@
+import { caseContents } from "./cases";
+
 /** Every technical word in the open lessons, in plain English. Keys are lower case unless the word never is. Symbols come last. */
 export const glossary: Record<string, string> = {
   behaviour: "What an animal or person does, such as turning a wheel or pressing a button.",
@@ -220,6 +222,7 @@ export const glossary: Record<string, string> = {
   "dE/dw": "The slope of the error when a weight changes.",
   "−(w × x + b)": "Minus the total: weight times input, plus bias.",
   "λ": "The small Greek letter lambda. It often stands for an eigenvalue.",
+  ...Object.assign({}, ...caseContents.map((c) => c.words)),
 };
 
 /** Finds an entry however the word is written: "Spikes", "spike" or "Tuning curve". */

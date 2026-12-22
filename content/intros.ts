@@ -4,6 +4,7 @@ import { introsD } from "./intros/d.ts";
 import { introsE } from "./intros/e.ts";
 import { introsF } from "./intros/f.ts";
 import { introsG } from "./intros/g.ts";
+import { introsCases } from "./intros/cases.ts";
 
 /**
  * The cartoon shown before each lesson: under a minute, always four scenes in this order.
@@ -517,5 +518,5 @@ export const intros: IntroInput[] = [
       },
     ],
   },
-  ...introsC, ...introsD, ...introsE, ...introsF, ...introsG,
+  ...introsC, ...introsD, ...introsE, ...introsF, ...introsG, ...introsCases,
 ];

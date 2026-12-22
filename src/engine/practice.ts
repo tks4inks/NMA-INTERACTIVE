@@ -50,6 +50,9 @@ export function identity({ prompt, code, figure, answer }: Exercise) {
   return [prompt, code, figure?.summary, right].join("|");
 }
 
+/** One new task from each generator. */
+export const fresh = (generators: Generator[], rng: Rng) => build(generators, rng);
+
 /** Makes one task per generator, in order, trying again when a task has already been used. */
 function build(generators: Generator[], rng: Rng): Task[] {
   const used = new Set<string>();
@@ -73,15 +76,19 @@ export function practiceSet(all: Generator[], skill: string, seed: number): Task
 }
 
 const WRITTEN = 7; // at most this many tasks in one Checkpoint ask for code from an empty box
+const SHORTEST = 12; // a track with fewer lessons than this gets a second task for some of them
 
 /** Two tasks of different kinds for every skill, or one each in a long track. Some ask for written code. */
 export function checkpointSet(all: Generator[], seed: number): Task[] {
   const rng = seeded(seed);
   const skills = [...new Set(all.map((g) => g.skill))];
-  if (skills.length <= 7) return build(skills.flatMap((s) => shuffle(rng, all.filter((g) => g.skill === s)).slice(0, 2)), rng);
+  const each = Math.ceil(10 / skills.length);
+  if (skills.length <= 7) return build(skills.flatMap((s) => shuffle(rng, all.filter((g) => g.skill === s)).slice(0, each)), rng);
   const canWrite = skills.filter((s) => all.some((g) => g.skill === s && g.write));
   const writing = new Set(shuffle(rng, canWrite).slice(0, WRITTEN));
-  return build(skills.map((s) => pick(rng, all.filter((g) => g.skill === s && Boolean(g.write) === writing.has(s)))), rng);
+  const main = skills.map((s) => pick(rng, all.filter((g) => g.skill === s && Boolean(g.write) === writing.has(s))));
+  const spare = shuffle(rng, all.filter((g) => !g.write && !main.includes(g)));
+  return build([...main, ...spare.slice(0, Math.max(0, SHORTEST - main.length))], rng);
 }
 
 /** One fresh task for each skill the learner has not yet shown. */

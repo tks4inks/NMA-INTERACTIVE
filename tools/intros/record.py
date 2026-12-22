@@ -133,7 +133,7 @@ def main():
     for intro in intros:
         if not wanted or intro["lesson"] in wanted:
             timings[intro["lesson"]] = record(tts, listener, intro)
-    TIMINGS.write_text(json.dumps(timings, indent=2, ensure_ascii=False) + "\n")
+            TIMINGS.write_text(json.dumps(timings, indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

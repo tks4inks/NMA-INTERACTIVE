@@ -4,8 +4,9 @@ import { expect, type Page } from "@playwright/test";
 import { lessons as trackA } from "../../content/prep/a/lessons";
 import { lessons as trackB } from "../../content/prep/b/lessons";
 import { lessons as trackC } from "../../content/prep/c/lessons";
+import { lessons as trackD } from "../../content/prep/d/lessons";
 
-export const lessons = [...trackA, ...trackB, ...trackC];
+export const lessons = [...trackA, ...trackB, ...trackC, ...trackD];
 export const code = (id: string) => id.replace("prep-", "");
 export const main = (page: Page) => page.locator("main");
 export const goOn = (page: Page) => page.getByRole("button", { name: /^(Continue|Pin it to your board)$/ }).click();

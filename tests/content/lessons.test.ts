@@ -48,7 +48,8 @@ const sentences = (s: string) => plainWords(s).split(/(?<=[.?!]["â€]?)\s+(?=["â
 
 const samples = generators.flatMap((g) => Array.from({ length: 40 }, (_, i) => g.make(seeded(i))));
 const newLabs = [errorClinic.faults, bugHunt.hunts, programs, ...[pickFromList, whichBranch, barCount, stepTheVoltage, cutASlice, rowsAndColumns, noisyRaster, restPeriod, blueprint].map((l) => l.requests)];
-const taught = [newLabs, lessons, introContent, open.map((t) => t.board), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
+const madeLabs = Object.values(labs).flatMap((l) => (l.spec ? [l.spec.missions, l.spec.after, Object.values(l.spec.controls).map((c) => [c.label, ...(c.kind === "pick" ? c.options : [])])] : []));
+const taught = [newLabs, madeLabs, lessons, introContent, open.map((t) => t.board), glossary, misconceptions, missions, plan, questions, moves, events, requests, askAbout, orders, samples];
 const allText = [...new Set(taught.flatMap(strings))];
 
 describe("lessons", () => {
@@ -74,6 +75,11 @@ describe("lessons", () => {
         if (b.kind === "name") for (const word of b.term.split(" and ")) expect(define(word), word).toBeDefined();
         if (b.kind === "name")
           for (const s of b.equation?.parts ?? []) if (typeof s !== "string") expect(define(s.show), s.show).toBeDefined();
+        if (b.kind === "name") {
+          const lab = lesson.beats.find((x) => x.kind === "lab");
+          const controls = lab && labs[lab.lab]?.spec?.controls;
+          for (const s of b.equation?.parts ?? []) if (controls && typeof s !== "string" && s.lab) expect(Object.values(controls).map((c) => c.label), lesson.code).toContain(s.lab);
+        }
         if (b.kind === "predict" || b.kind === "transfer")
           for (const o of b.options) if (o.misconception) expect(misconceptions, o.misconception).toHaveProperty(o.misconception);
       }
@@ -165,7 +171,7 @@ describe("practice", () => {
         const set = checkpointSet(t.practice, seed);
         expect(set.length).toBeGreaterThanOrEqual(10);
         expect(set.length).toBeLessThanOrEqual(15);
-        for (const l of t.lessons) expect(set.filter((e) => e.skill === l.id)).toHaveLength(t.lessons.length > 7 ? 1 : 2);
+        for (const l of t.lessons) expect(set.filter((e) => e.skill === l.id).length).toBeGreaterThanOrEqual(t.lessons.length > 7 ? 1 : 2);
         expect(set.filter((e) => e.answer.kind === "code").length).toBeLessThanOrEqual(8);
       }
   });
@@ -201,11 +207,14 @@ describe("language", () => {
   });
 
   test("shows at most 120 words before the learner does something", () => {
+    const long: string[] = [];
     for (const lesson of lessons)
       for (const b of lesson.beats) {
         const shown = b.kind === "explain" ? [b.ask] : b.kind === "predict" || b.kind === "transfer" ? [b.prompt, ...b.options.map((o) => o.text)] : b.kind === "code" ? [b.task] : strings({ ...b, hints: undefined }); // notes on code show one at a time, when a line is tapped
-        expect(wordCount(shown.join(" ")), `${lesson.code}/${b.id}`).toBeLessThanOrEqual(120);
+        const words = wordCount(shown.join(" "));
+        if (words > 120) long.push(`${lesson.code}/${b.id}: ${words}`);
       }
+    expect(long).toEqual([]);
   });
 
   test("every technical word in the lessons is in the glossary", () => {

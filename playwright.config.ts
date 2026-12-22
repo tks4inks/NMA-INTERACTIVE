@@ -5,6 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  timeout: 60_000, // some tests walk through a whole lesson
   use: { baseURL: "http://localhost:4173" },
   // Tests the built site, which is what learners receive.
   webServer: {

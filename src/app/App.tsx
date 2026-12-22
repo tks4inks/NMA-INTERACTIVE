@@ -2,6 +2,7 @@ import { useEffect, useRef, type MouseEvent } from "react";
 import { BoardPage } from "../lesson/BoardPage";
 import { CheckpointPage } from "../lesson/CheckpointPage";
 import { LessonPage } from "../lesson/LessonPage";
+import { SecondLookPage } from "../lesson/SecondLookPage";
 import { useProgress } from "../progress/store";
 import { About } from "./About";
 import { CourseMap } from "./CourseMap";
@@ -23,6 +24,8 @@ function show(route: Route): { title: string; page: React.JSX.Element } {
       return { title: `Glossary | ${site}`, page: <Glossary /> };
     case "notebook":
       return { title: `Your notebook | ${site}`, page: <Notebook /> };
+    case "second-look":
+      return { title: `Second look | ${site}`, page: <SecondLookPage /> };
     case "lesson":
       return {
         title: `Lesson ${route.lesson} | ${site}`,

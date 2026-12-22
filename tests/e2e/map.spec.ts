@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { tracks } from "../../src/engine/course";
+import { finishedTrack, noFaults, startWith } from "./helpers";
 
 const openTracks = tracks.filter((t) => t.status === "open").length;
 
@@ -57,4 +58,15 @@ test("remembers the chosen theme", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("button", { name: "Light theme" })).toBeVisible();
+});
+
+test("the map offers a second look on a later day, and it can be skipped", async ({ page }) => {
+  await startWith(page, { ...finishedTrack(), looked: "2026-01-01" });
+  await page.goto("./");
+  await page.getByRole("link", { name: "Take a second look" }).click();
+  await expect(page.getByText(/^Question 1 of 3/)).toBeVisible();
+  await noFaults(page, "second look");
+  await page.getByRole("link", { name: /^Skip:/ }).click();
+  await page.goto("./");
+  await expect(page.getByRole("link", { name: "Take a second look" })).toHaveCount(0);
 });

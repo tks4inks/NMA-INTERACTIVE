@@ -24,13 +24,16 @@ import { NoisyRaster } from "./noisy-raster/Lab";
 import { RestPeriod } from "./rest-period/Lab";
 import { BugHunt } from "./bug-hunt/Lab";
 import { Blueprint } from "./blueprint/Lab";
+import type { LabSpec } from "./make";
+import { labsD } from "./d/labs";
+import { labsE } from "./e/labs";
 import { tracerFor } from "./tracer/Lab";
 
 /** A lab calls `report` with its numbers whenever the learner changes something. */
 export type LabProps = { report: (metrics: Record<string, number>) => void };
 
 /** `best` is the furthest each number can go, so a test can prove that every goal is reachable. */
-export const labs: Record<string, { Lab: ComponentType<LabProps>; best: Record<string, number> }> = {
+export const labs: Record<string, { Lab: ComponentType<LabProps>; best: Record<string, number>; spec?: LabSpec }> = {
   "zoom-levels": { Lab: ZoomLevels, best: { placed: 5 } },
   "spike-threshold": { Lab: SpikeThreshold, best: { spikes: 9 } },
   "go-and-stop": { Lab: GoAndStop, best: { blocked: 9 } },
@@ -59,4 +62,6 @@ export const labs: Record<string, { Lab: ComponentType<LabProps>; best: Record<s
   "trace-names": { Lab: tracerFor("names"), best: { answered: 4 } },
   "trace-loop": { Lab: tracerFor("loop"), best: { answered: 5 } },
   "trace-tool": { Lab: tracerFor("tool"), best: { answered: 4 } },
+  ...labsD,
+  ...labsE,
 };

@@ -1133,5 +1133,365 @@
         "end": 43.48
       }
     ]
+  },
+  "D1": {
+    "seconds": 40.78,
+    "lines": [
+      {
+        "text": "Four waits are short, and one is very long. The average comes out at sixteen. No wait was near sixteen.",
+        "start": 0.0,
+        "end": 7.76
+      },
+      {
+        "text": "The average is always typical!",
+        "start": 8.11,
+        "end": 10.63
+      },
+      {
+        "text": "The mean shares everything out equally, so every value pulls on it.",
+        "start": 11.43,
+        "end": 16.18
+      },
+      {
+        "text": "The median is the value in the middle. It only cares about order.",
+        "start": 16.53,
+        "end": 21.39
+      },
+      {
+        "text": "The standard deviation says how far values usually sit from the mean.",
+        "start": 21.74,
+        "end": 26.76
+      },
+      {
+        "text": "In this lesson, you will drag one wait far away, and watch which numbers follow it.",
+        "start": 27.56,
+        "end": 33.07
+      },
+      {
+        "text": "By the end, you can find the middle and the spread, and choose between mean and median.",
+        "start": 33.87,
+        "end": 39.98
+      }
+    ]
+  },
+  "D2": {
+    "seconds": 36.28,
+    "lines": [
+      {
+        "text": "Ten boxes, all with the same chance. After twenty draws, some boxes are still empty.",
+        "start": 0.0,
+        "end": 6.78
+      },
+      {
+        "text": "Fair means two in every box!",
+        "start": 7.13,
+        "end": 9.53
+      },
+      {
+        "text": "One draw can't be predicted. That is what random means.",
+        "start": 10.33,
+        "end": 14.41
+      },
+      {
+        "text": "But many draws together have a shape. It is called a distribution.",
+        "start": 14.76,
+        "end": 19.85
+      },
+      {
+        "text": "So what do you see when you only have a few?",
+        "start": 20.2,
+        "end": 23.3
+      },
+      {
+        "text": "In this lesson, you will make up to five thousand draws, and look for the hidden shape.",
+        "start": 24.1,
+        "end": 29.87
+      },
+      {
+        "text": "By the end, you can make chance on a computer, and read its picture.",
+        "start": 30.67,
+        "end": 35.48
+      }
+    ]
+  },
+  "D3": {
+    "seconds": 36.47,
+    "lines": [
+      {
+        "text": "At every step, a mouse goes left or right, as if it tossed a coin.",
+        "start": 0.0,
+        "end": 4.83
+      },
+      {
+        "text": "They cancel out. So nobody gets anywhere!",
+        "start": 5.18,
+        "end": 8.48
+      },
+      {
+        "text": "Each step is a small piece of chance, added to all the ones before.",
+        "start": 9.28,
+        "end": 14.28
+      },
+      {
+        "text": "Over a whole crowd, left and right balance.",
+        "start": 14.63,
+        "end": 18.09
+      },
+      {
+        "text": "But look at one walker. Does its luck have to balance too?",
+        "start": 18.44,
+        "end": 22.64
+      },
+      {
+        "text": "In this lesson, you will set the number of steps, and measure how far the crowd spreads.",
+        "start": 23.44,
+        "end": 29.63
+      },
+      {
+        "text": "By the end, you can build random walks, and say how far they usually drift.",
+        "start": 30.43,
+        "end": 35.67
+      }
+    ]
+  },
+  "D4": {
+    "seconds": 40.06,
+    "lines": [
+      {
+        "text": "A mouse turned left seven times out of ten. A neuron fired seven spikes in a second.",
+        "start": 0.0,
+        "end": 6.25
+      },
+      {
+        "text": "Seven is seven. Same sum!",
+        "start": 6.6,
+        "end": 9.18
+      },
+      {
+        "text": "Some counts come from a fixed number of tries. Ten turns can't give eleven lefts.",
+        "start": 9.98,
+        "end": 15.97
+      },
+      {
+        "text": "Other counts have no fixed limit. Things happen whenever they happen.",
+        "start": 16.32,
+        "end": 21.18
+      },
+      {
+        "text": "Each kind has its own shape, and its own numbers to set it.",
+        "start": 21.53,
+        "end": 25.9
+      },
+      {
+        "text": "In this lesson, you will pick a kind of count, and slide its number until it fits the data.",
+        "start": 26.7,
+        "end": 32.86
+      },
+      {
+        "text": "By the end, you can tell the two kinds of count apart, and make both on a computer.",
+        "start": 33.66,
+        "end": 39.26
+      }
+    ]
+  },
+  "D5": {
+    "seconds": 38.16,
+    "lines": [
+      {
+        "text": "Many small effects add up, and a bell shape appears. Its middle is nought point four high.",
+        "start": 0.0,
+        "end": 6.54
+      },
+      {
+        "text": "So the chance is forty percent!",
+        "start": 6.89,
+        "end": 9.5
+      },
+      {
+        "text": "The height says how crowded the values are at that place.",
+        "start": 10.3,
+        "end": 14.35
+      },
+      {
+        "text": "To get a chance, you need a stretch with some width, and the area above it.",
+        "start": 14.7,
+        "end": 19.74
+      },
+      {
+        "text": "What happens when the stretch gets narrower and narrower?",
+        "start": 20.09,
+        "end": 24.11
+      },
+      {
+        "text": "In this lesson, you will move the bell, change its width, and measure the area in a window.",
+        "start": 24.91,
+        "end": 31.15
+      },
+      {
+        "text": "By the end, you can work with a bell curve, and tell its height from a chance.",
+        "start": 31.95,
+        "end": 37.36
+      }
+    ]
+  },
+  "D6": {
+    "seconds": 35.08,
+    "lines": [
+      {
+        "text": "One in ten of the vertical fans also likes horizontal. Is it one in ten the other way round?",
+        "start": 0.0,
+        "end": 6.41
+      },
+      {
+        "text": "Same thing, backwards!",
+        "start": 6.76,
+        "end": 8.81
+      },
+      {
+        "text": "The word if picks a crowd. You only look at the cases where it is true.",
+        "start": 9.61,
+        "end": 14.79
+      },
+      {
+        "text": "Then you count inside that crowd.",
+        "start": 15.14,
+        "end": 17.63
+      },
+      {
+        "text": "Turn the question round, and you stand in a different crowd.",
+        "start": 17.98,
+        "end": 22.07
+      },
+      {
+        "text": "In this lesson, you will choose a crowd of neurons, and count inside it.",
+        "start": 22.87,
+        "end": 27.69
+      },
+      {
+        "text": "By the end, you can work out chances from a table, whichever way the question runs.",
+        "start": 28.49,
+        "end": 34.28
+      }
+    ]
+  },
+  "D7": {
+    "seconds": 33.9,
+    "lines": [
+      {
+        "text": "One mouse starts asleep. The other starts at full speed. Both follow the same rules.",
+        "start": 0.0,
+        "end": 6.54
+      },
+      {
+        "text": "The sleepy one stays sleepy!",
+        "start": 6.89,
+        "end": 9.4
+      },
+      {
+        "text": "At each step, the next move depends only on what the mouse is doing now.",
+        "start": 10.2,
+        "end": 15.4
+      },
+      {
+        "text": "It has no memory of earlier steps.",
+        "start": 15.75,
+        "end": 18.55
+      },
+      {
+        "text": "So how long can the start still matter?",
+        "start": 18.9,
+        "end": 21.97
+      },
+      {
+        "text": "In this lesson, you will set the rules, and step both mice through time.",
+        "start": 22.77,
+        "end": 27.61
+      },
+      {
+        "text": "By the end, you can step a chain of states, and see where it settles.",
+        "start": 28.41,
+        "end": 33.1
+      }
+    ]
+  },
+  "D8": {
+    "seconds": 35.16,
+    "lines": [
+      {
+        "text": "Eight people pointed at a hidden sound. Nobody wrote down where it was.",
+        "start": 0.0,
+        "end": 5.15
+      },
+      {
+        "text": "Then the answer is lost!",
+        "start": 5.5,
+        "end": 7.65
+      },
+      {
+        "text": "Start with a story. Suppose the sound was here.",
+        "start": 8.45,
+        "end": 12.36
+      },
+      {
+        "text": "Then ask, how surprising would these guesses be?",
+        "start": 12.71,
+        "end": 16.34
+      },
+      {
+        "text": "Give every story a score. The least surprising one wins.",
+        "start": 16.69,
+        "end": 21.28
+      },
+      {
+        "text": "In this lesson, you will slide a bell curve over the data, and hunt for the highest score.",
+        "start": 22.08,
+        "end": 28.11
+      },
+      {
+        "text": "By the end, you can score a story, and make the computer search for the best.",
+        "start": 28.91,
+        "end": 34.36
+      }
+    ]
+  },
+  "D9": {
+    "seconds": 37.99,
+    "lines": [
+      {
+        "text": "Your alarm catches nine spikes out of ten. Now it rings.",
+        "start": 0.0,
+        "end": 4.34
+      },
+      {
+        "text": "So we are ninety percent sure!",
+        "start": 4.69,
+        "end": 7.33
+      },
+      {
+        "text": "Some rings come from real spikes. Others are false alarms.",
+        "start": 8.13,
+        "end": 12.89
+      },
+      {
+        "text": "How many of each depends on how common spikes are in the first place.",
+        "start": 13.24,
+        "end": 18.29
+      },
+      {
+        "text": "So a belief needs two things. What you knew before, and what you see now.",
+        "start": 18.64,
+        "end": 23.78
+      },
+      {
+        "text": "In this lesson, you will count both kinds of ring, and make the alarm worth believing.",
+        "start": 24.58,
+        "end": 30.39
+      },
+      {
+        "text": "By the end, you can change your mind by the right amount, by counting and by formula.",
+        "start": 31.19,
+        "end": 37.19
+      }
+    ]
   }
 }

@@ -200,6 +200,7 @@ export const tracks: TrackInput[] = [
   {
     id: "prep-d",
     letter: "D",
+    status: "open",
     title: "Chance and statistics",
     startsFrom: "Tracks B and C",
     lessons: [

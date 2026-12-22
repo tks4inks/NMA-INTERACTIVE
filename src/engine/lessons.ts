@@ -7,6 +7,9 @@ import { practice as practiceB } from "../../content/prep/b/practice";
 import { board as boardC } from "../../content/prep/c/board";
 import { lessons as lessonsC } from "../../content/prep/c/lessons";
 import { practice as practiceC } from "../../content/prep/c/practice";
+import { board as boardD } from "../../content/prep/d/board";
+import { lessons as lessonsD } from "../../content/prep/d/lessons";
+import { practice as practiceD } from "../../content/prep/d/practice";
 import { intros as introContent } from "../../content/intros";
 import timings from "../../content/intro-timings.json";
 import type { Progress } from "../progress/store";
@@ -17,7 +20,7 @@ import { Board, Intro, Investigation, type Beat } from "./schema";
 /** A lesson's id on the map, such as "A1", comes from its content id, such as "prep-a1". */
 const mapId = (id: string) => id.replace("prep-", "").toUpperCase();
 
-const lessonList = [...lessonsA, ...lessonsB, ...lessonsC].map((l) => {
+const lessonList = [...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD].map((l) => {
   const lesson = Investigation.parse(l);
   return { ...lesson, code: mapId(lesson.id), track: mapId(lesson.id).charAt(0) };
 });
@@ -38,6 +41,7 @@ const parts: Record<string, { board: Board; practice: Generator[] }> = {
   A: { board: Board.parse(boardA), practice: practiceA },
   B: { board: Board.parse(boardB), practice: practiceB },
   C: { board: Board.parse(boardC), practice: practiceC },
+  D: { board: Board.parse(boardD), practice: practiceD },
 };
 
 /** An open track with everything needed to teach it, or undefined. */

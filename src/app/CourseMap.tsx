@@ -2,8 +2,11 @@ import { useState, type ReactNode } from "react";
 import { acts, nmaOrder, tracks, tutorial } from "../engine/course";
 import { isDone, nextUp, openTrack, passed } from "../engine/lessons";
 import type { Case, Track } from "../engine/map-schema";
+import { isDue } from "../engine/second-look";
 import { useProgress } from "../progress/store";
 import { TwoPictures } from "./TwoPictures";
+
+const openLetters = tracks.filter((t) => t.status === "open").map((t) => t.letter);
 
 function Sources({ ids, label }: { ids: string[]; label: string }) {
   if (!ids.length) return null;
@@ -214,7 +217,12 @@ export function CourseMap() {
               </p>
             )}
           </div>
-          <p>Tracks A and B are open. The rest is still being built, and this map shows the whole route.</p>
+          {isDue(progress) && (
+            <p className="notice">
+              Welcome back. <a href="#/second-look">Take a second look</a>: three quick questions from earlier lessons. You can skip it.
+            </p>
+          )}
+          <p>{openLetters.length < tracks.length ? `Tracks ${openLetters.slice(0, -1).join(", ")} and ${openLetters.at(-1)} are open. The rest is still being built, and this map shows the whole route.` : "Everything on this map is open. Going in order is the easiest way."}</p>
         </div>
         <TwoPictures />
       </div>

@@ -6,6 +6,7 @@ import { shapes, machines } from "../../src/labs/mystery-machines/sim";
 import { events } from "../../src/labs/powers-of-ten/sim";
 import { orders } from "../../src/labs/sum-boxes/sim";
 import { questionsIn, type ProgramId } from "../../src/labs/tracer/programs";
+import { labs } from "../../src/labs/registry";
 import { moves } from "../../src/labs/voltage-meter/sim";
 import { questions } from "../../src/labs/zoom-levels/sim";
 import { code, finishedTrack, lessons, slide, startWith } from "./helpers";
@@ -172,6 +173,21 @@ const solve: Record<string, (page: Page) => Promise<void>> = {
   },
 };
 
+/** Works through a lab built with makeLab, using the way the lab itself says each request can be met. */
+const solveMade = (name: string) => async (page: Page) => {
+  const { controls, missions, button = "Check" } = labs[name]!.spec!;
+  for (const m of missions) {
+    await page.getByRole("button", { name: button, exact: true }).click();
+    await expect(page.getByText(m.ask)).toBeVisible();
+    for (const [key, value] of Object.entries(m.solve)) {
+      const c = controls[key]!;
+      if (c.kind === "slider") await slide(page, c.label, value!);
+      else await page.getByRole("group", { name: c.label, exact: true }).getByRole("button", { name: c.options[value!]!, exact: true }).click();
+    }
+    await page.getByRole("button", { name: button, exact: true }).click();
+  }
+};
+
 for (const lesson of lessons) {
   const lab = lesson.beats.find((b) => b.kind === "lab")!;
   const name = "lab" in lab ? lab.lab : "";
@@ -179,7 +195,7 @@ for (const lesson of lessons) {
     await startWith(page, finishedTrack());
     await page.goto(`./#/lesson/${code(lesson.id)}/${lab.id}`);
     await expect(page.getByText("You did it.")).toHaveCount(0);
-    await solve[name]!(page);
+    await (solve[name] ?? solveMade(name))(page);
     await expect(page.getByText("You did it.")).toBeVisible();
   });
 }

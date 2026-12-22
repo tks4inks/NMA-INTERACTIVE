@@ -30,7 +30,7 @@ for (const lesson of lessons)
           if (typeof part === "string") continue;
           await page.getByRole("button", { name: part.show + (part.low ?? "") + (part.high ?? ""), exact: true }).first().click();
           await expect(main(page)).toContainText(part.means);
-          await expect(page.locator(".slider.lit")).toHaveCount(part.lab ? 1 : 0);
+          await expect(page.locator(".slider.lit, .button-row.lit")).toHaveCount(part.lab ? 1 : 0);
         }
       await noFaults(page, `${lesson.id}/${beat.id}`);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${beat.id} fits a phone`).toBe(360);

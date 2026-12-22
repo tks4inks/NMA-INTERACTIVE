@@ -667,7 +667,7 @@ h2.kicker {
   grid-column: 1 / -1;
 }
 
-.slider.lit {
+.slider.lit, .button-row.lit {
   margin-inline: -0.5rem;
   padding-inline: 0.5rem;
   outline: 3px solid var(--accent);
@@ -805,7 +805,8 @@ h2.kicker {
 
 .readouts {
   display: flex;
-  gap: 2.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
 }
 
 .readouts dd {
@@ -884,6 +885,49 @@ h2.kicker {
   fill: var(--sheet);
   stroke: var(--teal);
   stroke-width: 3;
+}
+
+.plot .line {
+  stroke: var(--teal);
+  stroke-width: 2.5;
+}
+
+.plot .line.other {
+  stroke: var(--plum);
+}
+
+.plot .line.faint {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.plot .line.dashed {
+  stroke-dasharray: 6 5;
+}
+
+.plot .fill,
+.plot .area {
+  fill: var(--teal);
+}
+
+.plot .fill.other,
+.plot .area.other,
+.plot .dot.other {
+  fill: var(--plum);
+}
+
+.plot .fill.faint,
+.plot .dot.faint {
+  fill: var(--ink-soft);
+}
+
+.plot .fill.faint {
+  opacity: 0.45;
+}
+
+.plot .area {
+  opacity: 0.3;
 }
 
 .plot figcaption:not(.sr-only),

@@ -27,6 +27,7 @@ const Progress = z.object({
   practised: z.array(z.string()),
   boards: z.array(z.string()),
   attempts: z.array(Attempt),
+  looked: z.string().default(""), // the day of the last second look, or of the first finished step
 });
 
 export type Progress = z.infer<typeof Progress>;
@@ -45,6 +46,7 @@ export const empty: Progress = {
   practised: [],
   boards: [],
   attempts: [],
+  looked: "",
 };
 
 /** Reads a saved copy. When the shape changes, raise VERSION and convert older copies here. */
@@ -110,10 +112,12 @@ function subscribe(listener: () => void) {
 
 export const useProgress = () => useSyncExternalStore(subscribe, current);
 
+export const day = () => new Date().toLocaleDateString("en-CA"); // such as 2027-01-31
 const once = (list: string[], item: string) => (list.includes(item) ? list : [...list, item]);
 
 export const save = {
-  finish: (key: string) => update((p) => ({ ...p, finished: { ...p.finished, [key]: true } })),
+  finish: (key: string) => update((p) => ({ ...p, looked: p.looked || day(), finished: { ...p.finished, [key]: true } })),
+  looked: () => update((p) => ({ ...p, looked: day() })),
   pick: (key: string, option: string) =>
     update((p) => ({ ...p, picks: { ...p.picks, [key]: [...(p.picks[key] ?? []), option] } })),
   answer: (key: string, answer: Progress["answers"][string]) =>

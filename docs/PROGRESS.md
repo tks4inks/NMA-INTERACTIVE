@@ -3,7 +3,7 @@
 | Phase | Status |
 |---|---|
 | 0. Foundations | Done. Live at https://tks4inks.github.io/NMA-INTERACTIVE/ since 22 December 2026 |
-| 1. Engine and first tracks | Track A and the engine are built. **Next: Track B, Numbers and pictures** |
+| 1. Engine and first tracks | Track A and the engine are live, with redrawn cartoons and new voices. **Next: Track B, Numbers and pictures** |
 | 2 to 11 | Not started |
 
 ## Decisions
@@ -22,8 +22,11 @@
 - **Phase 1 is split.** The first pull request has every beat type except code, hints, practice, the clue board, the
   Checkpoint, progress, glossary, cartoons and Track A. Track B needs the `Equation` component (section 6.1) and the
   equation part of the "name" beat, which are not built yet.
-- **Cartoons are drawn live, not filmed.** The drawings follow the sound file's clock, so they stay sharp, match the
-  theme and add about 220 kB per lesson. The voices are Kokoro's `af_heart` and `am_puck`.
+- **Cartoons are drawn live, not filmed.** The drawings follow the sound file's clock, so they stay sharp and add
+  at most 400 kB per lesson. They keep one set of picture-book colours in both themes.
+- **The voices changed from Kokoro to Supertonic**, after the owner found the first ones metallic. It records at
+  44 kHz rather than 24. Each line is read up to six times, and a speech recogniser picks the clearest reading. Claude
+  cannot hear the result, so the owner judges how human it sounds.
 - **A Checkpoint counts first answers.** Hints one to three are free, and opening the walkthrough first counts as a miss.
 - **The second-look questions** stay in Phase 3, as planned.
 

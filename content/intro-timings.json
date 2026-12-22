@@ -1,296 +1,348 @@
 {
   "A1": {
-    "seconds": 38.42,
+    "seconds": 48.86,
     "lines": [
       {
         "text": "A mouse sees two pictures and turns a wheel. Why did it turn left?",
         "start": 0.0,
-        "end": 3.82
+        "end": 5.0,
+        "mouth": "059999999923232766432032694035600243454331111000588133789833642775422200000000000000000000000024889627356102157777655420001100"
       },
       {
         "text": "Easy! Let's study every molecule in its brain!",
-        "start": 4.1,
-        "end": 6.27
+        "start": 5.35,
+        "end": 9.52,
+        "mouth": "037779644764310000000000000000395012210699476412796179856898940004443100000000000035451010038954321100000"
       },
       {
-        "text": "Here is the first idea to hold on to. A brain is built in levels.",
-        "start": 6.87,
-        "end": 11.03
+        "text": "Here is the first big idea. A brain is built in levels.",
+        "start": 10.32,
+        "end": 14.9,
+        "mouth": "0079999721663205300004998741300120006851765660476653220000000000000000017201699898987420057510257666773032211121100"
       },
       {
         "text": "Molecules build cells. Cells join into circuits. Circuits make up a brain, and a brain produces behaviour.",
-        "start": 11.31,
-        "end": 18.33
+        "start": 15.25,
+        "end": 23.53,
+        "mouth": "069986720026554421105876412427654321111000000000000000000126777410379977666216222222288610131000122100000000000000000124597101610416775036204520599998778500000017884027998999701622986234520163158996056543310"
       },
       {
         "text": "Each level answers its own kind of question. So zooming in is not always the answer.",
-        "start": 18.61,
-        "end": 23.71
+        "start": 23.88,
+        "end": 30.21,
+        "mouth": "069502215671455246772113554411002601200388899620455430011541210322320000000000000000000000000022897620122799999997267797301642397750046664554210444555212232100"
       },
       {
         "text": "In this lesson, you will zoom from a molecule to a moving mouse, and put five questions where they belong.",
-        "start": 24.31,
-        "end": 30.31
+        "start": 31.01,
+        "end": 38.17,
+        "mouth": "079996893421665323155542000000000000009977987423999886015766777656300044332002456689989416656666543321222210000000000069216910000686675001077424013555554200056640562254567665332100"
       },
       {
         "text": "By the end, you can hear a question about the brain, and say which level to look at.",
-        "start": 30.91,
-        "end": 35.32
+        "start": 38.97,
+        "end": 44.47,
+        "mouth": "069983673589988997100000000395189835766501057431138985166520341036665555556400000000000000019932325555337301311478612331011434520022210000"
       },
       {
         "text": "Every investigation here starts that way.",
-        "start": 35.6,
-        "end": 37.82
+        "start": 44.82,
+        "end": 48.06,
+        "mouth": "0995289952999568446055176634368510665542000000000000000023167650230463003433222100"
       }
     ]
   },
   "A2": {
-    "seconds": 38.71,
+    "seconds": 49.21,
     "lines": [
       {
         "text": "Your brain holds about eighty-six billion nerve cells, called neurons. How does one of them send a message?",
         "start": 0.0,
-        "end": 6.24
+        "end": 7.91,
+        "mouth": "049994206998888983256652363366640000478727732333830222002229888788899777652123315443222211110000000000000000001166610698765443322211110000000000000000000016993982399983167775222888468887432232002210"
       },
       {
         "text": "Does it shout louder when the news is bigger?",
-        "start": 6.52,
-        "end": 8.24
+        "start": 8.26,
+        "end": 10.99,
+        "mouth": "069826402334997126887624320000000000028854464456776225210059619985100"
       },
       {
         "text": "A neuron holds a small voltage, like a tiny battery.",
-        "start": 8.84,
-        "end": 12.2
+        "start": 11.79,
+        "end": 15.83,
+        "mouth": "04799989999878991155554112422231755555304431001111100110000000000000002442032011055676522444211222100"
       },
       {
         "text": "Inputs push that voltage up, and it keeps leaking back down.",
-        "start": 12.48,
-        "end": 15.78
+        "start": 16.18,
+        "end": 20.41,
+        "mouth": "0999921676202400000197352046402157662026303654200000000000000699500105740230569930477835653000677755444310"
       },
       {
         "text": "If it reaches a line, called the threshold, the neuron fires one quick pulse. That pulse is a spike.",
-        "start": 16.06,
-        "end": 21.97
+        "start": 20.76,
+        "end": 28.02,
+        "mouth": "08904941499325943866778766557520000001258774256001398544125444410000000007999999988910266555532037888511540001343211210000000000000000000000000000079400012643233143252320476653000100"
       },
       {
         "text": "In this lesson, you will push on a model neuron, and find out when it fires and when it stays silent.",
-        "start": 22.57,
-        "end": 28.13
+        "start": 28.82,
+        "end": 35.62,
+        "mouth": "059999943147753433565520000000000000038868600149734225766777654456678887765444540000000000000399100999999884126884100036665332211000000004887873012304655422235655454220100"
       },
       {
         "text": "By the end, you can describe a neuron, its resting voltage, its threshold, and a spike.",
-        "start": 28.73,
-        "end": 33.83
+        "start": 36.42,
+        "end": 42.56,
+        "mouth": "0799829778998776731000000000069716973333026667267999999865443200000000000005021177321057760665302144302100000037021003776321254443010027742231045432000100"
       },
       {
         "text": "Those are the parts of the neuron you will build yourself, later in this course.",
-        "start": 34.11,
-        "end": 38.11
+        "start": 42.91,
+        "end": 48.41,
+        "mouth": "069999964877270011577610344148899988777766874000000000000299467412888722453233665431000000000000000000036897325556876522201115542201232200"
       }
     ]
   },
   "A3": {
-    "seconds": 36.13,
+    "seconds": 45.96,
     "lines": [
       {
         "text": "One neuron fires. The next one is close, but there is a tiny gap between them. How does the message get across?",
         "start": 0.0,
-        "end": 6.53
+        "end": 8.38,
+        "mouth": "048999999998766667200655433332212100000000000000000000089988122068885200159987412221000000000000000048006667975740315889983179630105030488884454553000000000000000000000001789554206876523433405512100033211133100"
       },
       {
         "text": "Maybe the spike jumps!",
-        "start": 6.81,
-        "end": 7.96
+        "start": 8.73,
+        "end": 10.71,
+        "mouth": "01233366541342231110099850000011000399883210111100"
       },
       {
         "text": "At most of these meeting points, the first neuron releases a chemical, called a neurotransmitter.",
-        "start": 8.56,
-        "end": 14.04
+        "start": 11.51,
+        "end": 18.74,
+        "mouth": "0482089999822326411065542077652555100443311012100000000000000000000000000000720019993530999999998665476331331401188871012221000000000000000011466515688888876655302145541148650322200"
       },
       {
         "text": "Some messages push the next neuron towards firing. That is excitation.",
-        "start": 14.32,
-        "end": 18.61
+        "start": 19.09,
+        "end": 24.56,
+        "mouth": "01322999999986334613675221000010772420699960122088876655556310366513105566544443431000000000000000000000288229821570122576022655243344300"
       },
       {
         "text": "Others hold it back. That is inhibition.",
-        "start": 18.89,
-        "end": 21.24
+        "start": 24.91,
+        "end": 28.15,
+        "mouth": "0599297665331104666344000543210000000000000000000012887300485359997405963424554200"
       },
       {
         "text": "In this lesson, you will send both kinds of message to one neuron. Your challenge is to quiet it while the go messages keep coming.",
-        "start": 21.84,
-        "end": 29.52
+        "start": 28.95,
+        "end": 37.82,
+        "mouth": "059998996523898523424555300000000037667623288882597200126778934621688973324412402563687898777665444410000000000000000000000000000039604579998887763214410320007999651115410000137666651724878988532423343231016400118887655410"
       },
       {
         "text": "By the end, you can explain how neurons talk, and why a brain needs brakes as well as a pedal.",
-        "start": 30.12,
-        "end": 35.53
+        "start": 38.62,
+        "end": 45.16,
+        "mouth": "09991787899997751000000000000000068129970330178789724789998876662202035431001000000000000389557766624302775445430000000467651120000664310132232045444313001341332200"
       }
     ]
   },
   "A4": {
-    "seconds": 36.81,
+    "seconds": 47.87,
     "lines": [
       {
         "text": "How faint can a picture be before you stop seeing it?",
         "start": 0.0,
-        "end": 2.55
+        "end": 3.76,
+        "mouth": "00599940007999730019983002470014436510455443000000000000000000000000266522126401332877656420000"
       },
       {
         "text": "There must be one exact line. Above it you see, and below it you don't!",
-        "start": 2.83,
-        "end": 6.44
+        "start": 4.11,
+        "end": 8.82,
+        "mouth": "0483357210004432465231013542002443211000000000000000000000000000004109982830132111344210002432076599999113415999720000"
       },
       {
         "text": "We can't step inside someone else's experience. But we can count what they do.",
-        "start": 7.04,
-        "end": 11.4
+        "start": 9.62,
+        "end": 15.14,
+        "mouth": "0592123999212330981099823676651234887787710056642314312201210576543221001111100000000000000000000691299901988511488850028700577720465332100"
       },
       {
         "text": "Show the same faint picture many times, and count how often they say yes.",
-        "start": 11.68,
-        "end": 15.82
+        "start": 15.49,
+        "end": 20.76,
+        "mouth": "023589995684539899601977401161014255679899860115545444221000000000594011477763000000000000256510774000466545412156663257532122112100"
       },
       {
         "text": "Repeat, count, compare. That is how behaviour becomes a number.",
-        "start": 16.1,
-        "end": 19.91
+        "start": 21.11,
+        "end": 26.15,
+        "mouth": "0596012996200200000189999622000001698113665432200000000000000000000000000599812642125662485138884155520530146651578888982432100"
       },
       {
         "text": "In this lesson, you will test a pretend viewer, with pictures from invisible to bold. Their answers will draw a curve.",
-        "start": 20.51,
-        "end": 27.48
+        "start": 26.95,
+        "end": 35.59,
+        "mouth": "0799993983323899734356676510000004897795002178533322033025022889842048998564332100000000000064000270102345422007883696098461365411202510876543321000000000000000000000000000079725999632664202672138887333021787654431000"
       },
       {
         "text": "By the end, you can read that curve, and say how often a faint picture is seen.",
-        "start": 28.08,
-        "end": 32.44
+        "start": 36.39,
+        "end": 42.36,
+        "mouth": "079954888899987765410000000000000159612997698712750001018765442000000000000000000000699236986326786206873004775300068763001240123444422332676554443100"
       },
       {
         "text": "Scientists use the same idea to ask what a mouse can see.",
-        "start": 32.72,
-        "end": 36.21
+        "start": 42.71,
+        "end": 47.07,
+        "mouth": "0233999999738621012798420543228899876631564423100000000000000000350366521100651567776665123101366412234543210"
       }
     ]
   },
   "A5": {
-    "seconds": 31.29,
+    "seconds": 42.29,
     "lines": [
       {
         "text": "I recorded a thousand neurons today! Now, what was my question?",
         "start": 0.0,
-        "end": 3.51
+        "end": 4.65,
+        "mouth": "028969601159926611015200079987244446677763210112244431100000000000000002455443100000000012991792257620069211013211000"
       },
       {
         "text": "Hmm. Let's help our assistant plan a better day.",
-        "start": 3.79,
-        "end": 6.23
+        "start": 5.0,
+        "end": 9.29,
+        "mouth": "029999998752000000000000000000000696013018764001000037765332355320167320021387545531530896257410498764433200"
       },
       {
         "text": "An experiment gives the world a fair chance to tell you that you are wrong.",
-        "start": 6.83,
-        "end": 10.47
+        "start": 10.09,
+        "end": 15.22,
+        "mouth": "079991142069999997653101100000000000059533017637988761620008876410644655410231123022555544544200000005023787766655532587654443200"
       },
       {
         "text": "So the question comes first. Next comes a prediction that could fail.",
-        "start": 10.75,
-        "end": 14.5
+        "start": 15.57,
+        "end": 20.62,
+        "mouth": "0143999577011995303599931278884210028743212100000000000000000000000000699800221023778734401560493025356764610146200067654322100"
       },
       {
         "text": "Only then do you design a task, record, and compare.",
-        "start": 14.78,
-        "end": 17.84
+        "start": 20.97,
+        "end": 25.02,
+        "mouth": "069999999639976777651366345662266346666667540215442112000000000146101331100000000003660257401455433200"
       },
       {
         "text": "In this lesson, you will take the jumbled steps of an experiment, and put them in an order that works.",
-        "start": 18.44,
-        "end": 23.88
+        "start": 25.82,
+        "end": 32.77,
+        "mouth": "079999843157963535566520000000000000000279759850123886010183169999476202404862012225514676300222037665656654210200000000079800390007887787777767677724423420035986321000123200"
       },
       {
         "text": "By the end, you can follow an experiment from its question to its recording, and notice when a step is missing.",
-        "start": 24.48,
-        "end": 30.69
+        "start": 33.57,
+        "end": 41.49,
+        "mouth": "0788861767898777774100000000000000497189900688799777774023008989999653311000467630211365220033555420206632020251012666414344410000000000000000037898998899524532210577632322076410000332377622223332100"
       }
     ]
   },
   "A6": {
-    "seconds": 34.47,
+    "seconds": 43.14,
     "lines": [
       {
         "text": "Imagine a stadium full of people talking. You could hang a microphone from the roof, or hand one to a single fan.",
         "start": 0.0,
-        "end": 6.92
+        "end": 7.57,
+        "mouth": "0999999956999833433089983666555100786620013510242012553002233322000000000000000000037931935158788887765103400365565002566443256553000000000000000465431377799125445421333326652430004543333200"
       },
       {
         "text": "Which microphone is the best one?",
-        "start": 7.2,
-        "end": 8.63
+        "start": 7.92,
+        "end": 10.29,
+        "mouth": "069512038993025101332222200000034210007100039922200112210000"
       },
       {
         "text": "Every tool for listening to the brain makes a trade.",
-        "start": 9.23,
-        "end": 11.78
+        "start": 11.09,
+        "end": 14.72,
+        "mouth": "0699307999004129764332000000037688332178767776000003372740069977777777761123512206654333210"
       },
       {
         "text": "Some are fast enough to catch one spike. Some cover the whole brain, but blur the details.",
-        "start": 12.06,
-        "end": 17.25
+        "start": 15.07,
+        "end": 21.6,
+        "mouth": "01235999999830007765231268976510013101363031047877723200343210000000000000000000023398892126336254216764106665554554100000000005503103999996361377602344322221121100"
       },
       {
         "text": "Some need surgery, and some do not. No tool gives you everything.",
-        "start": 17.53,
-        "end": 21.46
+        "start": 21.95,
+        "end": 26.82,
+        "mouth": "02479999999961233799823444332100000000007623357788246776643200100000000000000000000048877203276542273221555412432002433310"
       },
       {
         "text": "In this lesson, you will meet six tools, and choose the right one for each of five missions.",
-        "start": 22.06,
-        "end": 26.95
+        "start": 27.62,
+        "end": 33.89,
+        "mouth": "0899989833046751224556530000000487688999720122750122023654333111000000000000000048963639995129369863025655555300000000621671344300001665553058643345444312100"
       },
       {
         "text": "By the end, you can choose a tool by asking three things. How fast? How fine? And does it need surgery?",
-        "start": 27.55,
-        "end": 33.87
+        "start": 34.69,
+        "end": 42.34,
+        "mouth": "099956989999889888411364068713427776226302149861763256523006730046530003443332110000000000000000005998200488764212210100000000000000005771007765555620000000000059969737437888721335984233333100"
       }
     ]
   },
   "A7": {
-    "seconds": 33.29,
+    "seconds": 42.96,
     "lines": [
       {
         "text": "This neuron helps with sight. Show it these stripes, and it stays quiet. Tilt them, and it fires again and again. What is it telling us?",
         "start": 0.0,
-        "end": 7.9
+        "end": 9.78,
+        "mouth": "03799440999999998787775346600222610133475532001000000000000001389972006662332115665420013210000000588610122056652200056554210100000000000000000128950006767751000000297100068988883473178898888841777544430000000000000579907944930117767765431222200"
       },
       {
         "text": "It must love all stripes!",
-        "start": 8.18,
-        "end": 9.32
+        "start": 10.13,
+        "end": 12.41,
+        "mouth": "057201338841100223899875120027889973112201698521001111000"
       },
       {
         "text": "To find out, change one thing at a time, and count the spikes.",
-        "start": 9.92,
-        "end": 13.35
+        "start": 13.21,
+        "end": 17.46,
+        "mouth": "02600277779946665400000000000000328889921379996039898634202355544433310000003660115652002220054321002210000"
       },
       {
         "text": "Draw the count for every tilt, and you get a tuning curve. Its peak marks the tilt this neuron answers most.",
-        "start": 13.63,
-        "end": 19.89
+        "start": 17.81,
+        "end": 25.35,
+        "mouth": "019996260138984110043146305510205532000110000000000079997249712503199998871105654443100000000000000000000000067022002596000178866531003105203278400572309998887655641377312332058764322211110"
       },
       {
         "text": "In this lesson, you will turn the stripes yourself, and hunt for that peak.",
-        "start": 20.49,
-        "end": 24.2
+        "start": 26.15,
+        "end": 31.17,
+        "mouth": "079999943316762332445410000000000000379759700319888875223017776302323531234654300000000000000069811996110016155400012364100100"
       },
       {
         "text": "By the end, you can read a tuning curve, and say what a neuron responds to.",
-        "start": 24.8,
-        "end": 29.1
+        "start": 31.97,
+        "end": 37.37,
+        "mouth": "089936632999887641000000000275016774687616302249998741044332220000000000000000000488233465522751468999887655654331210166665131020533210"
       },
       {
         "text": "You will also see why one neuron, alone, can leave you guessing.",
-        "start": 29.38,
-        "end": 32.69
+        "start": 37.72,
+        "end": 42.16,
+        "mouth": "058667625864234532224644444100000000000049989999877666654100005789998666762000000000168887875036514874332443330"
       }
     ]
   }

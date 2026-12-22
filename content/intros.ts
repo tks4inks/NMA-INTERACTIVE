@@ -20,7 +20,7 @@ export const intros: IntroInput[] = [
         kind: "principle",
         title: "A brain is built in levels",
         lines: [
-          { who: "guide", text: "Here is the first idea to hold on to. A brain is built in levels." },
+          { who: "guide", text: "Here is the first big idea. A brain is built in levels." },
           { who: "guide", text: "Molecules build cells. Cells join into circuits. Circuits make up a brain, and a brain produces behaviour." },
           { who: "guide", text: "Each level answers its own kind of question. So zooming in is not always the answer." },
         ],

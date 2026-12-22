@@ -137,7 +137,7 @@ test("the cartoon plays with sound, can be moved, and ends", async ({ page }) =>
   await expect.poll(heard).toBeGreaterThan(0.5);
   await expect(page.getByText("The sound could not play")).toHaveCount(0);
   await noFaults(page, "intro");
-  await slide(page, "Place in the intro", 37);
+  await slide(page, "Place in the intro", 47.2);
   await expect(main(page)).toContainText("Every investigation here starts that way.");
   await expect(page.getByRole("button", { name: "Play again" })).toBeVisible({ timeout: 10_000 });
   expect(errors).toEqual([]);

@@ -19,7 +19,7 @@ export type Lesson = (typeof lessonList)[number];
 export const lessons: Lesson[] = lessonList;
 export const findLesson = (code: string) => lessons.find((l) => l.code === code.toUpperCase());
 
-export type Timing = { seconds: number; lines: { text: string; start: number; end: number }[] };
+export type Timing = { seconds: number; lines: { text: string; start: number; end: number; mouth: string }[] };
 export const intros = introContent.map((i) => {
   const timing = (timings as Record<string, Timing>)[i.lesson];
   if (!timing) throw new Error(`Record the voices for intro ${i.lesson}`);

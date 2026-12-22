@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { TimedIntro } from "../engine/lessons";
 import { drawings } from "./drawings";
+import { ease } from "./motion";
 
 const labels = { puzzle: "The puzzle", principle: "The first principle", do: "What you will do", achieve: "What you will achieve" };
 const names = { guide: "Guide", assistant: "Assistant" };
 const clockText = (s: number) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const MOUTH_RATE = 25; // mouth shapes per second, as recorded by tools/intros/record.py
+const CHANGE = 0.55; // seconds taken by the change from one scene to the next
 
 /** Everything on screen at one moment of the cartoon. */
 function momentAt(intro: TimedIntro, time: number) {
@@ -19,8 +23,12 @@ function momentAt(intro: TimedIntro, time: number) {
   const scene = scenes[index]!;
   const end = scenes[index + 1]?.start ?? intro.timing.seconds;
   const line = Math.max(0, scene.timed.findLastIndex((l) => time >= l.start - 0.1));
-  const talking = time > 0 && time >= scene.timed[line]!.start && time <= scene.timed[line]!.end;
-  return { scene, index, end, line, who: talking ? scene.lines[line]!.who : undefined };
+  const said = scene.timed[line]!;
+  const talking = time > 0 && time >= said.start && time <= said.end;
+  const beat = (time - said.start) * MOUTH_RATE;
+  const shape = (i: number) => Number(said.mouth[Math.min(said.mouth.length - 1, Math.max(0, i))]) / 9;
+  const voice = talking ? shape(Math.floor(beat)) * (1 - (beat % 1)) + shape(Math.floor(beat) + 1) * (beat % 1) : 0;
+  return { scenes, scene, index, end, line, voice, who: talking ? scene.lines[line]!.who : undefined };
 }
 
 export function IntroPlayer({ intro }: { intro: TimedIntro }) {
@@ -73,10 +81,15 @@ export function IntroPlayer({ intro }: { intro: TimedIntro }) {
   }
 
   const fresh = time === 0 && !playing;
-  const { scene, end, line, who } = momentAt(intro, time);
+  const clip = useId();
+  const { scenes, scene, index, end, line, who, voice } = momentAt(intro, time);
   // With reduced motion, each scene is one finished picture. Before playing, show the first scene complete.
   const shown = still || fresh ? end - 0.7 : time;
-  const draw = drawings[intro.lesson]![scene.kind];
+  const picture = (s: (typeof scenes)[number], at: number, speaking?: typeof who) =>
+    drawings[intro.lesson]![s.kind]({ t: at - s.start + 0.3, at: (n) => at - s.timed[n]!.start, who: speaking, voice: speaking ? voice : 0 });
+  const before = scenes[index - 1];
+  const opened = ease(time - scene.start + 0.3, CHANGE);
+  const changing = !still && before && opened < 1;
   const spoken = scene.lines[line]!;
 
   return (
@@ -87,8 +100,11 @@ export function IntroPlayer({ intro }: { intro: TimedIntro }) {
       </div>
       <div className="intro-stage">
         <svg viewBox="0 0 640 360" aria-hidden="true">
-          <path d="M20 337 L620 337" stroke="var(--rule)" strokeWidth="3" />
-          {draw({ t: shown - scene.start, at: (n) => shown - scene.timed[n]!.start, who: still ? undefined : who })}
+          {changing && picture(before, time)}
+          <clipPath id={clip}>
+            <circle cx="320" cy="180" r={changing ? opened * 375 : 400} />
+          </clipPath>
+          <g clipPath={`url(#${clip})`}>{picture(scene, shown, still ? undefined : who)}</g>
         </svg>
       </div>
       <div className="intro-controls">

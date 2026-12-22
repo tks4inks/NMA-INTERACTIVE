@@ -79,7 +79,7 @@ Every question, lab and code task has the same four hints, opened one at a time:
 
 ### 3.4 The cartoon before every lesson
 
-Added on 22 December 2026 at the owner's request. Every Prep lesson and every case opens with a narrated stick-figure cartoon, before the first beat. It lasts under a minute and always has four scenes:
+Added on 22 December 2026 at the owner's request. Every Prep lesson and every case opens with a narrated, full-colour cartoon, before the first beat. It lasts under a minute and always has four scenes:
 
 1. **The puzzle**: the question the lesson answers
 2. **The first principle**: the few basic ideas the lesson rests on
@@ -88,8 +88,10 @@ Added on 22 December 2026 at the owner's request. Every Prep lesson and every ca
 
 The Guide explains and the Assistant voices the tempting wrong idea. The cartoon frames the puzzle but never gives away the lab's result. It has play, pause and a slider, captions, a written version, and still pictures when reduced motion is set. It can always be skipped.
 
-- Words: `content/intros.ts`. Drawings: `src/intro/drawings.tsx`, built from the figures in `src/intro/figures.tsx`.
-- Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`. The build fails if the words change without a new recording, if a cartoon is missing, or if one reaches 60 seconds.
+The look, set by the owner's feedback the same day: illustrated characters with faces, clothes and hands, not stick figures. Their lips follow the voice, they react to each other, and each scene has a real place. Every picture must move to explain something. Voices must sound human, not metallic.
+
+- Words: `content/intros.ts`. Scenes: `src/intro/drawings.tsx`, built from `cast.tsx` (characters), `props.tsx` (objects) and `sets.tsx` (places) in the same folder.
+- Voices: `tools/intros/record.py` makes the sound files and `content/intro-timings.json`, which also holds the mouth shapes. The build fails if the words change without a new recording, if a cartoon is missing, or if one reaches 60 seconds.
 
 ## 4. The game
 

@@ -32,7 +32,7 @@ for (const lesson of [...lessons, ...projects])
       if (beat.kind === "name" && beat.equation)
         for (const part of beat.equation.parts) {
           if (typeof part === "string") continue;
-          await page.getByRole("button", { name: part.show + (part.low ?? "") + (part.high ?? ""), exact: true }).first().click();
+          await page.locator(".symbols").getByRole("button", { name: part.show + (part.low ?? "") + (part.high ?? ""), exact: true }).first().click();
           await expect(main(page)).toContainText(part.means);
           await expect(page.locator(".slider.lit, .button-row.lit")).toHaveCount(part.lab ? 1 : 0);
         }
@@ -175,7 +175,8 @@ test("progress can be saved to a file, erased and brought back", async ({ page }
   await page.getByLabel("Load a backup file").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
   await expect(page.getByText("nothing was changed")).toBeVisible();
   await page.getByLabel("Load a backup file").setInputFiles(file);
-  await expect(page.getByText(`${lessons.length} of ${lessons.length} open lessons finished.`)).toBeVisible();
+  const all = lessons.length + projects.length;
+  await expect(page.getByText(`${all} of ${all} open lessons finished.`)).toBeVisible();
 });
 
 test("a browser that blocks saving gets a warning, and lessons still work", async ({ page }) => {

@@ -4,7 +4,7 @@ A free website that teaches Neuromatch Academy's Computational Neuroscience cour
 technical background, as a clue-based investigation.
 
 At the start of a session, read `docs/BUILD_PROMPT.md` (the design) and `docs/PROGRESS.md` (where we are).
-Do one phase per session, open a pull request, and stop. Never merge it yourself.
+All phases are built. Open a pull request for each change, and never merge it yourself.
 
 ## Commands
 
@@ -22,7 +22,10 @@ Do one phase per session, open a pull request, and stop. Never merge it yourself
 - `content/intros.ts` and `content/intros/`: words of the animated intro before each lesson. After changing them, run `tools/intros/record.py`.
 - `src/intro/kit.tsx`: pictures for intros. Check them with `node tools/intros/sheet.mjs sheet.png C1 C2`.
 - `src/python/`: Python in the browser. After changing a program in `src/labs/tracer/`, run `node tools/python/trace.mjs`.
-- `src/labs/`: one folder per lab, with its simulation in `sim.ts`. Register new labs in `registry.ts`.
+- `content/cases/`: one file per case, with its lessons, clue board, report page, mix-ups and words. `content/finale.ts` is the last project.
+- `content/settings.ts`: the switch that locks the main course until the Prep Course is done.
+- `src/labs/`: labs and their simulations. Most use `makeLab` in `make.tsx`, with `Chart` and `Heat` from `src/components/`. Register new labs in `registry.ts`.
+- `src/report/figures.tsx`: the picture on each page of the Case Report.
 - To open a track or case on the map, set `status: "open"` in `content/course-map.ts`.
 
 ## Writing rules

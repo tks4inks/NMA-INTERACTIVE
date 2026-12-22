@@ -9,12 +9,13 @@ import { lessons as trackE } from "../../content/prep/e/lessons";
 import { lessons as trackF } from "../../content/prep/f/lessons";
 import { lessons as trackG } from "../../content/prep/g/lessons";
 import { caseContents } from "../../content/cases";
+import { finale } from "../../content/finale";
 import { qualifying } from "../../content/prep/qualifying";
 import { codeOf } from "../../src/engine/codes";
 
 export const lessons = [...trackA, ...trackB, ...trackC, ...trackD, ...trackE, ...trackF, ...trackG, ...caseContents.flatMap((c) => [...c.lessons, ...(c.cold ?? [])])];
 /** Projects have steps of any kind, and no intro or practice of their own. */
-export const projects = [qualifying, ...caseContents.map((c) => c.report)];
+export const projects = [qualifying, ...caseContents.map((c) => c.report), finale];
 export const code = (id: string) => codeOf(id).toLowerCase();
 export const main = (page: Page) => page.locator("main");
 export const goOn = (page: Page) => page.getByRole("button", { name: /^(Continue|Pin it to your board)$/ }).click();

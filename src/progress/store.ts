@@ -27,6 +27,7 @@ const Progress = z.object({
   practised: z.array(z.string()),
   boards: z.array(z.string()),
   attempts: z.array(Attempt),
+  certificate: z.object({ name: z.string(), on: z.string() }).default({ name: "", on: "" }), // the name to print, and the day it was first filled in
   looked: z.string().default(""), // the day of the last second look, or of the first finished step
 });
 
@@ -46,6 +47,7 @@ export const empty: Progress = {
   practised: [],
   boards: [],
   attempts: [],
+  certificate: { name: "", on: "" },
   looked: "",
 };
 
@@ -117,6 +119,8 @@ const once = (list: string[], item: string) => (list.includes(item) ? list : [..
 
 export const save = {
   finish: (key: string) => update((p) => ({ ...p, looked: p.looked || day(), finished: { ...p.finished, [key]: true } })),
+  /** Keeps the day of the first time, and changes the name. */
+  certificate: (name: string) => update((p) => ({ ...p, certificate: { name, on: p.certificate.on || day() } })),
   looked: () => update((p) => ({ ...p, looked: day() })),
   pick: (key: string, option: string) =>
     update((p) => ({ ...p, picks: { ...p.picks, [key]: [...(p.picks[key] ?? []), option] } })),

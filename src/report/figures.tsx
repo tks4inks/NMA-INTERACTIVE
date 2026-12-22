@@ -9,9 +9,27 @@ import { crowd } from "../labs/cases/c06.sim";
 import { recording, smooth } from "../labs/cases/c07.sim";
 import { population } from "../labs/cases/c09.sim";
 import { after, record } from "../labs/cases/c13.sim";
+import { twoSides } from "../labs/cases/c14.sim";
 import { compare, grid, mouse, shuffled, systems } from "../labs/cases/c11.sim";
 import { accuracy, commoner, fitVote, hidden, training } from "../labs/cases/recording";
+import { decoders, luck, score, train } from "../labs/finale/sim";
 import { trace } from "./sims";
+
+/** The scores of a decoder with 20 neurons, and of new ones trained without its largest voters. */
+function dropLargest() {
+  const votes = fitVote(training, 20).w;
+  const order = votes.map((_, i) => i).sort((a, b) => Math.abs(votes[b]!) - Math.abs(votes[a]!));
+  return [0, 2, 4, 6, 8].map((drop) => {
+    const keep = order.slice(drop);
+    const only = (d: typeof training) => ({ ...d, x: d.x.map((x) => keep.map((i) => x[i]!)) });
+    return 100 * accuracy(fitVote(only(training), keep.length), only(hidden));
+  });
+}
+let without: number[] | undefined;
+
+/** Hidden scores of each decoder from the finale, with 20 neurons and with 200. */
+const finals = () => [20, 200].map((n) => decoders.map((_, kind) => score(train(kind, training, n), hidden)));
+let final: number[][] | undefined;
 
 type Figure = { caption: string; Draw: () => ReactNode };
 
@@ -148,5 +166,30 @@ export const figures: Record<string, Figure> = {
       <Chart summary="A curve rises from 69% at one look to 98% at sixteen. The dots of the model lie on it or a little above." x={{ label: "Looks", min: 0, max: 16, ticks: [0, 4, 8, 12, 16] }} y={{ label: "Good decisions (%)", min: 40, max: 105, ticks: [50, 75, 100] }} marks={[{ y: 50, label: "guessing" }]}
         lines={[{ points: Array.from({ length: 16 }, (_, i) => [i + 1, 100 * after(i + 1)] as const) }]} dots={(models ??= [1, 2, 3, 4].map((limit) => record(0.5, limit, 600))).map((r) => ({ at: [r.looks, 100 * r.right], tone: "other" as const }))} />
     ),
+  },
+  c14: {
+    caption: "Simulated data. How often 400 learning agents choose the better side, trial by trial. After trial 50, the sides swap. Solid line: a learning rate of 0.3. Dashed line: 0.05.",
+    Draw: () => (
+      <Chart summary="Both groups climb above 80%, fall below 40% at the swap, and climb again. The faster learners are back at 80% within 30 trials. The slower ones are still near 25% at the end." x={{ label: "Trial", min: 0, max: 100, ticks: [0, 25, 50, 75, 100] }} y={{ label: "Chose the better side (%)", min: 0, max: 100, ticks: [0, 50, 100] }} marks={[{ x: 50, label: "swap" }]}
+        lines={[0.3, 0.05].map((rate, i) => ({ points: twoSides(rate, 0.1, 100).good.map((v, t) => [t + 1, 100 * v] as const), tone: i ? "other" as const : "main" as const, dashed: i === 1 }))} />
+    ),
+  },
+  c15: {
+    caption: "Simulated data. Your decoder from Case 8 with 20 neurons, on 400 hidden trials. Then again, trained without the 2, 4, 6 and 8 neurons that had the largest votes. Dashed line: always guessing right.",
+    Draw: () => {
+      const all = (without ??= dropLargest());
+      return <Chart summary={`Five bars. With all 20 neurons, the decoder is right on ${all[0]!.toFixed(0)}% of hidden trials. Without the largest voters, it gets ${all.slice(1).map((s) => `${s.toFixed(0)}%`).join(", ")}.`} x={{ label: "Neurons taken away, largest votes first", min: 0, max: 5, ticks: [] }} y={{ label: "Right on hidden trials (%)", min: 0, max: 100 }} marks={[{ y: 100 * commoner }]}
+        bars={all.map((high, i) => ({ from: i + 0.2, to: i + 0.8, high }))} labels={all.map((_, i) => ({ at: [i + 0.5, 8], text: i ? `−${2 * i}` : "none" }))} />;
+    },
+  },
+  finale: {
+    caption: "Simulated data. Three decoders on 400 hidden trials: a straight vote, components with a vote, and a small network. Round dots: 20 neurons. Small dots: 200 neurons. The lines show how far luck could move each score.",
+    Draw: () => {
+      const all = (final ??= finals());
+      return <Chart summary={`With 20 neurons, the straight vote, the components and the network get ${all[0]!.map((s) => `${Math.round(100 * s)}%`).join(", ")}. With 200, they get ${all[1]!.map((s) => `${Math.round(100 * s)}%`).join(", ")}. Always guessing right gets 57%.`} x={{ label: "Decoder", min: 0, max: 3, ticks: [] }} y={{ label: "Right on hidden trials (%)", min: 30, max: 100, ticks: [40, 60, 80, 100] }} marks={[{ y: 100 * commoner, label: "always \"right\"" }]}
+        dots={all.flatMap((row, g) => row.map((s, i) => ({ at: [i + 0.35 + 0.3 * g, 100 * s] as const, small: g === 1, tone: g ? "other" as const : "main" as const })))}
+        lines={all.flatMap((row, g) => row.map((s, i) => { const l = luck(s, 400); return { points: [[i + 0.35 + 0.3 * g, 100 * (s - l)], [i + 0.35 + 0.3 * g, 100 * (s + l)]] as const, tone: g ? "other" as const : "main" as const }; }))}
+        labels={["vote", "components", "network"].map((text, i) => ({ at: [i + 0.5, 36] as const, text }))} />;
+    },
   },
 };

@@ -2973,5 +2973,125 @@
         "end": 36.64
       }
     ]
+  },
+  "14.1": {
+    "seconds": 40.04,
+    "lines": [
+      {
+        "text": "A light, and then juice. At first, a cell bursts at the juice. A week later, it stays silent there.",
+        "start": 0.0,
+        "end": 7.26
+      },
+      {
+        "text": "It got bored of juice!",
+        "start": 7.61,
+        "end": 9.5
+      },
+      {
+        "text": "What you expect is no news. Only a surprise can teach you something.",
+        "start": 10.3,
+        "end": 15.44
+      },
+      {
+        "text": "But to be surprised by something better, you have to try it.",
+        "start": 15.79,
+        "end": 19.83
+      },
+      {
+        "text": "And if the juice comes late, how does the first step hear of it?",
+        "start": 20.18,
+        "end": 24.75
+      },
+      {
+        "text": "In this case, you will watch a surprise move, play for juice, and send an agent through a maze.",
+        "start": 25.55,
+        "end": 32.23
+      },
+      {
+        "text": "By the end, you can explain how trial and error becomes skill, and when a nap might help.",
+        "start": 33.03,
+        "end": 39.24
+      }
+    ]
+  },
+  "15.1": {
+    "seconds": 40.34,
+    "lines": [
+      {
+        "text": "Two cells fire together, again and again. Is there a wire between them?",
+        "start": 0.0,
+        "end": 4.95
+      },
+      {
+        "text": "Of course! Look how well they match!",
+        "start": 5.3,
+        "end": 8.66
+      },
+      {
+        "text": "Two things can go together because a third one drives them both.",
+        "start": 9.46,
+        "end": 13.78
+      },
+      {
+        "text": "Watching for longer doesn't help. It is the same picture, only sharper.",
+        "start": 14.13,
+        "end": 19.31
+      },
+      {
+        "text": "So you change one thing yourself, and let a coin decide when. What else moves?",
+        "start": 19.66,
+        "end": 25.15
+      },
+      {
+        "text": "In this case, you will switch cells on, draw false maps, and borrow the help of an old lamp.",
+        "start": 25.95,
+        "end": 32.76
+      },
+      {
+        "text": "By the end, you can tell what a link proves, and design the experiment that would settle it.",
+        "start": 33.56,
+        "end": 39.54
+      }
+    ]
+  },
+  "Finale": {
+    "seconds": 40.02,
+    "lines": [
+      {
+        "text": "The mouse sees two pictures. In a moment, it will turn the wheel. You have only its cells.",
+        "start": 0.0,
+        "end": 6.55
+      },
+      {
+        "text": "Write that we solved it. We can test it later!",
+        "start": 6.9,
+        "end": 10.61
+      },
+      {
+        "text": "You wrote down a question long ago, and what would change your mind.",
+        "start": 11.41,
+        "end": 15.99
+      },
+      {
+        "text": "A score means nothing alone. What would a lazy guess get?",
+        "start": 16.34,
+        "end": 20.69
+      },
+      {
+        "text": "And a good result is one that survived every attempt to break it.",
+        "start": 21.04,
+        "end": 25.55
+      },
+      {
+        "text": "Now you will pick a decoder, test it on hidden trials, and then try hard to break it.",
+        "start": 26.35,
+        "end": 31.97
+      },
+      {
+        "text": "By the end, you hold a report with your own result. If the answer is no, it counts as much.",
+        "start": 32.77,
+        "end": 39.22
+      }
+    ]
   }
 }

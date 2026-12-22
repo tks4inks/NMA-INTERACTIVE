@@ -57,6 +57,7 @@ export function isReady(lesson: Lesson, beat: Beat, p: Progress): boolean {
     case "predict":
       return Boolean(p.picks[key]?.length);
     case "lab":
+    case "code":
       return Boolean(p.goals[key]) || sawWalkthrough;
     case "explain":
       return Boolean(p.answers[key]?.compared);

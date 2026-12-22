@@ -21,6 +21,7 @@ const Progress = z.object({
   answers: z.record(z.string(), z.object({ text: z.string(), ticked: z.array(z.number()), compared: z.boolean() })),
   hints: z.record(z.string(), z.number()), // how many of the four were opened
   goals: z.record(z.string(), z.literal(true)), // labs whose goal was reached
+  code: z.record(z.string(), z.string()).default({}), // the learner's own code, for each task
   clues: z.array(z.string()),
   stars: z.array(z.string()),
   practised: z.array(z.string()),
@@ -38,6 +39,7 @@ export const empty: Progress = {
   answers: {},
   hints: {},
   goals: {},
+  code: {},
   clues: [],
   stars: [],
   practised: [],
@@ -119,6 +121,7 @@ export const save = {
   hint: (key: string, count: number) =>
     update((p) => ({ ...p, hints: { ...p.hints, [key]: Math.max(count, p.hints[key] ?? 0) } })),
   goal: (key: string) => update((p) => (p.goals[key] ? p : { ...p, goals: { ...p.goals, [key]: true } })),
+  code: (key: string, text: string) => update((p) => ({ ...p, code: { ...p.code, [key]: text } })),
   clue: (id: string) => update((p) => ({ ...p, clues: once(p.clues, id) })),
   star: (key: string) => update((p) => ({ ...p, stars: once(p.stars, key) })),
   practised: (lesson: string) => update((p) => ({ ...p, practised: once(p.practised, lesson) })),

@@ -13,6 +13,18 @@ import { SumBoxes } from "./sum-boxes/Lab";
 import { TiltedStripes } from "./tilted-stripes/Lab";
 import { VoltageMeter } from "./voltage-meter/Lab";
 import { ZoomLevels } from "./zoom-levels/Lab";
+import { ErrorClinic } from "./error-clinic/Lab";
+import { PickFromList } from "./pick-from-list/Lab";
+import { WhichBranch } from "./which-branch/Lab";
+import { BarCount } from "./bar-count/Lab";
+import { StepTheVoltage } from "./step-the-voltage/Lab";
+import { CutASlice } from "./cut-a-slice/Lab";
+import { RowsAndColumns } from "./rows-and-columns/Lab";
+import { NoisyRaster } from "./noisy-raster/Lab";
+import { RestPeriod } from "./rest-period/Lab";
+import { BugHunt } from "./bug-hunt/Lab";
+import { Blueprint } from "./blueprint/Lab";
+import { tracerFor } from "./tracer/Lab";
 
 /** A lab calls `report` with its numbers whenever the learner changes something. */
 export type LabProps = { report: (metrics: Record<string, number>) => void };
@@ -33,4 +45,18 @@ export const labs: Record<string, { Lab: ComponentType<LabProps>; best: Record<s
   "mystery-machines": { Lab: MysteryMachines, best: { named: 3 } },
   "halve-and-double": { Lab: HalveAndDouble, best: { seen: 3 } },
   "sum-boxes": { Lab: SumBoxes, best: { solved: 4 } },
+  "error-clinic": { Lab: ErrorClinic, best: { solved: 4 } },
+  "pick-from-list": { Lab: PickFromList, best: { solved: 4 } },
+  "which-branch": { Lab: WhichBranch, best: { solved: 3 } },
+  "bar-count": { Lab: BarCount, best: { solved: 2 } },
+  "step-the-voltage": { Lab: StepTheVoltage, best: { solved: 3 } },
+  "cut-a-slice": { Lab: CutASlice, best: { solved: 3 } },
+  "rows-and-columns": { Lab: RowsAndColumns, best: { solved: 3 } },
+  "noisy-raster": { Lab: NoisyRaster, best: { solved: 3 } },
+  "rest-period": { Lab: RestPeriod, best: { solved: 2 } },
+  "bug-hunt": { Lab: BugHunt, best: { solved: 3 } },
+  "blueprint": { Lab: Blueprint, best: { solved: 3 } },
+  "trace-names": { Lab: tracerFor("names"), best: { answered: 4 } },
+  "trace-loop": { Lab: tracerFor("loop"), best: { answered: 5 } },
+  "trace-tool": { Lab: tracerFor("tool"), best: { answered: 4 } },
 };

@@ -1,0 +1,65 @@
+{
+"names": [
+{"line":1,"vars":[],"printed":""},
+{"line":2,"vars":[["voltage","-70"]],"printed":""},
+{"line":3,"vars":[["voltage","-70"],["push","15"]],"printed":""},
+{"line":4,"vars":[["voltage","-55"],["push","15"]],"printed":""},
+{"line":5,"vars":[["voltage","-55"],["push","2"]],"printed":""},
+{"line":6,"vars":[["voltage","-55"],["push","2"],["after","-55"]],"printed":""},
+{"line":7,"vars":[["voltage","-60"],["push","2"],["after","-55"]],"printed":""},
+{"line":0,"vars":[["voltage","-60"],["push","2"],["after","-55"]],"printed":"-55\n"}
+],
+"loop": [
+{"line":1,"vars":[],"printed":""},
+{"line":2,"vars":[["counts","[3, 0, 4]"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 0, 4]"],["total","0"]],"printed":""},
+{"line":4,"vars":[["counts","[3, 0, 4]"],["total","0"],["count","3"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 0, 4]"],["total","3"],["count","3"]],"printed":""},
+{"line":4,"vars":[["counts","[3, 0, 4]"],["total","3"],["count","0"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 0, 4]"],["total","3"],["count","0"]],"printed":""},
+{"line":4,"vars":[["counts","[3, 0, 4]"],["total","3"],["count","4"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 0, 4]"],["total","7"],["count","4"]],"printed":""},
+{"line":5,"vars":[["counts","[3, 0, 4]"],["total","7"],["count","4"]],"printed":""},
+{"line":0,"vars":[["counts","[3, 0, 4]"],["total","7"],["count","4"]],"printed":"7\n"}
+],
+"tool": [
+{"line":1,"vars":[],"printed":""},
+{"line":5,"vars":[],"printed":""},
+{"line":2,"vars":[["rest","-70"],["push","10"]],"inside":"settle","printed":""},
+{"line":3,"vars":[["rest","-70"],["push","10"],["end","-60"]],"inside":"settle","printed":""},
+{"line":6,"vars":[["first","-60"]],"printed":""},
+{"line":2,"vars":[["rest","-65"],["push","12"]],"inside":"settle","printed":""},
+{"line":3,"vars":[["rest","-65"],["push","12"],["end","-53"]],"inside":"settle","printed":""},
+{"line":7,"vars":[["first","-60"],["second","-53"]],"printed":""},
+{"line":0,"vars":[["first","-60"],["second","-53"]],"printed":"-60 -53\n"}
+],
+"bug-mean": [
+{"line":1,"vars":[],"printed":""},
+{"line":2,"vars":[["times","[10, 30, 60]"]],"printed":""},
+{"line":3,"vars":[["times","[10, 30, 60]"],["waits","[20, 30]"]],"printed":""},
+{"line":4,"vars":[["times","[10, 30, 60]"],["waits","[20, 30]"],["total","50"]],"printed":""},
+{"line":5,"vars":[["times","[10, 30, 60]"],["waits","[20, 30]"],["total","50"],["mean","16.666666666666668"]],"printed":""},
+{"line":0,"vars":[["times","[10, 30, 60]"],["waits","[20, 30]"],["total","50"],["mean","16.666666666666668"]],"printed":"16.666666666666668\n"}
+],
+"bug-rate": [
+{"line":1,"vars":[],"printed":""},
+{"line":2,"vars":[["spikes","12"]],"printed":""},
+{"line":3,"vars":[["spikes","12"],["milliseconds","500"]],"printed":""},
+{"line":4,"vars":[["spikes","12"],["milliseconds","500"],["seconds","5.0"]],"printed":""},
+{"line":5,"vars":[["spikes","12"],["milliseconds","500"],["seconds","5.0"],["rate","2.4"]],"printed":""},
+{"line":0,"vars":[["spikes","12"],["milliseconds","500"],["seconds","5.0"],["rate","2.4"]],"printed":"2.4\n"}
+],
+"bug-top": [
+{"line":1,"vars":[],"printed":""},
+{"line":2,"vars":[["counts","[3, 9, 4]"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 9, 4]"],["biggest","0"]],"printed":""},
+{"line":4,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","3"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","3"]],"printed":""},
+{"line":4,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","9"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","9"]],"printed":""},
+{"line":4,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","4"]],"printed":""},
+{"line":3,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","4"]],"printed":""},
+{"line":6,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","4"]],"printed":""},
+{"line":0,"vars":[["counts","[3, 9, 4]"],["biggest","0"],["count","4"]],"printed":"0\n"}
+]
+}

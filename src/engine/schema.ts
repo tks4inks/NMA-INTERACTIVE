@@ -40,7 +40,18 @@ const Equation = z.object({
   code: z.string(),
 });
 
-/** The code beat arrives with the track that needs it. */
+const CodeTest = z.object({ name: z.string(), code: z.string(), ask: question });
+
+/** A piece of Python for the learner to run, arrange, complete or write. */
+const Code = z.object({
+  level: z.enum(["run", "arrange", "fill", "write"]),
+  starter: z.string(), // "arrange" starts from the solution's lines, shuffled, so it leaves this empty
+  solution: z.string(),
+  packages: z.array(z.enum(["numpy", "scipy", "matplotlib", "scikit-learn"])).default([]),
+  tests: z.array(CodeTest).min(1),
+  notes: z.record(z.string(), z.string()).default({}), // what a line does, keyed by the line itself
+});
+
 export const Beat = z.discriminatedUnion("kind", [
   z.object({ ...base, kind: z.literal("scene"), text: plain, visual: z.string().optional() }),
   // Commit to a guess. Never marked right or wrong at this point.
@@ -66,6 +77,7 @@ export const Beat = z.discriminatedUnion("kind", [
   // The technical word arrives only here.
   z.object({ ...base, kind: z.literal("name"), term: z.string(), meaning: plain, equation: Equation.optional() }),
   z.object({ ...base, kind: z.literal("transfer"), ...Choice.shape }),
+  z.object({ ...base, kind: z.literal("code"), task: plain, ...Code.shape, hints: Hints }),
   z.object({ ...base, kind: z.literal("clue"), clueId: z.string(), text: plain }),
 ]);
 
@@ -127,6 +139,10 @@ export const Board = z
   })
   .refine((b) => new Set(b.blanks.map((x) => x.answer)).size === b.blanks.length, "each blank needs its own clue");
 
+export type CodeTest = z.infer<typeof CodeTest>;
+export type Code = z.infer<typeof Code>;
+export type CodeInput = z.input<typeof Code>;
+export type Package = Code["packages"][number];
 export type Hints = z.infer<typeof Hints>;
 export type Option = z.infer<typeof Option>;
 export type Beat = z.infer<typeof Beat>;

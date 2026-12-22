@@ -1,4 +1,5 @@
 import type { Hints } from "../engine/schema";
+import { CodeBlock } from "./CodeBlock";
 
 const rungs = [
   ["Nudge", "nudge"],
@@ -8,7 +9,7 @@ const rungs = [
 ] as const;
 
 /** Four hints, opened one at a time. `onOpen` receives how many are now open. */
-export function HintPanel(props: { hints: Hints; opened: number; onOpen: (count: number) => void; suggest?: boolean }) {
+export function HintPanel(props: { hints: Hints; opened: number; onOpen: (count: number) => void; suggest?: boolean; solution?: string }) {
   const { hints, opened, onOpen } = props;
   const next = rungs[opened];
   return (
@@ -18,6 +19,7 @@ export function HintPanel(props: { hints: Hints; opened: number; onOpen: (count:
         {rungs.slice(0, opened).map(([name, key]) => (
           <li key={key}>
             <strong>{name}.</strong> {hints[key]}
+            {key === "walkthrough" && props.solution && <CodeBlock code={props.solution} />}
           </li>
         ))}
       </ol>

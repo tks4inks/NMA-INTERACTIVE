@@ -1,5 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { replyToNumber, type Exercise } from "../engine/practice";
+import { CodeTask } from "../python/CodeTask";
+import { CodeBlock } from "./CodeBlock";
 import { HintPanel } from "./Hints";
 import { Options } from "./Options";
 import { Plot } from "./Plot";
@@ -32,6 +34,14 @@ export function ExerciseCard({ task, once, onSettled }: { task: Exercise; once?:
     if (result.correct || once) settle({ firstTry: result.correct && tries === 0, sawWalkthrough: opened >= 4 });
   }
 
+  /** Running code is how you find out if it works, so tries are free, even in a Checkpoint. */
+  function ran(passed: boolean) {
+    setTries(tries + 1);
+    if (!passed) return;
+    setReply({ correct: true, ask: "Could you explain each line to a friend?" });
+    settle({ firstTry: true, sawWalkthrough: opened >= 4 });
+  }
+
   function choose(key: string) {
     if (answer.kind !== "choice" || (once && settled)) return;
     const option = answer.options[Number(key)]!;
@@ -59,8 +69,18 @@ export function ExerciseCard({ task, once, onSettled }: { task: Exercise; once?:
       <p className="question" id={id}>
         {task.prompt}
       </p>
+      {task.code && <CodeBlock code={task.code} />}
       {task.figure && <Plot {...task.figure} />}
-      {answer.kind === "choice" ? (
+      {answer.kind === "code" ? (
+        <>
+          <CodeTask code={answer} onResult={ran} locked={locked} />
+          {once && !settled && (
+            <button type="button" className="plain-button" onClick={() => settle({ firstTry: false, sawWalkthrough: false })}>
+              Leave this one unsolved
+            </button>
+          )}
+        </>
+      ) : answer.kind === "choice" ? (
         <Options label="Answers" options={answer.options.map((o, i) => ({ key: String(i), text: o.text }))} chosen={chosen} onChoose={choose} locked={locked} />
       ) : (
         <form className="number-answer" onSubmit={submit}>
@@ -72,7 +92,7 @@ export function ExerciseCard({ task, once, onSettled }: { task: Exercise; once?:
         </form>
       )}
       <Reply reply={reply} />
-      <HintPanel hints={task.hints} opened={opened} onOpen={open} suggest={!once && tries >= 2 && !reply?.correct} />
+      <HintPanel hints={task.hints} opened={opened} onOpen={open} suggest={!once && tries >= 2 && !reply?.correct} solution={answer.kind === "code" ? answer.solution : undefined} />
     </div>
   );
 }

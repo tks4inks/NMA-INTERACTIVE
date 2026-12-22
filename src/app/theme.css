@@ -1257,3 +1257,240 @@ textarea,
     animation: none;
   }
 }
+
+/* Python */
+.editor .cm-editor,
+.code-block {
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--ink);
+  font: 1rem/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.editor .cm-editor {
+  border-color: var(--accent);
+}
+
+.editor .cm-editor.cm-focused {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.editor .cm-scroller {
+  min-height: 7rem;
+  font: inherit;
+}
+
+.editor .cm-gutters {
+  border: 0;
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.editor .cm-cursor {
+  border-left: 2px solid var(--ink);
+}
+
+.editor .cm-content {
+  caret-color: var(--ink);
+}
+
+.code-block {
+  max-width: 44rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+}
+
+.code-block code,
+.code-lines code {
+  font: inherit;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.code-task > * + *,
+.report > * + * {
+  margin-top: 1rem;
+}
+
+.report h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.1rem;
+}
+
+.line-note {
+  min-height: 3.2rem;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--tab);
+  background: var(--sheet);
+}
+
+.figure {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--rule);
+}
+
+.checks {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+}
+
+.checks .ok > span {
+  color: var(--teal);
+  font-weight: 650;
+}
+
+.detail summary {
+  min-height: 44px;
+  color: var(--accent);
+  line-height: 44px;
+  cursor: pointer;
+}
+
+.detail p {
+  overflow-wrap: anywhere;
+}
+
+.code-lines code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* A program shown one step at a time */
+.trace-code {
+  margin: 0;
+  padding: 0.5rem 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  list-style: none;
+  counter-reset: line;
+}
+
+.trace-code li {
+  padding: 0.1rem 0.75rem;
+  border-left: 5px solid transparent;
+  counter-increment: line;
+  font: 1rem/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.trace-code li::before {
+  content: counter(line);
+  display: inline-block;
+  width: 1.6rem;
+  color: var(--ink-soft);
+}
+
+.trace-code .now {
+  border-left-color: var(--teal);
+  background: var(--tab);
+}
+
+.drawers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 3.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.drawers li {
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+}
+
+.drawers .fresh {
+  border-color: var(--teal);
+}
+
+.drawers span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.drawers strong {
+  font: 600 1.2rem/1.2 var(--display);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font: 1.15rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.tiles span {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 2.2rem;
+  border-bottom: 4px solid var(--rule);
+}
+
+.tiles .here {
+  border-bottom-color: var(--plum);
+  background: var(--tab);
+}
+
+.cells {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 0;
+  list-style: none;
+}
+
+.cells li {
+  display: grid;
+  justify-items: center;
+  padding: 0.4rem 0;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+}
+
+.cells small {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.cells .lit {
+  border-color: var(--teal);
+  box-shadow: inset 0 5px 0 var(--teal);
+}
+
+.grid-table {
+  width: 100%;
+  border-spacing: 4px;
+  text-align: center;
+}
+
+.grid-table th {
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.grid-table td[class],
+.grid-table tbody td {
+  padding: 0.45rem 0;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  font: 600 1.2rem/1.2 var(--display);
+}
+
+.grid-table tbody .lit {
+  border-color: var(--teal);
+  box-shadow: inset 0 5px 0 var(--teal);
+}

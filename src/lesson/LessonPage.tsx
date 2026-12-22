@@ -10,7 +10,7 @@ import { BeatView } from "./Beats";
 
 const stepNames: Record<Beat["kind"], string> = {
   scene: "The scene", predict: "Make a guess", lab: "Test it", confront: "Compare",
-  explain: "Say it your way", name: "Give it a name", transfer: "Try it somewhere new", clue: "Your clue",
+  explain: "Say it your way", name: "Give it a name", transfer: "Try it somewhere new", code: "Teach the computer", clue: "Your clue",
 };
 
 export function LessonPage({ code, step }: { code: string; step?: string }) {
@@ -82,6 +82,7 @@ export function LessonPage({ code, step }: { code: string; step?: string }) {
 function waitingFor(beat: Beat) {
   if (beat.kind === "predict") return "Pick a guess to continue. Any guess is fine.";
   if (beat.kind === "lab") return "Reach the goal to continue, or open the walkthrough.";
+  if (beat.kind === "code") return "Get every check to pass to continue, or open the walkthrough.";
   if (beat.kind === "explain") return "Compare with the key ideas to continue.";
   return "Find the answer that fits to continue, or open the walkthrough.";
 }

@@ -14,7 +14,7 @@ import remfile
 
 LIST = "https://dandiarchive.s3.amazonaws.com/dandisets/000021/draft/assets.jsonld"
 SESSION = "sub-703279277/sub-703279277_ses-719161530"
-LFP = {"VISp": "729445652", "CA1": "729445654"}  # the probe that crosses each area
+LFP = {"VISp": "729445652", "CA1": "729445648"}  # a probe that crosses each area. Two other probes have no field potential
 SECONDS = 300
 
 
@@ -47,13 +47,17 @@ def main(folder):
         return np.array([running[np.searchsorted(moments, t + a) : np.searchsorted(moments, t + b) + 1].mean() for t in t0], np.float32)
 
     def number(x):
-        return np.array([float(v) if v not in (b"null", b"") else np.nan for v in x]) if x.dtype.kind in "OS" else x.astype(float)
+        return np.array([np.nan if v in (b"null", b"", b"N/A", "null", "", "N/A") else float(v) for v in x]) if x.dtype.kind in "OS" else x.astype(float)
 
     bad = np.column_stack([f["intervals/invalid_times/start_time"][:], f["intervals/invalid_times/stop_time"][:]])
     g = f["intervals/drifting_gratings_presentations"]
     t0 = g["start_time"][:]
     np.savez_compressed(folder / "allen_gratings.npz", counts=count(t0, 0, 2.0), area=area, orientation=number(g["orientation"][:]), frequency=number(g["temporal_frequency"][:]),
                         speed=speed(t0, 0, 2.0), seconds=2.0)
+    g = f["intervals/static_gratings_presentations"]
+    t0 = g["start_time"][:]
+    np.savez_compressed(folder / "allen_static.npz", counts=count(t0, 0.03, 0.28).astype(np.uint8), area=area, orientation=number(g["orientation"][:]),
+                        spatial=number(g["spatial_frequency"][:]), phase=number(g["phase"][:]), speed=speed(t0, 0, 0.25))
     g = f["intervals/natural_scenes_presentations"]
     t0 = g["start_time"][:]
     np.savez_compressed(folder / "allen_scenes.npz", counts=count(t0, 0.03, 0.28).astype(np.uint8), area=area, image=number(g["frame"][:]).astype(int), speed=speed(t0, 0, 0.25))

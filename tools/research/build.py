@@ -26,6 +26,7 @@ def cells(source, solved):
         else:
             fill = (lambda m: m[3]) if solved else (lambda m: f'{m[1]}# YOUR CODE: {m[2]}\n{m[1]}raise NotImplementedError("Write this part, then delete this line")\n')
             cell = new_code_cell(GAP.sub(fill, body.strip() + "\n").strip())
+            compile(cell.source, f"cell {i}", "exec")  # a gap in the middle of an expression would break the learner's version
         cell["id"] = f"cell-{i}"
         yield cell
 

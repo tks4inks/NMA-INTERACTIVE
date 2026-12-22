@@ -24,6 +24,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
+np.set_printoptions(legacy="1.25")  # prints 0.5 and not np.float64(0.5)
+
 warnings.filterwarnings("ignore", category=FutureWarning)
 DATA = "https://raw.githubusercontent.com/tks4inks/nma-interactive/main/research/data/"
 

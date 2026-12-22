@@ -17,6 +17,8 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq, root
 
+np.set_printoptions(legacy="1.25")  # prints 0.5 and not np.float64(0.5)
+
 # %% [markdown]
 # ## 1. The mathematics
 #

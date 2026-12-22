@@ -24,6 +24,8 @@ from scipy import stats
 from scipy.optimize import minimize
 from scipy.special import expit  # the sigmoid, safe for large values
 
+np.set_printoptions(legacy="1.25")  # prints 0.5 and not np.float64(0.5)
+
 DATA = "https://raw.githubusercontent.com/tks4inks/nma-interactive/main/research/data/"
 
 

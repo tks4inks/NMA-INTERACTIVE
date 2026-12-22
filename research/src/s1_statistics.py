@@ -22,6 +22,8 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from scipy import stats
 
+np.set_printoptions(legacy="1.25")  # prints 0.5 and not np.float64(0.5)
+
 warnings.filterwarnings("ignore")
 DATA = "https://raw.githubusercontent.com/tks4inks/nma-interactive/main/research/data/"
 

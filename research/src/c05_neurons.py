@@ -15,6 +15,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+np.set_printoptions(legacy="1.25")  # prints 0.5 and not np.float64(0.5)
+
 # %% [markdown]
 # ## 1. The mathematics: Hodgkin and Huxley (1952)
 #

@@ -104,7 +104,7 @@ export const practice: Generator[] = [
   }),
   make("G3", "write", (rng) => {
     const n = int(rng, 4, 10) * 10;
-    const cut = n * pick(rng, [0.7, 0.8]);
+    const cut = (n / 10) * pick(rng, [7, 8]);
     const seed = int(rng, 1, 99);
     return write(`Shuffle the numbers 0 to ${n - 1} with rng.permutation(${n}). Store the first ${cut} in train, and the rest in test.`, {
       packages: ["numpy"], starter: `import numpy as np\nrng = np.random.default_rng(${seed})\n`,

@@ -235,6 +235,12 @@ describe("language", () => {
     expect(long).toEqual([]);
   });
 
+  test("practice never shows a number with a tail like 62.99999999999999", () => {
+    // The hidden checks of a coding task and the exact value of an answer are never on screen.
+    const seen = (s: unknown) => JSON.stringify(s, (key, v: unknown) => (key === "tests" || key === "value" ? undefined : v));
+    for (const s of samples) expect(seen(s)).not.toMatch(/\d\.\d*(0{8}|9{8})\d*/);
+  });
+
   test("every technical word in the lessons is in the glossary", () => {
     const technical = /\b(neurotransmitters?|synapses?|spikes?|neurons?|voltages?|thresholds?|circuits?|molecules?|millivolts?|milliseconds?|contrast|hypothesis|excitation|inhibition|stimulus|resolution|tuning curves?|psychometric curve|firing rate|calcium imaging|fMRI|EEG|MEG|LFP|channels?|axons?|dendrites?|cortex|electrodes?|ions?|action potentials?|hertz|percentages?|decimals?|fractions?|formulas?|logarithms?|axis|average|scientific notation)\b/gi;
     const used = new Set(allText.filter((s) => s.includes(" ")).flatMap((s) => [...s.matchAll(technical)].map((m) => m[0])));

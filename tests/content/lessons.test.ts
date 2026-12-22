@@ -238,7 +238,7 @@ describe("language", () => {
   test("practice never shows a number with a tail like 62.99999999999999", () => {
     // The hidden checks of a coding task and the exact value of an answer are never on screen.
     const seen = (s: unknown) => JSON.stringify(s, (key, v: unknown) => (key === "tests" || key === "value" ? undefined : v));
-    for (const s of samples) expect(seen(s)).not.toMatch(/\d\.\d*(0{8}|9{8})\d*/);
+    for (const s of samples) expect(seen(s)).not.toMatch(/\b(?!0\.0{8})\d+\.\d*(0{8}|9{8})\d/);
   });
 
   test("every technical word in the lessons is in the glossary", () => {

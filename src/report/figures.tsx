@@ -1,14 +1,21 @@
 import type { ReactNode } from "react";
 import { Chart, curve } from "../components/Chart";
 import { seeded } from "../engine/random";
-import { bins } from "../labs/cases/c01.sim";
+import { bins, irregularity } from "../labs/cases/c01.sim";
 import { bestLine, redraw, spikes as cell, squared } from "../labs/cases/c02.sim";
+import { decide } from "../labs/cases/c04.sim";
+import { recorded, run } from "../labs/cases/c05.sim";
+import { crowd } from "../labs/cases/c06.sim";
 import { trace } from "./sims";
 
 type Figure = { caption: string; Draw: () => ReactNode };
 
 const line = bestLine(cell);
 const ends = (l: { slope: number; start: number }) => [[0, l.start], [10, l.start + 10 * l.slope]] as const;
+const choices = Array.from({ length: 40 }, (_, i) => decide(1, 1, 300 + i, 2000));
+const gaps = (spikes: number[]) => spikes.slice(1).map((s, i) => s - spikes[i]!);
+const shareOf = (waits: number[]) => bins(waits, 15, 20).map((n) => (100 * n) / waits.length);
+const model = run(13, 6);
 const qualifying = trace(18, 30, 1);
 /** The picture on each page of the Case Report. All of them come from simulated data. */
 export const figures: Record<string, Figure> = {
@@ -40,6 +47,27 @@ export const figures: Record<string, Figure> = {
     Draw: () => (
       <Chart summary="Two predictions. The solid curve rises from a low to a high share of right turns. The dashed line stays at one half." x={{ label: "How much stronger the right picture is", min: -3, max: 3, ticks: [-3, 0, 3] }} y={{ label: "Share of right turns", min: 0, max: 1, ticks: [0, 0.5, 1] }}
         lines={[{ points: curve((x) => 1 / (1 + Math.exp(-1.6 * x)), -3, 3) }, { points: [[-3, 0.5], [3, 0.5]], tone: "other", dashed: true }]} />
+    ),
+  },
+  c04: {
+    caption: `Simulated data. Forty decisions with the same drift. ${choices.filter((c) => c.at(-1)![1] >= 1).length} end at the upper line, and ${choices.filter((c) => c.at(-1)![1] <= -1).length} at the lower one.`,
+    Draw: () => (
+      <Chart summary="Many jagged lines start at zero, wander, and stop at an upper line, or now and then at a lower one." x={{ label: "Time in milliseconds", min: 0, max: 2000, ticks: [0, 1000, 2000] }} y={{ label: "Evidence", min: -1.2, max: 1.2, ticks: [-1, 0, 1] }}
+        marks={[{ y: 1, label: "right" }, { y: -1, label: "left" }]} lines={choices.slice(0, 14).map((points, i) => ({ points, tone: i === 3 ? "main" : "faint" }))} />
+    ),
+  },
+  c05: {
+    caption: `Simulated data. Above the line: waits of a recorded neuron, which fires ${(recorded.length / 60).toFixed(0)} times a second with an irregularity of ${irregularity(gaps(recorded)).toFixed(1)}. Below it: the tuned model, with ${model.rate.toFixed(0)} spikes a second and an irregularity of ${model.irregular.toFixed(1)}.`,
+    Draw: () => (
+      <Chart summary="Two histograms of waits, one above the line and one below it. The recorded neuron has more very short and more very long waits than the model." x={{ label: "Wait in milliseconds", min: 0, max: 300, ticks: [0, 100, 200, 300] }} y={{ label: "Model, recorded (%)", min: -30, max: 30, ticks: [-30, 0, 30] }}
+        bars={[...shareOf(gaps(recorded)).map((high, i) => ({ from: i * 15, to: (i + 1) * 15, high, tone: "other" as const })), ...shareOf(gaps(model.spikes)).map((low, i) => ({ from: i * 15, to: (i + 1) * 15, high: 0, low: -low }))]} />
+    ),
+  },
+  c06: {
+    caption: "Simulated data. One crowd that excites itself, from eleven starts. It always ends at one of two levels.",
+    Draw: () => (
+      <Chart summary="Eleven lines that start at different heights. Those that start above 0.45 end near 0.9, and the others near 0.04." x={{ label: "Time", min: 0, max: 12, ticks: [0, 6, 12] }} y={{ label: "Activity", min: 0, max: 1, ticks: [0, 0.5, 1] }}
+        marks={[{ y: 0.447, label: "tipping point" }]} lines={Array.from({ length: 11 }, (_, i) => ({ points: crowd(5, 0.5, i / 10), tone: i / 10 > 0.447 ? "main" : "other" }))} />
     ),
   },
 };

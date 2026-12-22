@@ -334,7 +334,6 @@ export const c02 = {
   words: {
     "linear regression": "Finding the line that fits the data with the smallest squared error.",
     MSE: "Short for mean squared error.",
-    b: "In formulas, often a start height or a bias.",
     "log L": "The logarithm of the likelihood.",
     "miss²": "How far off a prediction was, squared.",
     "σ²": "The width of the noise, squared. Also called the variance.",

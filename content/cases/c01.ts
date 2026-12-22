@@ -263,11 +263,9 @@ export const c01 = {
     "interspike interval": "The wait between one spike and the next, often called the ISI.",
     "coefficient of variation": "The spread divided by the average. For the waits between spikes, 0 means a clock and about 1 means chance.",
     CV: "Short for coefficient of variation: spread divided by average.",
-    "σ": "The Greek letter sigma. It often stands for the standard deviation.",
     "mechanistic model": "A model that says how something could be produced, step by step. A \"how\" model.",
     entropy: "How hard something is to predict, measured in bits.",
     bit: "The answer to one fair yes-or-no question. It is the unit of information.",
     H: "In formulas, often entropy.",
-    p: "In formulas, often a chance.",
   },
 };

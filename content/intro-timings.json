@@ -2573,5 +2573,125 @@
         "end": 36.41
       }
     ]
+  },
+  "4.1": {
+    "seconds": 40.15,
+    "lines": [
+      {
+        "text": "Water leaks from a bath. A voltage trembles. A tiny gate flips open and shut.",
+        "start": 0.0,
+        "end": 6.39
+      },
+      {
+        "text": "Nobody can see into the future!",
+        "start": 6.74,
+        "end": 9.34
+      },
+      {
+        "text": "If you know how something changes now, you can take one small step ahead.",
+        "start": 10.14,
+        "end": 14.94
+      },
+      {
+        "text": "Then use the same rule again, and again.",
+        "start": 15.29,
+        "end": 18.32
+      },
+      {
+        "text": "Even chance can follow a rule. What will still be hidden from you?",
+        "start": 18.67,
+        "end": 23.66
+      },
+      {
+        "text": "In this case, you will let things leak, circle, flicker and wander, and then guess a rule from its past.",
+        "start": 24.46,
+        "end": 31.56
+      },
+      {
+        "text": "By the end, you can say if a system will settle, explode or circle, and how far it will stray.",
+        "start": 32.36,
+        "end": 39.35
+      }
+    ]
+  },
+  "5.1": {
+    "seconds": 38.18,
+    "lines": [
+      {
+        "text": "In a dish, this cell ticks like a clock. In the brain, its twin stutters.",
+        "start": 0.0,
+        "end": 5.15
+      },
+      {
+        "text": "They must be two different cells!",
+        "start": 5.5,
+        "end": 8.0
+      },
+      {
+        "text": "A cell adds up its input, and leaks. At a threshold, it fires.",
+        "start": 8.8,
+        "end": 13.82
+      },
+      {
+        "text": "Its input is noisy, and partly shared with its neighbours.",
+        "start": 14.17,
+        "end": 18.47
+      },
+      {
+        "text": "And its synapses change with use. What does all that do to its rhythm?",
+        "start": 18.82,
+        "end": 23.97
+      },
+      {
+        "text": "In this case, you will tune one neuron, compare two, and wear out a synapse.",
+        "start": 24.77,
+        "end": 30.06
+      },
+      {
+        "text": "By the end, you can tune a model neuron to a recorded one, and say what it still gets wrong.",
+        "start": 30.86,
+        "end": 37.38
+      }
+    ]
+  },
+  "6.1": {
+    "seconds": 34.23,
+    "lines": [
+      {
+        "text": "Thousands of cells, and each one wakes the others.",
+        "start": 0.0,
+        "end": 3.56
+      },
+      {
+        "text": "This will never stop!",
+        "start": 3.91,
+        "end": 5.9
+      },
+      {
+        "text": "Look at the level the crowd has, and at the level it wants.",
+        "start": 6.7,
+        "end": 10.6
+      },
+      {
+        "text": "Where the two are equal, it can rest.",
+        "start": 10.95,
+        "end": 13.82
+      },
+      {
+        "text": "There can be more than one such place. Which one will it choose?",
+        "start": 14.17,
+        "end": 18.68
+      },
+      {
+        "text": "In this case, you will start a crowd at different levels, and then add the brakes.",
+        "start": 19.48,
+        "end": 24.9
+      },
+      {
+        "text": "By the end, you can find the resting points of a network, and say what makes it calm, and what makes it swing.",
+        "start": 25.7,
+        "end": 33.43
+      }
+    ]
   }
 }

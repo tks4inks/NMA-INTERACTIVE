@@ -151,7 +151,7 @@ for factor in (0.8, 0.9, 0.97, 1.03, 1.1, 1.3, 1.6):
     print(f"{p['tI']:5.1f}   {near[0]:.3f}, {near[1]:4.1f}                             {far[0]:.3f}, {far[1]:4.1f}")
 
 # %% [markdown]
-# Compare the two columns just below the critical value. If the network settles from a near start and swings from a far one, both states exist at the same time. Theory based on small disturbances can't see that: it describes only the neighbourhood of the fixed point.
+# Compare the two columns just below the critical value. If the network settles from a near start and swings from a far one, both states exist at the same time. Theory based on small disturbances can't see that: it describes only the neighbourhood of the fixed point. With the numbers used here, the two columns agree, and the swing grows from zero. This is called a *supercritical* bifurcation. Notice too that the frequency matches the prediction only close to the critical value.
 #
 # ## 4. Defend it
 #

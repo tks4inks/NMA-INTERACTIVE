@@ -6,6 +6,9 @@ import { bestLine, redraw, spikes as cell, squared } from "../labs/cases/c02.sim
 import { decide } from "../labs/cases/c04.sim";
 import { recorded, run } from "../labs/cases/c05.sim";
 import { crowd } from "../labs/cases/c06.sim";
+import { recording, smooth } from "../labs/cases/c07.sim";
+import { population } from "../labs/cases/c09.sim";
+import { accuracy, commoner, fitVote, hidden, training } from "../labs/cases/recording";
 import { trace } from "./sims";
 
 type Figure = { caption: string; Draw: () => ReactNode };
@@ -16,6 +19,10 @@ const choices = Array.from({ length: 40 }, (_, i) => decide(1, 1, 300 + i, 2000)
 const gaps = (spikes: number[]) => spikes.slice(1).map((s, i) => s - spikes[i]!);
 const shareOf = (waits: number[]) => bins(waits, 15, 20).map((n) => (100 * n) / waits.length);
 const model = run(13, 6);
+const smoothed = smooth(recording, 60);
+const raised = (values: readonly number[], up: number) => values.map((v, i) => [i * 2, v + up] as const);
+const scoresOf = () => [commoner, ...[fitVote(training, 20), fitVote(training, 200), fitVote(training, 200, { plain: 0.05 })].map((v) => accuracy(v, hidden))].map((s) => 100 * s);
+let scores: number[] | undefined;
 const qualifying = trace(18, 30, 1);
 /** The picture on each page of the Case Report. All of them come from simulated data. */
 export const figures: Record<string, Figure> = {
@@ -68,6 +75,32 @@ export const figures: Record<string, Figure> = {
     Draw: () => (
       <Chart summary="Eleven lines that start at different heights. Those that start above 0.45 end near 0.9, and the others near 0.04." x={{ label: "Time", min: 0, max: 12, ticks: [0, 6, 12] }} y={{ label: "Activity", min: 0, max: 1, ticks: [0, 0.5, 1] }}
         marks={[{ y: 0.447, label: "tipping point" }]} lines={Array.from({ length: 11 }, (_, i) => ({ points: crowd(5, 0.5, i / 10), tone: i / 10 > 0.447 ? "main" : "other" }))} />
+    ),
+  },
+  c07: {
+    caption: "Simulated data. One recording, three times. Top: as the electrode heard it. Middle: after a smoothing window of 60 milliseconds. Bottom: what the smoothing took away.",
+    Draw: () => (
+      <Chart tall={330} summary="Three lines above each other. The top one is a noisy wave with three tall spikes. The middle one is a smooth wave. The bottom one is flat hiss with the three spikes." x={{ label: "Time in milliseconds", min: 0, max: 1000, ticks: [0, 500, 1000] }} y={{ label: "Voltage, moved apart", min: -40, max: 260, ticks: [] }}
+        lines={[{ points: raised(recording, 180), tone: "faint" }, { points: raised(smoothed, 90) }, { points: raised(recording.map((v, i) => v - smoothed[i]!), 0), tone: "other" }]}
+        labels={[{ at: [860, 236], text: "heard" }, { at: [860, 122], text: "slow" }, { at: [860, 58], text: "fast" }]} />
+    ),
+  },
+  c08: {
+    caption: "Simulated data. Scores on 400 hidden trials. From left to right: always guessing the commoner side, 20 neurons, 200 neurons, and 200 neurons with a price on each vote. The thin lines show how far luck could move each score.",
+    Draw: () => {
+      const all = (scores ??= scoresOf());
+      const luck = (s: number) => 1.96 * Math.sqrt((s * (100 - s)) / 400);
+      return <Chart summary={`Four bars: ${all.map((s) => `${s.toFixed(0)}%`).join(", ")}.`} x={{ label: "Decoder", min: 0, max: 4, ticks: [] }} y={{ label: "Right on hidden trials (%)", min: 0, max: 100 }}
+        bars={all.map((high, i) => ({ from: i + 0.2, to: i + 0.8, high, tone: i ? "main" : "faint" }))} lines={all.map((s, i) => ({ points: [[i + 0.5, s - luck(s)], [i + 0.5, s + luck(s)]], tone: "other" }))}
+        labels={all.map((_, i) => ({ at: [i + 0.5, 8], text: ["always", "20", "200", "priced"][i]! }))} />;
+    },
+  },
+  c09: {
+    caption: `Simulated data. Thirty neurons as one moving point, for one second. The two directions keep ${population.kept.toFixed(0)}% of the variation. The large dot is the start.`,
+    Draw: () => (
+      <Chart square summary="Two paths leave the same place, travel side by side for a while, and then part: one for left trials, one for right trials." x={{ label: "First component", min: -18, max: 18, ticks: [-18, 0, 18] }} y={{ label: "Second component", min: -17, max: 10, ticks: [-10, 0, 10] }}
+        lines={[{ points: population.left }, { points: population.right, tone: "other" }]} dots={[{ at: population.left[0]! }]}
+        labels={[{ at: population.left[25]!, text: "left" }, { at: population.right[25]!, text: "right" }]} />
     ),
   },
 };

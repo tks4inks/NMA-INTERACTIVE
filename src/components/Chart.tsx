@@ -58,7 +58,7 @@ export function Chart({ summary, x, y, lines = [], dots = [], bars = [], arrows 
         {ticksOf(x).map((t) => (
           <g key={t}>
             {square && <path className="grid" d={`M${px(t)} ${box.top} V${H - box.bottom}`} />}
-            <text x={px(t)} y={H - box.bottom + 20} textAnchor="middle">{word(t)}</text>
+            <text x={Math.min(px(t), W - 2 - word(t).length * 4.5)} y={H - box.bottom + 20} textAnchor="middle">{word(t)}</text>
           </g>
         ))}
         {areas.map((a, i) => a.points.length > 1 && (

@@ -7,7 +7,7 @@ const time = { label: "Time in milliseconds", min: 0, max: 1000, ticks: [0, 500,
 
 const tickOrStutter = makeLab({
   controls: { push: slider("Average push", 10, 10, 30, 0.5), noise: slider("Noise", 0, 0, 10, 0.5) },
-  view: ({ push, noise }) => { const r = sim.run(push, noise); return <Chart summary={`One second of a model neuron. It fires ${show(r.rate, 0)} times a second. The threshold is at 20.`} x={time} y={{ label: "Millivolts above rest", min: -20, max: 30, ticks: [-20, 0, 20] }} lines={[{ points: r.volts.map((v, t) => [t, Math.max(-20, v)] as const) }]} dots={r.spikes.filter((s) => s < 1000).map((s) => ({ at: [s, 25] as const, tone: "other" as const, small: true }))} marks={[{ y: 20, label: "threshold" }]} />; },
+  view: ({ push, noise }) => { const r = sim.run(push, noise); return <Chart summary={`One second of a model neuron. It fires ${show(r.rate, 0)} times a second. The threshold is at 20.`} x={time} y={{ label: "Millivolts above rest", min: -20, max: 34, ticks: [-20, 0, 20] }} lines={[{ points: r.volts.map((v, t) => [t, Math.max(-20, v)] as const) }]} dots={r.spikes.filter((s) => s < 1000).map((s) => ({ at: [s, 31] as const, tone: "other" as const, small: true }))} marks={[{ y: 20, label: "threshold" }]} />; },
   read: ({ push, noise }) => { const r = sim.run(push, noise); return { "Spikes a second": show(r.rate), "Irregularity": r.rate ? show(r.irregular, 2) : "no spikes" }; },
   missions: [
     { text: "No noise. Find the smallest push that makes the neuron fire.", ok: ({ push, noise }) => !noise && push === 20.5, solve: { push: 20.5 }, yes: "The leak pulls it back until the push beats 20. And then it ticks like a clock: irregularity 0.", ask: "The voltage levels off at the size of the push. How high must that be?" },

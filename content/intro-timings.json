@@ -2693,5 +2693,125 @@
         "end": 33.43
       }
     ]
+  },
+  "7.1": {
+    "seconds": 41.9,
+    "lines": [
+      {
+        "text": "In an old film, the wheels of a coach turn slowly backwards. The coach drives on.",
+        "start": 0.0,
+        "end": 6.11
+      },
+      {
+        "text": "The film must be broken!",
+        "start": 6.46,
+        "end": 8.6
+      },
+      {
+        "text": "A recording is a row of snapshots. Whatever happens between two of them is lost.",
+        "start": 9.4,
+        "end": 15.53
+      },
+      {
+        "text": "What you did catch can be a mix of slow waves, fast waves and noise.",
+        "start": 15.88,
+        "end": 21.0
+      },
+      {
+        "text": "To pull them apart, you look through a window. But how wide should it be?",
+        "start": 21.35,
+        "end": 26.06
+      },
+      {
+        "text": "In this case, you will film a wheel, take a chord apart, and slide a window along a recording.",
+        "start": 26.86,
+        "end": 33.61
+      },
+      {
+        "text": "By the end, you can clean a recording, and say what your cleaning may have added or taken away.",
+        "start": 34.41,
+        "end": 41.1
+      }
+    ]
+  },
+  "8.1": {
+    "seconds": 39.44,
+    "lines": [
+      {
+        "text": "Two hundred cells are firing. Left or right? The mouse hasn't moved yet.",
+        "start": 0.0,
+        "end": 5.35
+      },
+      {
+        "text": "Our decoder is right every time!",
+        "start": 5.7,
+        "end": 8.33
+      },
+      {
+        "text": "Give each cell a vote. Some votes are large, and some are close to zero.",
+        "start": 9.13,
+        "end": 15.03
+      },
+      {
+        "text": "Add the votes up, and turn the total into a chance.",
+        "start": 15.38,
+        "end": 19.12
+      },
+      {
+        "text": "With enough votes, you can learn any past by heart. But what about tomorrow?",
+        "start": 19.47,
+        "end": 24.93
+      },
+      {
+        "text": "In this case, you will predict spikes from light, let cells vote, and put a price on large votes.",
+        "start": 25.73,
+        "end": 32.62
+      },
+      {
+        "text": "By the end, you have a decoder that was tested on trials it had never seen.",
+        "start": 33.42,
+        "end": 38.64
+      }
+    ]
+  },
+  "9.1": {
+    "seconds": 39.44,
+    "lines": [
+      {
+        "text": "You recorded three hundred cells. A chart on your screen has two axes.",
+        "start": 0.0,
+        "end": 5.27
+      },
+      {
+        "text": "Let's draw two cells, and forget the rest!",
+        "start": 5.62,
+        "end": 8.89
+      },
+      {
+        "text": "A cloud of points throws a shadow. From one side, it is a thin line.",
+        "start": 9.69,
+        "end": 14.95
+      },
+      {
+        "text": "From another side, you can see the whole shape.",
+        "start": 15.3,
+        "end": 18.73
+      },
+      {
+        "text": "So which side should you choose? And what does even the best shadow hide?",
+        "start": 19.08,
+        "end": 24.09
+      },
+      {
+        "text": "In this case, you will turn a cloud, rebuild a picture from a few pieces, and test a pretty map.",
+        "start": 24.89,
+        "end": 31.89
+      },
+      {
+        "text": "By the end, you can draw hundreds of cells in one picture, and say what got lost.",
+        "start": 32.69,
+        "end": 38.64
+      }
+    ]
   }
 }

@@ -4,8 +4,9 @@
 |---|---|
 | 0. Foundations | Done. Live at https://tks4inks.github.io/NMA-INTERACTIVE/ since 22 December 2026 |
 | 1. Engine and first tracks | Track A is live. Track B, Numbers and pictures, is in a pull request. Once it is merged, Phase 1 is done |
-| 2. Python in the browser and Track C | **Next**, when the owner says go |
-| 3 to 11 | Not started |
+| 2. Python in the browser and Track C | Built, in a pull request that also contains Track B |
+| 3. Chance | **Next** |
+| 4 to 11 | Not started |
 
 ## Decisions
 
@@ -34,6 +35,17 @@
   cannot hear the result, so the owner judges how human it sounds.
 - **A Checkpoint counts first answers.** Hints one to three are free, and opening the walkthrough first counts as a miss.
 - **The second-look questions** stay in Phase 3, as planned.
+- **Phases run on without stopping.** On 22 December 2026 the owner asked for the whole course. This replaces the
+  "one phase per session" rule in CLAUDE.md for that work. Each push is grouped into as few pull requests as possible,
+  because Netlify limits how often the site can be published.
+- **Everything is open.** Checkpoints are recommended, not required. The owner has not confirmed this yet.
+- **Python runs in the learner's browser** with Pyodide, downloaded from cdn.jsdelivr.net on first use. Code runs in
+  a worker, so an endless loop is stopped after 10 seconds. If Python can't load, the same task becomes a sorting puzzle.
+- **Every program is run by the tests**, in the same Python the learner gets: `tests/content/python.test.ts`. It
+  downloads NumPy and others from jsdelivr. Without that, unpack a full Pyodide release from GitHub and set
+  `NMA_PYODIDE` to its folder. The browser tests use the same setting.
+- **A Checkpoint in a long track asks one task per skill**, so it stays under 15. A learner with 80% who missed a
+  skill gets one more task for each, straight away.
 
 ## Open problems
 
@@ -42,5 +54,5 @@
 - **Nobody has playtested Tracks A and B yet.** Section 12 asks for a playtest after Phase 1.
 
 - The pre-course's README says CC BY 4.0 but its `LICENSE.md` holds the MIT text. See `ATTRIBUTION.md`.
-- On 22 December 2026 the cloud environment blocked `cdn.jsdelivr.net` (needed in Phase 2 to test Python), and
+- On 22 December 2026 the cloud environment blocked `cdn.jsdelivr.net` (worked around with `NMA_PYODIDE`), and
   `osf.io` and `api.dandiarchive.org` (needed from Phase 6 for real recordings). The owner can allow them.

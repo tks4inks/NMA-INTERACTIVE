@@ -32,7 +32,7 @@ export const drawingsC: Record<string, Record<Scene["kind"], Draw>> = {
         </Beside>
       );
     },
-    achieve: achieve("Run and change code", "Write a comment", "Read an error calmly"),
+    achieve: achieve("Run some code", "Write a comment", "Read an error calmly"),
   },
   C2: {
     puzzle: ({ at }) => (
@@ -57,7 +57,7 @@ export const drawingsC: Record<string, Record<Scene["kind"], Draw>> = {
         <Drawer x={280} y={246} name="voltage" value={t > 5.4 ? "?" : "-70"} open={t - 3.8} color={paint.mint} />
       </Beside>
     ),
-    achieve: achieve("Store a value", "Calculate with names", "Print a tidy result"),
+    achieve: achieve("Store a value", "Do sums by name", "Print a tidy result"),
   },
   C3: {
     puzzle: ({ at }) => (
@@ -192,10 +192,10 @@ export const drawingsC: Record<string, Record<Scene["kind"], Draw>> = {
       </Beside>
     ),
     do: ({ t }) => {
-      const n = Math.round(track(t, [[0.8, 1], [2, 2], [3, 3], [5.6, 3]]));
+      const n = Math.round(track(t, [[0.8, 1], [2, 2], [5.6, 2]]));
       return (
         <Beside notes={[note(t - 0.6, "Change the", "number of bars"), note(t - 3, "What was", "hiding?")]}>
-          <Board y={24} h={214}><Columns x={70} y={196} w={280} h={140} heights={[[1], [1, 0.6], [0.9, 0.3, 0.6]][n - 1]!} bottom="Wait" side="How many" /></Board>
+          <Board y={24} h={214}><Columns x={70} y={196} w={280} h={140} heights={[[1], [1, 0.4]][n - 1]!} bottom="Wait" side="How many" /></Board>
           <Knob x={78} y={302} at={(n - 1) / 6} label="Number of bars" />
         </Beside>
       );
@@ -260,7 +260,7 @@ export const drawingsC: Record<string, Record<Scene["kind"], Draw>> = {
         <Knob x={78} y={292} at={track(t, [[2.6, 0.2], [4, 0.75]])} label="Stop before" />
       </Beside>
     ),
-    achieve: achieve("Cut out a slice", "Change it all at once", "Average it"),
+    achieve: achieve("Cut out a slice", "Change it at once", "Average it"),
   },
   C10: {
     puzzle: ({ at }) => <Beside notes={[note(at(0) - 0.6, "3 neurons,", "4 tries each"), idea(at(1) - 0.2, "Any direction", "will do")]}><Table lit={() => false} shown={at(0) * 5} /></Beside>,

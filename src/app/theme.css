@@ -587,6 +587,7 @@ h2.kicker {
 }
 
 .hints ol {
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
@@ -595,6 +596,7 @@ h2.kicker {
 }
 
 .hints li {
+  min-width: 0; /* so long code scrolls inside its box */
   padding: 0.6rem 1rem;
   border-left: 4px solid var(--tab);
   background: var(--sheet);
@@ -1309,6 +1311,13 @@ textarea,
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
+/* Long lines of code scroll inside their box, and never widen the page. */
+.code-task > *,
+.report > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .code-task > * + *,
 .report > * + * {
   margin-top: 1rem;
@@ -1393,6 +1402,10 @@ textarea,
 .trace-code .now {
   border-left-color: var(--teal);
   background: var(--tab);
+}
+
+.drawers + .action {
+  margin: 0.6rem 0 1rem;
 }
 
 .drawers {

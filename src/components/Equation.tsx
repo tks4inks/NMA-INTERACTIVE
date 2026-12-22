@@ -49,10 +49,10 @@ export function EquationView({ equation, Lab }: { equation: Equation; Lab: Compo
           )}
         </p>
         <h3>Code</h3>
-        <pre>
+        <pre tabIndex={0} role="group" aria-label="The same in Python">
           <code>{equation.code}</code>
         </pre>
-        <p className="quiet">The same line in Python. You will learn to write it in Track C.</p>
+        <p className="quiet">The same line in Python. Track C teaches you to write lines like this.</p>
       </div>
     </section>
   );

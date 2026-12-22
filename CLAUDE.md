@@ -18,7 +18,10 @@ Do one phase per session, open a pull request, and stop. Never merge it yourself
 - `content/`: teaching content as typed data. No teaching text in components, apart from page introductions.
 - `src/engine/`: schemas that enforce the teaching rules, and course logic
 - `src/app/`: pages, layout and theme
-- `content/intros.ts`: words of the animated intro before each lesson. After changing them, run `tools/intros/record.py`.
+- `content/build.ts`: short helpers for writing lessons. `content/prep/exercises.ts` has the same for practice.
+- `content/intros.ts` and `content/intros/`: words of the animated intro before each lesson. After changing them, run `tools/intros/record.py`.
+- `src/intro/kit.tsx`: pictures for intros. Check them with `node tools/intros/sheet.mjs sheet.png C1 C2`.
+- `src/python/`: Python in the browser. After changing a program in `src/labs/tracer/`, run `node tools/python/trace.mjs`.
 - `src/labs/`: one folder per lab, with its simulation in `sim.ts`. Register new labs in `registry.ts`.
 - To open a track or case on the map, set `status: "open"` in `content/course-map.ts`.
 

@@ -88,6 +88,11 @@ describe("cartoon intros", () => {
       // If this fails, the words changed after recording. Run tools/intros/record.py again.
       expect(i.timing.lines.map((l) => l.text)).toEqual(i.scenes.flatMap((s) => s.lines.map((l) => l.text)));
       i.timing.lines.forEach((l, n) => expect(l.start).toBeGreaterThanOrEqual(i.timing.lines[n - 1]?.end ?? 0));
+      // The lips move with the voice, at 25 mouth shapes a second.
+      for (const l of i.timing.lines) {
+        expect(l.mouth, l.text).toMatch(/^\d*[5-9]\d*$/);
+        expect(Math.abs(l.mouth.length / 25 - (l.end - l.start)), l.text).toBeLessThan(0.1);
+      }
       const file = `public/intros/${i.lesson.toLowerCase()}.mp3`;
       expect(existsSync(file), file).toBe(true);
       expect(statSync(file).size).toBeLessThan(400_000);

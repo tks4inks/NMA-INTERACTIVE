@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Slider } from "../../components/Slider";
-import { Mouse, Neuron, Stripes, Wheel } from "../../intro/figures";
+import { Mouse } from "../../intro/cast";
+import { Neuron, Stripes, Wheel } from "../../intro/props";
 import type { LabProps } from "../registry";
 import { questions, zooms } from "./sim";
 
@@ -25,7 +26,7 @@ const views = [
   <g key="behaviour">
     <Stripes x={110} y={60} r={36} />
     <Stripes x={290} y={60} r={36} strength={0.25} />
-    <Mouse x={180} y={205} t={0} />
+    <Mouse x={165} y={205} t={0} />
     <Wheel x={255} y={195} turn={-40} />
   </g>,
 ];

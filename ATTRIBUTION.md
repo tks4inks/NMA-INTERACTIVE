@@ -26,8 +26,9 @@ No research data is included yet. Labs in Track A use simulated data and say so.
 
 ## Voices
 
-The cartoon intros use computer-made voices from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache
-License 2.0, run with [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), MIT licence. The words are ours.
+The cartoon intros use computer-made voices from [Supertonic](https://github.com/supertone-inc/supertonic) by Supertone
+Inc. Its code has an MIT licence and its model an OpenRAIL-M licence. It was run with
+[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache License 2.0. The words are ours.
 
 ## Fonts
 

@@ -1,0 +1,16 @@
+# How Netlify builds and publishes the course. These settings override the ones on Netlify's website.
+# Pages use "#" addresses, so no redirect rules are needed.
+
+[build]
+  # The same checks as GitHub Pages, so a version that fails them is never published.
+  command = "npm run check && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# File names here change whenever their contents do, so browsers can keep them for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
